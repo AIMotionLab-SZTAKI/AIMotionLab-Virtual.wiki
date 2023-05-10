@@ -1,5 +1,11 @@
-# Purpose
+## Purpose
 The purpose of this software is to make us able to flexibly simulate autonomous drones, and autonomous ground vehicles in the MuJoCo environment. The software's aim is to make complex simulation experiments easy to configure. The simulations can serve as a basis for controller design and trajectory planning algorithms.
 
-# MuJoCo
+## MuJoCo
 MuJoCo stands for Multi-Joint dynamics with Contact. It is a general purpose physics engine that aims to facilitate research and development in robotics, biomechanics, graphics and animation, machine learning, and other areas that demand fast and accurate simulation of articulated structures interacting with their environment. It is a C/C++ library with a C API and python bindings. The Python API is consistent with the underlying C API which leads to some non-Pythonic code structure, but this way the documentation is supposed to be applicable to both languages.
+
+The code in this repo acts as a wrapper, that propagates the required functionality of MuJoCo in a more object-oriented and high-level way to make it easier to use.
+
+## Structure of the packages
+All the classes are in the classes package, except for SceneXmlGenerator which is in util.
+These classes include ActiveSimulator, Car, CarMocap, Drone, DroneHooked, DroneMocap, DroneMocapHooked, Payload, PayloadMocap, CarTrajectory, CarLPVController, GeomControl, HookedDroneTrajectory, PressureSampler, and base classes MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, MujocoDisplay.
