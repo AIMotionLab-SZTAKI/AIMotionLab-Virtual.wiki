@@ -8,4 +8,4 @@ The code in this repo acts as a wrapper, that propagates the required functional
 
 ## Structure of the packages
 All the classes are in the classes package, except for SceneXmlGenerator which is in util.
-These classes include ActiveSimulator, Car, CarMocap, Drone, DroneHooked, DroneMocap, DroneMocapHooked, Payload, PayloadMocap, CarTrajectory, CarLPVController, GeomControl, HookedDroneTrajectory, PressureSampler, and base classes MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, MujocoDisplay.
+These classes consist of ActiveSimulator, Car, CarMocap, Drone, DroneHooked, DroneMocap, DroneMocapHooked, Payload, PayloadMocap, CarTrajectory, CarLPVController, GeomControl, HookedDroneTrajectory, PressureSampler, and base classes MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, MujocoDisplay.
