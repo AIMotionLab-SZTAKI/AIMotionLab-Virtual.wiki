@@ -4,12 +4,15 @@ The purpose of this software is to make us able to flexibly simulate autonomous 
 ## MuJoCo
 MuJoCo stands for Multi-Joint dynamics with Contact. It is a general purpose physics engine that aims to facilitate research and development in robotics, biomechanics, graphics and animation, machine learning, and other areas that demand fast and accurate simulation of articulated structures interacting with their environment. It is a C/C++ library with a C API and python bindings. The Python API is consistent with the underlying C API which leads to some non-Pythonic code structure, but this way the documentation is supposed to be applicable to both languages.
 
+The code in this repo acts as a wrapper that propagates the required functionality of MuJoCo in a more object-oriented and high-level way to make it easier to use.
+
 #### Modeling in MuJoCo
-The user defines a model in an XML file written in MJCF or URDF format, but this project only uses the MJCF format. This XML file is then loaded and parsed by MuJoCo that creates an mjCModel (a C++ class) in memory, which is then compiled into an mjModel (a C struct):
+The user can define a model in an XML file written in MJCF or URDF format. This project only uses the MJCF format. The XML file is then loaded and parsed by MuJoCo that creates an mjCModel (a C++ class) in memory, which is then compiled into an mjModel (a C struct):
 
 (text editor) → MJCF/URDF file → (MuJoCo parser → mjCModel → MuJoCo compiler) → mjModel
 
-The code in this repo acts as a wrapper that propagates the required functionality of MuJoCo in a more object-oriented and high-level way to make it easier to use.
+[link to modeling] Provides a more detailed description of how to build a model.
+
 
 ## Structure of the packages
 All the classes are in the classes package, except for SceneXmlGenerator which is in util.
