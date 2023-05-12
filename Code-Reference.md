@@ -204,7 +204,7 @@ Description:
 
 If there are any mocap drones, it creates a small pop-up window where the user can set the mocap drones' name_in_motive.
   
-## <a id="ActiveSimulation"></a> classes/active_simulation.py
+## <a id="ActiveSimulator"></a> classes/active_simulation.py
 
 ### class ActiveSimulator(Display)
 
