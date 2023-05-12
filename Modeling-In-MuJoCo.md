@@ -1,3 +1,36 @@
 This page only discusses information relevant to this project. For the complete documentation please go to [MuJoCo docs](https://mujoco.readthedocs.io/en/stable/overview.html#)
 
-## Creating a scene with some objects
+## Building a simple scene with some objects
+
+"""
+<mujoco model="Example">
+
+  <compiler angle="radian"/>
+  <visual>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .1 .1" rgb2=".2 .2 .2"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".05"/>
+  </asset>
+
+  <worldbody>
+    <camera pos="2.867 -5.173 1.776" xyaxes="0.875 0.485 0.000 -0.139 0.252 0.958"/>
+    <geom size="20 20 .05" type="plane" material="grid" condim="3"/>
+
+    <light dir="0 -0.3 -1" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="1 1 15" cutoff="70"/>
+    <light dir="-.2 1 -.4" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="2 -5 6" cutoff="70"/>
+    
+    <geom name="redBox" type="box" size="0.5 0.5 0.5" pos="1 1 1" rgba="0.9 0.1 0.1 1.0" euler="0.78 0 0.78" />
+    <geom name="blueBox" type="box" size="0.5 0.3 0.5" pos="1 -1.5 1" rgba="0.1 0.1 0.9 1.0" />
+
+  </worldbody>
+
+</mujoco>
+"""
+
+The scene defined in the XML above contains a plane with the checkerboard pattern, two light sources, a skybox, and two boxes (3D rectangular shapes). To see what it looks like, copy-paste the code into a text editor and save it as an .xml file. Run the script: scripts/load_and_display_scene.py. Press 'l' on the keyboard, and when the pop-up window appears, navigate to the xml file you just saved and open it. If everything goes well, something this should appear in the window:
+![Screenshot 2023-05-12 115020](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4e960e19-8815-452a-8294-0be33f9619e0)
+
