@@ -16,4 +16,4 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 ## Structure of the packages
 All the classes are in the classes package, except for SceneXmlGenerator which is in util.
-These classes consist of [[ActiveSimulator|Code Reference### class ActiveSimulator(Display)]], Car, CarMocap, Drone, DroneHooked, DroneMocap, DroneMocapHooked, Payload, PayloadMocap, CarTrajectory, CarLPVController, GeomControl, HookedDroneTrajectory, PressureSampler, and base classes MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, MujocoDisplay.
+These classes consist of [[ActiveSimulator|Code Reference#ActiveSimulator]], Car, CarMocap, Drone, DroneHooked, DroneMocap, DroneMocapHooked, Payload, PayloadMocap, CarTrajectory, CarLPVController, GeomControl, HookedDroneTrajectory, PressureSampler, and base classes MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, MujocoDisplay.
