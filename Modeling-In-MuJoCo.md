@@ -1,7 +1,7 @@
 This page only discusses information relevant to this project. For the complete documentation please go to [MuJoCo docs](https://mujoco.readthedocs.io/en/stable/overview.html#)
 
 ## Building a simple scene with some objects
-
+```
 <mujoco model="Example">
 
   <compiler angle="radian"/>
@@ -28,6 +28,7 @@ This page only discusses information relevant to this project. For the complete 
   </worldbody>
 
 </mujoco>
+```
 
 The scene defined in the XML above contains a plane with the checkerboard pattern, two light sources, a skybox, and two boxes (3D rectangular shapes). To see what it looks like, copy-paste the code into a text editor and save it as an .xml file. Run the script: scripts/load_and_display_scene.py. Press 'l' on the keyboard, and when the pop-up window appears, navigate to the xml file you just saved and open it. If everything goes well, something this should appear in the window:
 ![Screenshot 2023-05-12 115020](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4e960e19-8815-452a-8294-0be33f9619e0)
