@@ -38,4 +38,4 @@ To see what it looks like, copy-paste the code into a text editor and save it as
 ![Screenshot 2023-05-12 115020](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4e960e19-8815-452a-8294-0be33f9619e0)
 
 As can be seen, the red box is rotated and the blue one is aligned with the world coordinate system, because the blue box does not have a rotation specified, and all unspecified attributes have a default value (0, 0, 0 in this case).
-A 3D object is defined as a geom. Geoms are usually not used by themselves, but are attached to a body element, so that they can move around, have joints etc.
+A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like box, sphere, cylinder, etc., or it can be a triangle mesh in *.stl or *.obj format. Geoms are usually not used by themselves, but are attached to a body element, so that they can move around, have joints etc. 
