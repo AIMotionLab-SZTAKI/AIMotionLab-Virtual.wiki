@@ -17,7 +17,6 @@ This page only discusses information relevant to this project. For the complete 
   </asset>
 
   <worldbody>
-    <camera pos="2.867 -5.173 1.776" xyaxes="0.875 0.485 0.000 -0.139 0.252 0.958"/>
     <geom size="20 20 .05" type="plane" material="grid" condim="3"/>
 
     <light dir="0 -0.3 -1" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="1 1 15" cutoff="70"/>
@@ -43,7 +42,7 @@ A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like
 
 ### The next example is a body element that has a joint
 
-```
+```xml
 <mujoco model="Example">
 
   <compiler angle="radian"/>
@@ -58,7 +57,6 @@ A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like
   </asset>
 
   <worldbody>
-    <camera pos="2.867 -5.173 1.776" xyaxes="0.875 0.485 0.000 -0.139 0.252 0.958"/>
     <geom size="20 20 .05" type="plane" material="grid" condim="3"/>
 
     <light dir="0 -0.3 -1" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="1 1 15" cutoff="70"/>
@@ -78,6 +76,7 @@ A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like
 ```
 
 If this xml is compiled and displayed, this should be seen:
+
 ![joint](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/3fc6237b-2c71-4951-8dac-f5f2b5cf7eb2)
 
-The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The arm geom is rotated by 90° about the x axis, and the joint is shifted to one of its endpoints. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis. The position of the joint is shifted on the y axis because of the 90° rotation.
+The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The joint is shifted to one of the geom's endpoints. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis.
