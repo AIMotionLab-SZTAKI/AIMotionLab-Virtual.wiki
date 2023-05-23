@@ -78,5 +78,5 @@ A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like
 </mujoco>
 ```
 
-If all goes well something like this should be displayed:
+If this xml is compiled and displayed, this should be seen:
 ![joint](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/3fc6237b-2c71-4951-8dac-f5f2b5cf7eb2)
