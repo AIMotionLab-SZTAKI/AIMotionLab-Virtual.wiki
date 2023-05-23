@@ -67,7 +67,7 @@ A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like
     <body name="pendulum" pos="0.0 0.0 1.2">
       <geom name="blueBox" type="box" size="0.5 0.3 0.5" pos="0 0 0" rgba="0.1 0.1 0.9 1.0" />
       <body pos="0.55 0.5 0.0">
-        <geom name="arm" type="box" size="0.05 0.05 0.5" euler="1.571 0.0 0.0" rgba="0.6 0.0 0.6 1.0" />
+        <geom name="arm" type="box" size="0.05 0.5 0.05" rgba="0.6 0.0 0.6 1.0" />
         <joint name="arm" type="hinge" axis="1 0 0" pos="0.0 -0.5 0.0" />
       </body>
     </body>
