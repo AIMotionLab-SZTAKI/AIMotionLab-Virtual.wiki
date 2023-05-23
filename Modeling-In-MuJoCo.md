@@ -80,4 +80,4 @@ A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like
 If this xml is compiled and displayed, this should be seen:
 ![joint](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/3fc6237b-2c71-4951-8dac-f5f2b5cf7eb2)
 
-The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The arm geom is rotated by 90 degrees about the x axis, and the joint is attached to one of its endpoints. Therefore, the arm starts a pendulum motion because of gravity.
+The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The arm geom is rotated by 90° about the x axis, and the joint is shifted to one of its endpoints. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis. The position of the joint is shifted on the y axis because of the 90° rotation.
