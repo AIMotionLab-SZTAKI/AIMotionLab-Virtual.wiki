@@ -79,4 +79,4 @@ If this xml is compiled and displayed, this should be seen:
 
 ![joint](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/3fc6237b-2c71-4951-8dac-f5f2b5cf7eb2)
 
-The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The joint is shifted to one of the geom's endpoints. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis.
+The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The joint is shifted to one of the endpoints of the magenta geom. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis.
