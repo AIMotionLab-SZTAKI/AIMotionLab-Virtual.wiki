@@ -30,7 +30,7 @@ This page only discusses information relevant to this project. For the complete 
 </mujoco>
 ```
 
-The scene defined in the XML above contains a plane with the checkerboard pattern, two light sources, a skybox, and two boxes (3D rectangular shapes).
+The scene defined in the XML above contains a plane with the checkerboard pattern, two light sources, a skybox, and two boxes (3D rectangular shapes). The worldbody is the toplevel layer of the kinematic tree. It corresponds to the origin of the world frame, within which the rest of the kinematic tree is defined.
 
 To see what it looks like, copy-paste the code into a text editor and save it as an .xml file. Run the script: scripts/load_and_display_scene.py. Press 'l' on the keyboard, and when the pop-up window appears, navigate to the xml file you just saved and open it. If everything goes well, this should appear in the window:
 
@@ -38,7 +38,9 @@ To see what it looks like, copy-paste the code into a text editor and save it as
 ![Screenshot 2023-05-12 115020](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4e960e19-8815-452a-8294-0be33f9619e0)
 
 As can be seen, the red box is rotated and the blue one is aligned with the world coordinate system because the blue box does not have a rotation specified, and all unspecified attributes have a default value (0, 0, 0 in this case). The true size of the boxes is twice the values specified in the xml as those are half the side lengths.
-A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like box, sphere, cylinder, etc., or it can be a triangle mesh in *.stl or *.obj format. Geoms are usually not used by themselves, but are attached to a body element, so that they can move around, have joints etc.
+A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like box, sphere, cylinder, etc., or it can be a triangle mesh in *.stl or *.obj format. If a geom is defined straight in the worldbody elemet, it is a static object. Therefore, geoms are usually not used by themselves, but are attached to a body element, so that they can move around, have joints etc. For a body to be able to move, it needs to have at least one joint. The joint types are: free, ball, slide and hinge.
+
+A **free joint** gives a body 6 degrees of freedom (it makes the object float). This joint type is only allowed in bodies that are direct children of the worldbody. The **ball** type creates a ball joint with three rotational degrees of freedom. The rotation is represented as a unit quaternion. The **slide** type creates a sliding or prismatic joint with one translational degree of freedom. The **hinge** type creates a hinge joint with one rotational degree of freedom. The rotation takes place around a specified axis through a specified position. This is the most common type of joint and is therefore the default. Most models contain only hinge and free joints.
 
 ### A body element that has a joint
 
@@ -80,3 +82,17 @@ If this xml is compiled and displayed, this should be seen:
 ![joint](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/3fc6237b-2c71-4951-8dac-f5f2b5cf7eb2)
 
 The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The joint is placed at one of the endpoints of the magenta geom. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis.
+
+
+## Building the MuJoCo model of the Fleet1Tenth car
+
+In this section, the components and the structure of the virtual Fleet1Tenth model are discussed.
+
+A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around, and an "inertial" property in which its mass and inertia can be specified.
+```xml
+<body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
+
+</body>
+```
+
+Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel.
