@@ -88,7 +88,8 @@ The blue box geom is now part of the body element called pendulum. Inside it, th
 
 In this section, the components and the structure of the virtual Fleet1Tenth model are discussed.
 
-A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around, and an "inertial" property in which its mass and inertia can be specified.
+A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around in the world, and an "inertial" property in which its mass and inertia can be specified. As a first step, the wheels are added:
+
 ```xml
 <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
     <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
@@ -112,5 +113,10 @@ A 3D mesh is not available for the car, so it is constructed out of MuJoCo's bui
     </body>
 </body>
 ```
+In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom.
+If displayed, it'd look like this:
+
+![Screenshot 2023-06-08 120403](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6)
+
 
 Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel.
