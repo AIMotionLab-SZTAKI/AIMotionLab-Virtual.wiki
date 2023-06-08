@@ -91,9 +91,25 @@ In this section, the components and the structure of the virtual Fleet1Tenth mod
 A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around, and an "inertial" property in which its mass and inertia can be specified.
 ```xml
 <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
-            <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
-            <joint name="virtfleet1tenth_0" type="free" />
+    <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
+    <joint name="virtfleet1tenth_0" type="free" />
 
+    <body name="virtfleet1tenth_0_wheelfl" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelfl" type="cylinder" size=".052388 .022225"
+            pos="0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+    <body name="virtfleet1tenth_0_wheelrl" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelrl" type="cylinder" size=".052388 .022225"
+            pos="-0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+    <body name="virtfleet1tenth_0_wheelfr" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelfr" type="cylinder" size=".052388 .022225"
+            pos="0.16113 -.122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+    <body name="virtfleet1tenth_0_wheelrr" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelrr" type="cylinder" size=".052388 .022225"
+            pos="-0.16113 -.122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
 </body>
 ```
 
