@@ -91,6 +91,8 @@ In this section, the components and the structure of the virtual Fleet1Tenth mod
 A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around, and an "inertial" property in which its mass and inertia can be specified.
 ```xml
 <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
+            <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
+            <joint name="virtfleet1tenth_0" type="free" />
 
 </body>
 ```
