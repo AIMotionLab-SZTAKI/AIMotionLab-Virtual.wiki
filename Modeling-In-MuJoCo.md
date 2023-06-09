@@ -145,7 +145,7 @@ Next, let's add two rectangle boxes that represent the chassis. These do not nee
     </body>
 </body>
 ```
-<f1tenth_4w_chassis src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/f1083b40-072f-43dc-9b8a-91bbda3a2563">
+<img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/f1083b40-072f-43dc-9b8a-91bbda3a2563">
 
 
 Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel.
