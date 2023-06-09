@@ -116,7 +116,35 @@ A 3D mesh is not available for the car, so it is constructed out of MuJoCo's bui
 In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom.
 If displayed, it'd look like this:
 
-![Screenshot 2023-06-08 120403](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6)
+![Screenshot 2023-06-08 120403](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6 | width=100)
+
+Next, let's add two rectangle boxes that represent the chassis. These do not need to be inside a separate body, since they do not move with respect to the car's coordinate frame:
+```xml
+<body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
+    <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
+    <joint name="virtfleet1tenth_0" type="free" />
+    <geom name="virtfleet1tenth_0_chassis_b" type="box" size=".10113 .1016 .02"
+        pos="-.06 0 0" rgba="0.85 0.2 0.2 1.0" />
+    <geom name="virtfleet1tenth_0_chassis_f" type="box" size=".06 .07 .02" pos=".10113 0 0"
+        rgba="0.85 0.2 0.2 1.0" />
+    <body name="virtfleet1tenth_0_wheelfl" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelfl" type="cylinder" size=".052388 .022225"
+            pos="0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+    <body name="virtfleet1tenth_0_wheelrl" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelrl" type="cylinder" size=".052388 .022225"
+            pos="-0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+    <body name="virtfleet1tenth_0_wheelfr" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelfr" type="cylinder" size=".052388 .022225"
+            pos="0.16113 -.122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+    <body name="virtfleet1tenth_0_wheelrr" quat="1 0 0 0">
+        <geom name="virtfleet1tenth_0_wheelrr" type="cylinder" size=".052388 .022225"
+            pos="-0.16113 -.122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+    </body>
+</body>
+```
 
 
 Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel.
