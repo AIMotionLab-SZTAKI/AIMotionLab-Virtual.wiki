@@ -118,6 +118,7 @@ If displayed, it'd look like this:
 
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6" width="400">
 
+
 Next, let's add two rectangle boxes that represent the chassis. These do not need to be inside a separate body, since they do not move with respect to the car's coordinate frame:
 ```xml
 <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
@@ -145,7 +146,23 @@ Next, let's add two rectangle boxes that represent the chassis. These do not nee
     </body>
 </body>
 ```
+The model with the "chassis":
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/f1083b40-072f-43dc-9b8a-91bbda3a2563">
 
 
-Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel.
+For the wheels to be able to spin, a y-axis hinge joint needs to be added to each. The front wheels also get a hinge joint on the vertical axis (z) to make steering possible.
+The XML code of the front left wheel:
+```xml
+<body name="virtfleet1tenth_0_wheelfl" quat="1 0 0 0">
+    <joint name="virtfleet1tenth_0_wheelfl_steer" type="hinge" pos="0.16113 .10016 0"
+        limited="true" frictionloss="0.2" damping="0.2" armature="0.001"
+        range="-0.6 0.6" axis="0 0 1" />
+    <joint name="virtfleet1tenth_0_wheelfl" type="hinge" pos="0.16113 .122385 0"
+        axis="0 1 0" frictionloss="0.01" damping="0.00001" armature="0.05"
+        limited="false" />
+    <geom name="virtfleet1tenth_0_wheelfl" type="cylinder" size=".052388 .022225"
+        pos="0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+</body>
+```
+
+Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel. 
