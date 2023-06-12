@@ -116,8 +116,7 @@ A 3D mesh is not available for the car, so it is constructed out of MuJoCo's bui
 In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom.
 If displayed, it'd look like this:
 
-<img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6" width="400">
-&nbsp;
+<img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6" width="400" padding-bottom="10px" >
 
 Next, let's add two rectangle boxes that represent the **chassis**. These do not need to be inside a separate body, since they do not move with respect to the car's coordinate frame:
 ```xml
