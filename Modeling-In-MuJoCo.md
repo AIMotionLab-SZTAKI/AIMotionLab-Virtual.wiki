@@ -153,7 +153,7 @@ The model with the "chassis":
 For the wheels to be able to spin, a y-axis hinge joint needs to be added to each. The front wheels also get a hinge joint on the vertical axis (z) to make steering possible.
 The XML code of the front left wheel:
 ```xml
-<body name="virtfleet1tenth_0_wheelfl" quat="1 0 0 0">
+<body name="virtfleet1tenth_0_wheelfl" >
     <joint name="virtfleet1tenth_0_wheelfl_steer" type="hinge" pos="0.16113 .10016 0"
         limited="true" frictionloss="0.2" damping="0.2" armature="0.001"
         range="-0.6 0.6" axis="0 0 1" />
@@ -164,5 +164,9 @@ The XML code of the front left wheel:
         pos="0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
 </body>
 ```
+
+A joint element can have attributes such as frictionloss, damping and armature. The frictionloss attribute means friction loss due to dry friction. This value is the same for all degrees of freedom created by this joint. Damping is simply a force linear in velocity and is applied in all degrees of freedom. Armature is the rotor inertia which is added to the diagonal of the inertia matrix in generalized coordinates. The XML reference of the MuJoCo documentation provides more details.
+
+The joint responsible for rolling is at the same position as the geom (the position of the geom specifies the position of the center of the cylinder). The steer joint is a bit shifted to the inside because the real wheel rotates about a vertical axis at inner side of the wheel.
 
 Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel. 
