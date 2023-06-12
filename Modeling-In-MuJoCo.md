@@ -150,6 +150,7 @@ Next, let's add two rectangle boxes that represent the **chassis**. These do not
 The model with the "chassis":
 
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/f1083b40-072f-43dc-9b8a-91bbda3a2563">
+
 <br></br>
 
 For the wheels to be able to spin, a y-axis hinge joint needs to be added to each. The front wheels also get a hinge joint on the vertical axis (z) to make steering possible.
