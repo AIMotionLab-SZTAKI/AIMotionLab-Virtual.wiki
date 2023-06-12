@@ -117,9 +117,9 @@ In this XML snippet, the main body of the car contains 4 bodies, each of which c
 If displayed, it'd look like this:
 
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/9dbad555-fa52-4a05-9c7d-b236e57761d6" width="400">
+&nbsp;
 
-
-Next, let's add two rectangle boxes that represent the <b>chassis</b>. These do not need to be inside a separate body, since they do not move with respect to the car's coordinate frame:
+Next, let's add two rectangle boxes that represent the **chassis**. These do not need to be inside a separate body, since they do not move with respect to the car's coordinate frame:
 ```xml
 <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
     <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
