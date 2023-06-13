@@ -153,6 +153,8 @@ The model with the "chassis":
 
 <br></br>
 
+### Adding joints to a model
+
 For the wheels to be able to spin, a y-axis hinge joint needs to be added to each. The front wheels also get a hinge joint on the vertical axis (z) to make steering possible.
 The XML code of the front left wheel:
 ```xml
@@ -170,9 +172,11 @@ The XML code of the front left wheel:
 
 A joint element can have attributes such as frictionloss, damping and armature. The frictionloss attribute means friction loss due to dry friction. This value is the same for all degrees of freedom created by this joint. Damping is simply a force linear in velocity and is applied in all degrees of freedom. Armature is the rotor inertia which is added to the diagonal of the inertia matrix in generalized coordinates. The XML reference of the MuJoCo documentation provides more details.
 
-The joint responsible for rolling is at the same position as the geom (the position of the geom specifies the position of the center of the cylinder). The steer joint is a bit shifted to the inside because the real wheel rotates about a vertical axis at inner side of the wheel.
+The joint responsible for rolling is at the same position as the geom (the position of the geom specifies the position of the center of it). The steer joint is a bit shifted to the inside because the real wheel rotates about a vertical axis at inner side of the wheel.
 
 <br></br>
+
+### Adding actuators to a model
 
 Right now the car can roll if it is pushed but it's not capable of moving on its own. Therefore, actuators need to be added to the joints. Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel. The actuators that simulate the engine are four *motor* type MuJoCo actuators whose control input is a torque value. Each actuators input will be the same, as the torque is the same on each wheel because of the differential drive.
 
@@ -192,3 +196,6 @@ To add actuators, the <actuator> element of the XML tree needs to be used. Here,
         joint="virtfleet1tenth_0_wheelfr_steer" kp="15" />
 </actuator>
 ```
+
+<br></br>
+
