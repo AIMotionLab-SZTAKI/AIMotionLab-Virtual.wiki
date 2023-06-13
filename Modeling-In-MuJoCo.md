@@ -175,7 +175,7 @@ A joint element can have attributes such as frictionloss, damping and armature. 
 The joint responsible for rolling is at the same position as the geom (the position of the geom specifies the position of the center of it). The steer joint is a bit shifted to the inside because the real wheel rotates about a vertical axis at inner side of the wheel.
 
 
-### Adding actuators to a model
+### Adding actuators to the model
 
 Right now the car can roll if it is pushed but it's not capable of moving on its own. Therefore, actuators need to be added to the joints. Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel. The actuators that simulate the engine are four *motor* type MuJoCo actuators whose control input is a torque value. Each actuators input will be the same, as the torque is the same on each wheel because of the differential drive.
 
@@ -196,7 +196,7 @@ To add actuators, the <actuator> element of the XML tree needs to be used. Here,
 </actuator>
 ```
 
-### Adding sensors to a model
+### Adding sensors to the model
 
 MuJoCo provides sensor modeling capabilities. There is a whole range of sensors that can be checked out in the MuJoCo documentation (https://mujoco.readthedocs.io/en/stable/XMLreference.html?highlight=sensor#sensor). These include  accelerometer, gyroscope, velocimeter, magnetometer, position etc.. The Fleet1Tenth needs a gyroscope, a velocimeter, a position and an orientation sensor. These type of sensors are attached to a site which has to be specified inside the 3D object itself. In case of the Fleet1Tenth it's the origin of its coordinate frame.
 
