@@ -172,4 +172,23 @@ A joint element can have attributes such as frictionloss, damping and armature. 
 
 The joint responsible for rolling is at the same position as the geom (the position of the geom specifies the position of the center of the cylinder). The steer joint is a bit shifted to the inside because the real wheel rotates about a vertical axis at inner side of the wheel.
 
-Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel. 
+<br></br>
+
+Right now the car can roll if it is pushed but it's not capable of moving on its own. Therefore, actuators need to be added to the joints. Since the Fleet1Tenth car is a four-wheel drive car, it is modeled with an actuator at each wheel. The actuators that simulate the engine are four *motor* type MuJoCo actuators whose control input is a torque value. Each actuators input will be the same, as the torque is the same on each wheel because of the differential drive.
+
+For steering, a position type actuator is added to each front wheel steer joint. The control input of these actuators is an angle in radians that determines how much the wheel should be tilted.
+
+To add actuators, the <actuator> element of the XML tree needs to be used. Here, all the actuators can be specified, no matter which pbject they are attached to. In the case of the Fleet1Tenth the joint attribute of the specific actuator determines which joint the actuator acts on. The actuators of the Fleet1Tenth can be seen below:
+
+```xml
+<actuator>
+    <motor name="virtfleet1tenth_0_wheelfl_actr" joint="virtfleet1tenth_0_wheelfl" />
+    <motor name="virtfleet1tenth_0_wheelfr_actr" joint="virtfleet1tenth_0_wheelfr" />
+    <motor name="virtfleet1tenth_0_wheelrl_actr" joint="virtfleet1tenth_0_wheelrl" />
+    <motor name="virtfleet1tenth_0_wheelrr_actr" joint="virtfleet1tenth_0_wheelrr" />
+    <position forcelimited="true" forcerange="-5 5" name="virtfleet1tenth_0_wheelfl_actr_steer"
+        joint="virtfleet1tenth_0_wheelfl_steer" kp="15" />
+    <position forcelimited="true" forcerange="-5 5" name="virtfleet1tenth_0_wheelfr_actr_steer"
+        joint="virtfleet1tenth_0_wheelfr_steer" kp="15" />
+</actuator>
+```
