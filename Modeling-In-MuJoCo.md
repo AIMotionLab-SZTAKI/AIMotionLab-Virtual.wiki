@@ -198,7 +198,7 @@ To add actuators, the <actuator> element of the XML tree needs to be used. Here,
 
 ### Adding sensors to the model
 
-MuJoCo provides sensor modeling capabilities. There is a whole range of sensors that can be checked out in the MuJoCo documentation (https://mujoco.readthedocs.io/en/stable/XMLreference.html?highlight=sensor#sensor). These include  accelerometer, gyroscope, velocimeter, magnetometer, position etc.. The Fleet1Tenth needs a gyroscope, a velocimeter, a position and an orientation sensor. These type of sensors are attached to a site which has to be specified inside the 3D object itself. In case of the Fleet1Tenth it's the origin of its coordinate frame.
+MuJoCo provides sensor modeling capabilities. There is a whole range of sensors that can be checked out in the MuJoCo documentation (https://mujoco.readthedocs.io/en/stable/XMLreference.html?highlight=sensor#sensor). These include  accelerometer, gyroscope, velocimeter, magnetometer, position etc.. The Fleet1Tenth needs a gyroscope, a velocimeter, a position and an orientation sensor. The first two sensors are attached to a site which has to be specified inside the 3D object itself. The framepos and framequat sensors are also attached to the site, but they can also be attached to bodies, xbodies, geoms or camera. In case of the Fleet1Tenth the site is at the origin of its coordinate frame.
 
 The sensors need to be added in the <sensor> element of the XML tree.
 
