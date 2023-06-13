@@ -88,12 +88,13 @@ The blue box geom is now part of the body element called pendulum. Inside it, th
 
 In this section, the components and the structure of the virtual Fleet1Tenth model are discussed.
 
-A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around in the world, and an "inertial" property in which its mass and inertia can be specified. As a first step, the wheels are added:
+A 3D mesh is not available for the car, so it is constructed out of MuJoCo's built in shapes. It needs a cylinder for each wheel, and some rectangular boxes for the chassis. The main body has a free joint to be able to move around in the world, an "inertial" property in which its mass and inertia can be specified and a "site" which will later be needed to attach sensors to the object. As a first step, the wheels are added:
 
 ```xml
 <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
     <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
     <joint name="virtfleet1tenth_0" type="free" />
+    <site name="virtfleet1tenth_0_cog" pos="0 0 0" />
 
     <body name="virtfleet1tenth_0_wheelfl" quat="1 0 0 0">
         <geom name="virtfleet1tenth_0_wheelfl" type="cylinder" size=".052388 .022225"
@@ -151,7 +152,6 @@ The model with the "chassis":
 
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/f1083b40-072f-43dc-9b8a-91bbda3a2563">
 
-<br></br>
 
 ### Adding joints to a model
 
@@ -174,7 +174,6 @@ A joint element can have attributes such as frictionloss, damping and armature. 
 
 The joint responsible for rolling is at the same position as the geom (the position of the geom specifies the position of the center of it). The steer joint is a bit shifted to the inside because the real wheel rotates about a vertical axis at inner side of the wheel.
 
-<br></br>
 
 ### Adding actuators to a model
 
@@ -197,5 +196,18 @@ To add actuators, the <actuator> element of the XML tree needs to be used. Here,
 </actuator>
 ```
 
-<br></br>
+### Adding sensors to a model
+
+MuJoCo provides sensor modeling capabilities. There is a whole range of sensors that can be checked out in the MuJoCo documentation (https://mujoco.readthedocs.io/en/stable/XMLreference.html?highlight=sensor#sensor). These include  accelerometer, gyroscope, velocimeter, magnetometer, position etc.. The Fleet1Tenth needs a gyroscope, a velocimeter, a position and an orientation sensor. These type of sensors are attached to a site which has to be specified inside the 3D object itself. In case of the Fleet1Tenth it's the origin of its coordinate frame.
+
+The sensors need to be added in the <sensor> element of the XML tree.
+
+```xml
+<sensor>
+    <gyro site="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_gyro" />
+    <velocimeter site="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_velocimeter" />
+    <framepos objtype="site" objname="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_posimeter" />
+    <framequat objtype="site" objname="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_orimeter" />
+</sensor>
+```
 
