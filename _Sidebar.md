@@ -1,4 +1,7 @@
 [[Mujoco-Simulator Documentation|Home]]
   * [[Overview|Overview]]
   * [[Modeling In MuJoCo|Modeling In MuJoCo]]
+  * [[Tutorial|Tutorial]]
+    * [[PassiveDisplay|Passive Display Tutorial]]
+    * [[ActiveSimulator|Active Simulator Tutorial]]
   * [[Code Reference|Code Reference]]
