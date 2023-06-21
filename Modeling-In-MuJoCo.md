@@ -213,7 +213,7 @@ To add actuators, the <actuator> element of the XML tree needs to be used. Here,
 
 ### Adding sensors to the model
 
-MuJoCo provides sensor modeling capabilities. There is a whole range of sensors that can be checked out in the MuJoCo documentation (https://mujoco.readthedocs.io/en/stable/XMLreference.html?highlight=sensor#sensor). These include  accelerometer, gyroscope, velocimeter, magnetometer, position etc.. The Fleet1Tenth needs a gyroscope, a velocimeter, a position and an orientation sensor. The first two sensors are attached to a site which has to be specified inside the 3D object itself. The framepos and framequat sensors are also attached to the site, but they can also be attached to bodies, xbodies, geoms or camera. In case of the Fleet1Tenth the site is at the origin of its coordinate frame.
+MuJoCo provides sensor modeling capabilities. There is a whole range of sensors that can be checked out in the [MuJoCo documentation](https://mujoco.readthedocs.io/en/stable/XMLreference.html?highlight=sensor#sensor). These include  accelerometer, gyroscope, velocimeter, magnetometer, position etc.. The Fleet1Tenth needs a gyroscope, a velocimeter, a position and an orientation sensor. The first two sensors are attached to a site which has to be specified inside the 3D object itself. The framepos and framequat sensors are also attached to the site, but they can also be attached to bodies, xbodies, geoms or camera. In case of the Fleet1Tenth the site is at the origin of its coordinate frame.
 
 The sensors need to be added in the <sensor> element of the XML tree.
 
@@ -225,6 +225,29 @@ The sensors need to be added in the <sensor> element of the XML tree.
     <framequat objtype="site" objname="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_orimeter" />
 </sensor>
 ```
+
+### Defining friction between two specific objects
+
+The MuJoCo grouping element <contact/> serves the purpose to create predefined geom pairs that will be checked for collision. Unlike dynamically generated pairs whose properties are inferred from the corresponding geom properties, the pairs created here specify all their properties explicitly or through defaults, and the properties of the individual geoms are not used. Anisotropic friction can only be created with this element.
+
+For the Fleet1Tenth car, contact pairs are defined between wheel and floor.
+
+```xml
+<contact>
+    <pair geom1="virtfleet1tenth_0_wheelfl" geom2="roundabout" condim="6"
+         friction="2.5 2.5 .009 .0001 .0001" />
+    <pair geom1="virtfleet1tenth_0_wheelfr" geom2="roundabout" condim="6"
+        friction="2.5 2.5 .009 .0001 .0001" />
+    <pair geom1="virtfleet1tenth_0_wheelrl" geom2="roundabout" condim="6"
+        friction="2.5 2.5 .009 .0001 .0001" />
+    <pair geom1="virtfleet1tenth_0_wheelrr" geom2="roundabout" condim="6"
+        friction="2.5 2.5 .009 .0001 .0001" />
+</contact>
+```
+The roundabout represents the floor, because even though it has a 3m x 3m texture, it is an infinite plane for collision detection purposes (as stated in the [MuJoCo docs](https://mujoco.readthedocs.io/en/latest/XMLreference.html?highlight=plane#body-geom)) and this is the topmost plane in the scene.
+
+condim="6" means that the contact can oppose motion in all relative degrees of freedom between the two geoms. In particular it adds rolling friction, which can be used for example to stop a ball from rolling indefinitely on a plane. It can also be used to model rolling friction between tires and a road, and in general to stabilize contacts.
+
 
 ### The final Fleet1Tenth model
 
@@ -329,4 +352,5 @@ A scene containing one single Fleet1Tenth car:
 ```
 
 Visual representation:
+
 ![tut02](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/b160fbe4-836e-421a-b31f-6389bb1d2279)
