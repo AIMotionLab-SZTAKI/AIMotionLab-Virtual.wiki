@@ -84,6 +84,21 @@ If this xml is compiled and displayed, this should be seen:
 The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The joint is placed at one of the endpoints of the magenta geom. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis.
 
 
+### Including another MJCF model
+Multiple XML files can be used to build a single MJCF model. A XML file can be included in another by the following syntax:
+
+```xml
+<include file="scene.xml" />
+```
+
+This way, all the materials, textures, meshes, objects and other elements that can be reused can be separated in a different file.
+In the case of this project, there is a base XML file (xml_models/scene.xml) that contains the AIMotionLab 3D model and a number of meshes, textures and materials. This file can be included in all the other generated XML files and it usually is.
+
+It contains the following objects:
+
+![tut01](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/2106bb99-04da-4b0c-a2e0-c58529ce2e92)
+
+
 ## Building the MuJoCo model of the Fleet1Tenth car
 
 In this section, the components and the structure of the virtual Fleet1Tenth model are discussed.
@@ -114,7 +129,7 @@ A 3D mesh is not available for the car, so it is constructed out of MuJoCo's bui
     </body>
 </body>
 ```
-In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom.
+In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom. The material of the wheel is defined in the "scene.xml" base XML file, so for this snippet to compile, the base XML needs to be included as discussed in the previous section.
 If displayed, it'd look like this, where the tiny sphere in the middle is the visual representation of the site:
 
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/7aa4a5dc-e631-4a66-9268-79e41db34212" width="400" >
