@@ -15,7 +15,7 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 
 ## Structure of the packages
-All the classes are in the classes package, except for SceneXmlGenerator which is in util.
+All the classes (except for SceneXmlGenerator) are in the classes package which corresponds to the classes directory in the repository.
 These classes consist of
 * base classes: MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, Display
 * ActiveSimulator
@@ -26,3 +26,5 @@ These classes consist of
 * GeomControl, LqrLoadControl, LtvLqrLoadControl
 * HookedDroneTrajectory
 * PressureSampler
+
+The SceneXmlGenerator class is in package util (util directory in the repository). The util package also contains modules mujoco_helper and util. The mujoco_helper module contains a low-pass filter class and a set of functions that can be useful during setup and simulation.
