@@ -18,6 +18,7 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 All the classes (except for SceneXmlGenerator) are in the classes package which corresponds to the classes directory in the repository.
 These classes consist of
 * base classes: MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, Display
+* PassiveDisplay
 * ActiveSimulator
 * Car, CarMocap
 * Drone, DroneHooked, DroneMocap, DroneMocapHooked
