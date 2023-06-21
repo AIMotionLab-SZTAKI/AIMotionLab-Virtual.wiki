@@ -7,7 +7,7 @@ PassiveDisplay is in the classes package (classes directory in this repository).
 
 ## Usage of the class
 
-### With a simple scene
+### Usage with a simple scene
 First let's create an XML file that can be loaded using this class. The XML file will be the first example from [[Modeling In MuJoCo|Modeling In MuJoCo]] which contains two boxes:
 ```xml
 <mujoco model="Example">
