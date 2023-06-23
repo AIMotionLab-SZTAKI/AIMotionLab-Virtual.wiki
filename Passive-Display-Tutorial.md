@@ -112,7 +112,7 @@ The parser method DroneMocap.parse looks like this:
 
 ```python
     @staticmethod
-    def parse(data, model):
+    def parse(data: mujoco.MjData, model: mujoco.MjModel):
 
         body_names = mujoco_helper.get_body_name_list(model)
 
