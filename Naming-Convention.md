@@ -2,6 +2,8 @@ Fot the parser methods to be able to parse moving objects or mocap objects, the 
 
 Replace 'n' with the index of the vehicle.
 
+### Drones
+
 real crazyflie (mocap crazyflie):
 * body name: ```realcrazyflie_n```
 
@@ -25,13 +27,6 @@ virtual bumblebee with hook (simulated bumblebee with hook):
 * free joint name: ```virtbumblebee_hooked_n```
 * hook joint name: ```virtbumblebee_hooked_n_hook```
 
-real fleet1tenth (mocap fleet1tenth):
-* body name: ```realfleet1tenth_n```
-
-virtual fleet1tenth:
-* body name: ```virtfleet1tenth_n```
-* free joint name: ```virtfleet1tenth_n```
-* to be completed!!!
 
 site for drone center of gravity:
 * ```drone_name_cog```
@@ -68,3 +63,13 @@ sensors for drone:
 * ```drone_name_posimeter```
 * ```drone_name_orimeter```
 * ```drone_name_ang_accelerometer```
+
+### Cars
+
+real fleet1tenth (mocap fleet1tenth):
+* body name: ```realfleet1tenth_n```
+
+virtual fleet1tenth:
+* body name: ```virtfleet1tenth_n```
+* free joint name: ```virtfleet1tenth_n```
+* to be completed!!!
