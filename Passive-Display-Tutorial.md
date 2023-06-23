@@ -182,4 +182,4 @@ The mocap bumblebee in the scene:
 
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
 
-To mirror the motion of a real world drone, the PassiveDisplay should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack(). As of now, only Optitrack is supported and only if the python version is < 3.10.
+To mirror the motion of a real world drone, the PassiveDisplay should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack() before calling run(). As of now, only Optitrack is supported and only if the python version is < 3.10 (handicap of motioncapture library).
