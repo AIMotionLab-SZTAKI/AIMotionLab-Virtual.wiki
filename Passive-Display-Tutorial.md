@@ -178,4 +178,6 @@ class DroneMocap(MovingMocapObject):
         self.set_propeller_speed(21.6)
 ```
 
+The mocap bumblebee in the scene:
+
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
