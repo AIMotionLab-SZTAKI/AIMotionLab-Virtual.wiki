@@ -157,6 +157,6 @@ The parser method DroneMocap.parse looks like this:
         return realdrones
 ```
 
-The method looks for bodies in the MJCF model that follow a naming convention (see [[Naming Convention|Naming Convention]]). In this case, the name of the top level body of the drone is realbumblebee_0. The parser method
+The method looks for bodies in the MJCF model that follow a naming convention (see [[Naming Convention|Naming Convention]]). In this case, the name of the top level body of the drone is realbumblebee_0. When the parser method finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object.
 
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
