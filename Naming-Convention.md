@@ -27,7 +27,7 @@ virtual bumblebee with hook (simulated bumblebee with hook):
 * free joint name: ```virtbumblebee_hooked_n```
 * hook joint name: ```virtbumblebee_hooked_n_hook```
 
-4 actuators per drone:
+4 actuators per virtual drone:
 * ```drone_name_actr1```
 * ```drone_name_actr2```
 * ```drone_name_actr3```
@@ -115,4 +115,133 @@ real fleet1tenth (mocap fleet1tenth):
 virtual fleet1tenth:
 * body name: ```virtfleet1tenth_n```
 * free joint name: ```virtfleet1tenth_n```
-* to be completed!!!
+
+virtual car wheel body names:
+  * ```car_name_wheelfl```
+  * ```car_name_wheelfr```
+  * ```car_name_wheelrl```
+  * ```car_name_wheelrr```
+
+virtual car wheel joint names:
+  * ```car_name_wheelfl_steer```
+  * ```car_name_wheelfr_steer```
+  * ```car_name_wheelfl```
+  * ```car_name_wheelfr```
+  * ```car_name_wheelrl```
+  * ```car_name_wheelrr```
+
+virtual car actuators:
+* engine:
+  * ```car_name_wheelfl_actr```
+  * ```car_name_wheelfr_actr```
+  * ```car_name_wheelrl_actr```
+  * ```car_name_wheelrr_actr```
+* steer:
+  * ```car_name_wheelfl_actr_steer```
+  * ```car_name_wheelfr_actr_steer```
+
+virtual car sensors:
+* ```car_name_gyro```
+* ```car_name_velocimeter```
+* ```car_name_posimeter```
+* ```car_name_orimeter```
+
+### Example for virtual fleet1tenth
+
+```xml
+<mujoco>
+    <include file="scene.xml" />
+    <worldbody>
+        <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
+            <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
+            <joint name="virtfleet1tenth_0" type="free" />
+            <site name="virtfleet1tenth_0_cog" pos="0 0 0" />
+            <geom name="virtfleet1tenth_0_chassis_b" type="box" size=".10113 .1016 .02"
+                pos="-.06 0 0" rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_chassis_f" type="box" size=".06 .07 .02" pos=".10113 0 0"
+                rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_front" type="box" size=".052388 .02 .02" pos=".2135 0 0"
+                rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_back" type="box" size=".052388 .02 .02" pos="-.2135 0 0"
+                rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_front_bumper" type="box" size=".005 .09 .02"
+                pos=".265888 0 0.02" rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_back_bumper" type="box" size=".005 .08 .02"
+                pos="-.265888 0 0.02" rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_number" type="cylinder" size=".01984 .03" pos=".12 0 .05"
+                rgba="0.1 0.1 0.1 1.0" />
+            <geom name="virtfleet1tenth_0_camera" type="box" size=".012 .06 0.02" pos=".18 0 .08" />
+            <geom name="virtfleet1tenth_0_camera_holder" type="box" size=".012 .008 .02"
+                pos=".18 0 .04" />
+            <geom name="virtfleet1tenth_0_circuits" type="box" size=".08 .06 .03" pos="-.05 0 .05"
+                rgba="0.85 0.2 0.2 1.0" />
+            <geom name="virtfleet1tenth_0_antennal" type="box" size=".007 .004 .06"
+                pos="-.16 -.01 .105" euler="0.2 0 0" rgba=".1 .1 .1 1.0" />
+            <geom name="virtfleet1tenth_0_antennar" type="box" size=".007 .004 .06"
+                pos="-.16 .01 .105" euler="-0.2 0 0" rgba=".1 .1 .1 1.0" />
+            <geom name="virtfleet1tenth_0_antenna_holder" type="box" size=".008 .008 .02"
+                pos="-.16 0 .04" rgba=".1 .1 .1 1.0" />
+            <body name="virtfleet1tenth_0_wheelfl">
+                <joint name="virtfleet1tenth_0_wheelfl_steer" type="hinge" pos="0.16113 .10016 0"
+                    limited="true" frictionloss="0.2" damping="0.2" armature="0.001"
+                    range="-0.6 0.6" axis="0 0 1" />
+                <joint name="virtfleet1tenth_0_wheelfl" type="hinge" pos="0.16113 .122385 0"
+                    axis="0 1 0" frictionloss="0.01" damping="0.00001" armature="0.05"
+                    limited="false" />
+                <geom name="virtfleet1tenth_0_wheelfl" type="cylinder" size=".052388 .022225"
+                    pos="0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+            </body>
+            <body name="virtfleet1tenth_0_wheelrl">
+                <joint name="virtfleet1tenth_0_wheelrl" type="hinge" pos="-0.16113 .122385 0"
+                    axis="0 1 0" frictionloss="0.01" damping="0.00001" armature="0.05"
+                    limited="false" />
+                <geom name="virtfleet1tenth_0_wheelrl" type="cylinder" size=".052388 .022225"
+                    pos="-0.16113 .122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+            </body>
+            <body name="virtfleet1tenth_0_wheelfr">
+                <joint name="virtfleet1tenth_0_wheelfr_steer" type="hinge" pos="0.16113 -.10016 0"
+                    limited="true" frictionloss="0.2" damping="0.2" armature="0.001"
+                    range="-0.6 0.6" axis="0 0 1" />
+                <joint name="virtfleet1tenth_0_wheelfr" type="hinge" pos="0.16113 -.122385 0"
+                    axis="0 1 0" frictionloss="0.01" damping="0.00001" armature="0.05"
+                    limited="false" />
+                <geom name="virtfleet1tenth_0_wheelfr" type="cylinder" size=".052388 .022225"
+                    pos="0.16113 -.122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+            </body>
+            <body name="virtfleet1tenth_0_wheelrr">
+                <joint name="virtfleet1tenth_0_wheelrr" type="hinge" pos="-0.16113 -.122385 0"
+                    axis="0 1 0" frictionloss="0.01" damping="0.00001" armature="0.05"
+                    limited="false" />
+                <geom name="virtfleet1tenth_0_wheelrr" type="cylinder" size=".052388 .022225"
+                    pos="-0.16113 -.122385 0" mass="0.1" material="material_check" euler="1.571 0 0" />
+            </body>
+        </body>
+    </worldbody>
+    <contact>
+        <pair geom1="virtfleet1tenth_0_wheelfl" geom2="roundabout" condim="6"
+            friction="2.5 2.5 .009 .0001 .0001" />
+        <pair geom1="virtfleet1tenth_0_wheelfr" geom2="roundabout" condim="6"
+            friction="2.5 2.5 .009 .0001 .0001" />
+        <pair geom1="virtfleet1tenth_0_wheelrl" geom2="roundabout" condim="6"
+            friction="2.5 2.5 .009 .0001 .0001" />
+        <pair geom1="virtfleet1tenth_0_wheelrr" geom2="roundabout" condim="6"
+            friction="2.5 2.5 .009 .0001 .0001" />
+    </contact>
+    <actuator>
+        <motor name="virtfleet1tenth_0_wheelfl_actr" joint="virtfleet1tenth_0_wheelfl" />
+        <motor name="virtfleet1tenth_0_wheelfr_actr" joint="virtfleet1tenth_0_wheelfr" />
+        <motor name="virtfleet1tenth_0_wheelrl_actr" joint="virtfleet1tenth_0_wheelrl" />
+        <motor name="virtfleet1tenth_0_wheelrr_actr" joint="virtfleet1tenth_0_wheelrr" />
+        <position forcelimited="true" forcerange="-5 5" name="virtfleet1tenth_0_wheelfl_actr_steer"
+            joint="virtfleet1tenth_0_wheelfl_steer" kp="15" />
+        <position forcelimited="true" forcerange="-5 5" name="virtfleet1tenth_0_wheelfr_actr_steer"
+            joint="virtfleet1tenth_0_wheelfr_steer" kp="15" />
+    </actuator>
+    <sensor>
+        <gyro site="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_gyro" />
+        <velocimeter site="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_velocimeter" />
+        <framepos objtype="site" objname="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_posimeter" />
+        <framequat objtype="site" objname="virtfleet1tenth_0_cog" name="virtfleet1tenth_0_orimeter" />
+    </sensor>
+</mujoco>
+```
