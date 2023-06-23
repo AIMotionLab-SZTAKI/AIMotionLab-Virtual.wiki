@@ -64,7 +64,7 @@ Calls load_model(), and then checks for drones in the model that follow the nami
   
 Description:
   
-Makes the glfw.window_should_close(self.window) method public.
+Makes the glfw.window_should_close() method public.
 
   ```
   set_key_{key}_callback(self, callback_function):
