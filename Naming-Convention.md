@@ -7,33 +7,25 @@ Replace 'n' with the index of the vehicle.
 real crazyflie (mocap crazyflie):
 * body name: ```realcrazyflie_n```
 
+real bumblebee (mocap bumblebee):
+* body name: ```realbumblebee_n```
+
 virtual crazyflie (simulated crazyflie):
 * body name: ```virtcrazyflie_n```
 * free joint name: ```virtcrazyflie_n```
 
-real bumblebee (mocap bumblebee):
-* body name: ```realbumblebee_n```
-	
 virtual bumblebee (simulated bumblebee):
 * body name: ```virtbumblebee_n```
 * free joint name: ```virtbumblebee_n```
 
 real bumblebee with hook (mocap bumblebee with mocap hook):
 * body name: ```realbumblebee_hooked_n```
-* hook joint name: ```realdrone_hooked_n_hook```
+* hook joint name: ```realbumblebee_hooked_n_hook```
 
 virtual bumblebee with hook (simulated bumblebee with hook):
 * body name: ```virtbumblebee_hooked_n```
 * free joint name: ```virtbumblebee_hooked_n```
 * hook joint name: ```virtbumblebee_hooked_n_hook```
-
-
-site for drone center of gravity:
-* ```drone_name_cog```
-
-site for simulated hook end:
-* ```drone_name_rod_end```
-	
 
 4 actuators per drone:
 * ```drone_name_actr1```
@@ -56,7 +48,8 @@ sensors for drone:
 * ```drone_name_ang_accelerometer```
 
 ### Example for virtual crazyflie
-```
+
+```xml
 <mujoco>
     <include file="scene.xml" />
     <worldbody>
