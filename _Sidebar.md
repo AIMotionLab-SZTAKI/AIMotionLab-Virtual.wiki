@@ -4,4 +4,5 @@
   * [[Tutorial|Tutorial]]
     * [[PassiveDisplay|Passive Display Tutorial]]
     * [[ActiveSimulator|Active Simulator Tutorial]]
+    * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
   * [[Code Reference|Code Reference]]
