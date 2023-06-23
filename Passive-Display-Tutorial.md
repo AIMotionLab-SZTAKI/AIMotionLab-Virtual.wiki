@@ -157,6 +157,25 @@ The parser method DroneMocap.parse looks like this:
         return realdrones
 ```
 
-The method looks for bodies in the MJCF model that follow a naming convention (see [[Naming Convention|Naming Convention]]). In this case, the name of the top level body of the drone is realbumblebee_0. When the parser method finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object.
+The method looks for bodies in the MJCF model that follow a naming convention (see [[Naming Convention|Naming Convention]]). In this case, the name of the top level body of the drone is realbumblebee_0. When the parser method finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
+
+```python
+class DroneMocap(MovingMocapObject):
+    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, drone_mocapid, name_in_motive, name_in_xml):
+
+        super().__init__(name_in_xml, name_in_motive)
+        self.data = data
+        self.name_in_xml = name_in_xml
+        self.name_in_motive = name_in_motive
+        self.mocapid = drone_mocapid
+        #print(name_in_xml)
+
+        self.prop1_jnt = data.joint(name_in_xml + "_prop1")
+        self.prop2_jnt = data.joint(name_in_xml + "_prop2")
+        self.prop3_jnt = data.joint(name_in_xml + "_prop3")
+        self.prop4_jnt = data.joint(name_in_xml + "_prop4")
+
+        self.set_propeller_speed(21.6)
+```
 
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
