@@ -54,7 +54,8 @@ When the script is run, a window displaying the scene appears in which the user 
 ![tut00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/a654373a-9fe4-49d3-bc61-93cc7c3bc350)
 
 ### Usage with a scene that contains mocap objects
-The following scene contains a mocap bumblebee. In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
+#### Parsing mocap objects in the MJCF model
+The following XML contains a mocap bumblebee. In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
 
 ```xml
 <mujoco>
@@ -105,6 +106,57 @@ display = PassiveDisplay("xml_models/built_scene.xml", 0.02, None, mocap_parsers
 display.run()
 ```
 
-This time, the DroneMocap class needs to be imported so that its parser method can be passed to the PassiveDisplay instance. This way, the class will be able to parse all the mocap drones from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the PassiveDisplay class needs to know what kind of objects there are in the model.
+This time, the DroneMocap class needs to be imported so that its parser method can be passed to the PassiveDisplay instance. This way, the class will be able to parse all the mocap drones from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the PassiveDisplay class needs to know what objects there are in the model.
+
+The parser method DroneMocap.parse looks like this:
+
+```python
+    @staticmethod
+    def parse(data, model):
+
+        body_names = mujoco_helper.get_body_name_list(model)
+
+        realdrones = []
+        icf = 0
+        ibb = 0
+        for _name in body_names:
+
+            _name_cut = _name[:len(_name) - 1]
+
+            if _name.startswith("realbumblebee_hooked") and not _name.endswith("hook") and not _name_cut.endswith("prop"):
+                hook = DroneMocap.find_mocap_hook_for_drone(body_names, _name)
+                if hook:
+
+                    drone_mocapid = model.body(_name).mocapid[0]
+
+                    d = DroneMocapHooked(model, data, drone_mocapid, "bb" + str(ibb + 1), _name, hook)
+
+                    realdrones += [d]
+                    ibb += 1
+
+                else:
+                    print("Error: did not find hook body for this drone: " +
+                          _name + " ... Ignoring drone.")
+
+            elif _name.startswith("realbumblebee") and not _name.endswith("hook") and not _name_cut.endswith("prop"):
+
+                drone_mocapid = model.body(_name).mocapid[0]
+
+                d = DroneMocap(model, data, drone_mocapid, "bb" + str(ibb + 1), _name)
+                realdrones += [d]
+                ibb += 1
+
+            elif _name.startswith("realcrazyflie") and not _name_cut.endswith("prop"):
+
+                drone_mocapid = model.body(_name).mocapid[0]
+
+                d = DroneMocap(model, data, drone_mocapid, "cf" + str(icf + 1), _name)
+                realdrones += [d]
+                icf += 1
+
+        return realdrones
+```
+
+The method looks for bodies in the MJCF model that follow a naming convention (see [[Naming Convention|Naming Convention]]). In this case, the name of the top level body of the drone is realbumblebee_0. The parser method
 
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
