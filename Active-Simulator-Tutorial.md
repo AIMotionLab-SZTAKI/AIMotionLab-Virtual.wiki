@@ -6,3 +6,5 @@ The ActiveSimulator class implements the following functionalities:
 * automatic video recording based on predefined time intervals
 * simulation of a scenario without graphics
 
+This class is in the classes package which corresponds to the classes directory in this repository.
+ActiveSimulator is a child class of Display which is also in the classes package.
