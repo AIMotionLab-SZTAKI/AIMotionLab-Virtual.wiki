@@ -85,7 +85,7 @@ The blue box geom is now part of the body element called pendulum. Inside it, th
 
 
 ### Including another MJCF model
-Multiple XML files can be used to build a single MJCF model. A XML file can be included in another by the following syntax:
+Multiple XML files can be used to build a single MJCF model. An XML file can be included in another by the following syntax:
 
 ```xml
 <include file="scene.xml" />
