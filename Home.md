@@ -2,7 +2,7 @@ Welcome to the Mujoco-Simulator documentation.
 
 * [[Overview|Overview]]
 * [[Modeling In Mujoco|Modeling In Mujoco]]
-* [[Tutorial|Tutorial]]
+* [[Tutorials|Tutorials]]
 * [[Code Reference|Code Reference]]
 
 
