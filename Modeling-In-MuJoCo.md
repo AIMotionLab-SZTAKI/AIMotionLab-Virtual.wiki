@@ -350,7 +350,7 @@ A scene containing one single Fleet1Tenth car:
     </sensor>
 </mujoco>
 ```
-
+Several more geoms were added to the model to imitate the parts of the car.
 Visual representation:
 
 ![tut02](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/b160fbe4-836e-421a-b31f-6389bb1d2279)
