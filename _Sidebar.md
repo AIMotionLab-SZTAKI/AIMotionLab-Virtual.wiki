@@ -1,7 +1,7 @@
 [[Mujoco-Simulator Documentation|Home]]
   * [[Overview|Overview]]
   * [[Modeling In MuJoCo|Modeling In MuJoCo]]
-  * [[Tutorial|Tutorial]]
+  * [[Tutorials|Tutorials]]
     * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
     * [[PassiveDisplay|Passive Display Tutorial]]
     * [[ActiveSimulator|Active Simulator Tutorial]]
