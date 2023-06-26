@@ -55,7 +55,7 @@ When the script is run, a window displaying the scene appears in which the user 
 
 ### Usage with a scene that contains mocap objects
 #### Parsing mocap objects in the MJCF model
-The following XML contains a mocap bumblebee. In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
+The following XML contains a mocap bumblebee: its top-level body has mocap="true". In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
 
 ```xml
 <mujoco>
