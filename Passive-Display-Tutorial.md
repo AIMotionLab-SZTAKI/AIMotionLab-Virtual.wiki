@@ -182,4 +182,51 @@ The mocap bumblebee in the scene:
 
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
 
-To mirror the motion of a real world drone, the PassiveDisplay should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack() before calling run(). As of now, only Optitrack is supported and only if the python version is < 3.10 (handicap of motioncapture library).
+To mirror the motion of a real world drone, the PassiveDisplay should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack(), or by pressing 'c' on the keyboard, when the class is already running. As of now, only Optitrack is supported and only if the python version < 3.10 (handicap of motioncapture library).
+
+To make the PassiveDisplay class update the position and orientation of the mocap objects, the objects' name must match that of the names in the Motive stream (Motive is the software that handles the Optitrack motion capture system). To see and set the names of the objects, press 'n' when the class is already running. This produces a pop-up window:
+
+![tut03](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/6e6097a5-46b2-441b-ab31-2c741fa46198)
+
+This window displays the complete list of parsed mocap objects. On the left, their name in XML is displayed while on the right their name in Motive can be seen or set. To have the objects position and orientation updated, make sure that their name match the corresponding name ticked in Motive.
+
+### Usage of the class with SceneXmlGenerator
+
+The XML file does not have to be created by hand, in fact the previous example was generated programmatically. There is a utility class called SceneXmlGenerator in the util package (util directory in this repository) which supports the generation of all the currently used vehicles, obstackles and buildings. Its tutorial can be accessed [[here|Scene Xml Generator Tutorial]].
+
+A scene can be built and displayed the following way:
+
+```python
+from classes.passive_display import PassiveDisplay
+from classes.drone import DroneMocap
+from classes.car import CarMocap
+from util.xml_generator import SceneXmlGenerator
+import os
+
+abs_path = os.path.dirname(os.path.abspath(__file__))
+xml_path = os.path.join(abs_path, "..", "xml_models")
+xml_base_filename = "scene.xml"
+save_filename = "built_scene.xml"
+
+scene_generator = SceneXmlGenerator(xml_base_filename)
+scene_generator.add_drone("0 0 1", "1 0 0 0", "0 1 0 1", False, "bumblebee")
+scene_generator.add_car("0 0 0", "1 0 0 0", "1 0 0 1", False)
+scene_generator.add_hospital("0 1 0", "1 0 0 0")
+scene_generator.save_xml(os.path.join(xml_path,save_filename))
+
+mocap_parsers = [DroneMocap.parse, CarMocap.parse]
+display = PassiveDisplay(os.path.join(xml_path, save_filename), 0.02, None, mocap_parsers, False)
+
+
+display.run()
+```
+
+The model lookes like this:
+
+![tut04](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/60583dc5-b7c6-448d-8f3e-4f6736672dba)
+
+There is a green mocap Bumblebee, a red mocap Fleet1Tenth and a hospital in it. The Bumblebee's position is (0, 0, 1); its orientation is given by the (1, 0, 0, 0) quaternion; its color is specified by the third input: (0, 1, 0, 1) which is an RGBA vector (green); the fourth input determines that it's not a simulated object but a mocap one; and the fifth input specifies the drone's type. The Fleet1Tenth's position is (0, 0, 0); its orientation is also (1, 0, 0, 0); its color is (1, 0, 0, 1) (red in RGBA); and the fourth input specifies that it is not a simulated object, but a mocap one.
+
+Notice that the list of mocap parsers now contains CarMocap.parse as well. Therefore, the PassiveDisplay class is able to parse all the mocap car objects. If 'n' is pressed on the keyboard, the pop-up window now also contains the mocap Fleet1Tenth (realfleet1tenth_0):
+
+![tut05](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/8539dbcc-8c07-49cc-96a6-5163244bcddb)
