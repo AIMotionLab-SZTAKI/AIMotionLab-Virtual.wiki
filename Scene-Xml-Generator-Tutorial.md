@@ -25,7 +25,7 @@ These objects include:
     * Cars:
       * Fleet1Tenth (with or without a 95cm rod sticking out of it vertically)
 
-* Payloads for the bumblebee to carry:
+* Simulated or mocap payloads for the bumblebee to carry:
   * Rectangular box shape
   * Teardrop shape
 
