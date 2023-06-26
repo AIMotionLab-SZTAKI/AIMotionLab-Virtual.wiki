@@ -8,6 +8,7 @@ These objects include:
   * Parking lot
   * Obstacle poles
   * Landing zones
+
 * Vehicles:
   * Simulated
     * Quadcopters:
@@ -23,6 +24,7 @@ These objects include:
       * Bumblebee with a mocap hook
     * Cars:
       * Fleet1Tenth (with or without a 95cm rod sticking out of it vertically)
+
 * Payloads for the bumblebee to carry:
   * Rectangular box shape
   * Teardrop shape
