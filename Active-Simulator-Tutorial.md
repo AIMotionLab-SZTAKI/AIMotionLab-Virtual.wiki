@@ -8,3 +8,6 @@ The ActiveSimulator class implements the following functionalities:
 
 This class is in the classes package which corresponds to the classes directory in this repository.
 ActiveSimulator is a child class of Display which is also in the classes package.
+
+## Goal
+The main goal of this class is to enable us to simulate vehicles with the same controllers and trajectories as in real life.
