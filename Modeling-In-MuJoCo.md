@@ -228,7 +228,7 @@ The sensors need to be added in the <sensor> element of the XML tree.
 
 ### Defining friction between two specific objects
 
-The MuJoCo grouping element <contact/> serves the purpose to create predefined geom pairs that will be checked for collision. Unlike dynamically generated pairs whose properties are inferred from the corresponding geom properties, the pairs created here specify all their properties explicitly or through defaults, and the properties of the individual geoms are not used. Anisotropic friction can only be created with this element.
+The MuJoCo grouping element <contact> serves the purpose to create predefined geom pairs that will be checked for collision. Unlike dynamically generated pairs whose properties are inferred from the corresponding geom properties, the pairs created here specify all their properties explicitly or through defaults, and the properties of the individual geoms are not used. Anisotropic friction can only be created with this element.
 
 For the Fleet1Tenth car, contact pairs are defined between wheel and floor.
 
