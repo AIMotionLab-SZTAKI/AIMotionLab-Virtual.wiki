@@ -5,3 +5,5 @@ The tutorials can be accessed by the following links:
 * [[PassiveDisplay|Passive Display Tutorial]] class
 
 * [[ActiveSimulator|Active Simulator Tutorial]] class
+
+* [[How to create a new type of object|Creating a new controlled object type]]
