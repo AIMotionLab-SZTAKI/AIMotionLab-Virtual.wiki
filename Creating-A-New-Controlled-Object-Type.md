@@ -14,7 +14,7 @@ The steps are the following:
 - test with the ActiveSimulator class
 ```
 
-The object will have two wheels and a crossbar. Let's call the object bicycle. Each wheel will have a hinge type joint so that they can roll; and the bicycle will also have an actuator on the rear wheel, and a velocimeter sensor.
+The example object will have two wheels and a crossbar. Let's call the object bicycle. Each wheel will have a hinge type joint so that they can roll; and the bicycle will also have an actuator on the rear wheel, and a velocimeter sensor.
 
 ### Naming convention
 
