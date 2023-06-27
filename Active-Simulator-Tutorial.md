@@ -15,17 +15,17 @@ The main goal of this class is to enable us to simulate vehicles with the same c
 ## Usage with controlled vehicles
 
 ```
-create a scene with the necessary objects
+- create a scene with the necessary objects
 
-initialize ActiveSimulator with the scene and the parser methods
+- initialize ActiveSimulator with the scene and the parser methods
 
-grab the objects that need control and/or trajectory from the simulator
+- grab the objects that need control and/or trajectory from the simulator
 
-create controller and/or trajectory for the objects that need them
+- create controller and/or trajectory for the objects that need them
 
-assign the controllers and trajectories to the corresponding objects
+- assign the controllers and trajectories to the corresponding objects
 
-run the simulator
+- run the simulator
 ```
 
 First, lets create a scene that contains a Fleet1Tenth using the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class. The following code assumes that it is saved in the scripts directory of this repository.
