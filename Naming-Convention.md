@@ -1,4 +1,4 @@
-Fot the parser methods to be able to parse moving objects or mocap objects, the objects in the XML must follow a naming convention.
+Fot the parser methods and the class constructors to be able to parse moving objects or mocap objects, the objects in the XML must follow a naming convention.
 
 Replace 'n' with the index of the vehicle.
 
