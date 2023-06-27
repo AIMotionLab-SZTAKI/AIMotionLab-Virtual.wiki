@@ -29,6 +29,7 @@ Right now there are four types of objects that can take part in the simulation:
   * Actuators
   * Sensors
   * Contacts
+
 A scene can be constructed by hand which is not recommended, or by the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class which contains definitions for a set of predefined objects and can generate XML files based on them. For details on how to build models and objects, see [[Modeling In Mujoco|Modeling In Mujoco]]
 2. **Loading the model**: the model can be loaded by either the [[PassiveDisplay|Passive Display Tutorial]] class or the [[ActiveSimulator|Active Simulator Tutorial]] class that call the mujoco.MjModel.from_xml_path() to obtain the mjModel. The difference between the two classes is that the PassiveDisplay cannot do any controlled vehicle simulation. The PassiveDisplay class can be used to inspect scenes, or mirror mocap objects. On initialization, these classes call the list of object parser functions passing in the mjModel that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Naming Convention]], they create a list of corresponding Python objects and return this list. The PassiveDisplay or the ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method. Currently existing Python object types each of which having its own parser method:
   * MovingObject subclasses:
