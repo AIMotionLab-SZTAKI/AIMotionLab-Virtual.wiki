@@ -67,6 +67,6 @@ These classes consist of
 * HookedDroneTrajectory
 * PressureSampler
 
-2. **util** package (util directory in the repository): The [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class is in this package. The util package also contains modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
+2. **util** package (util directory in the repository): contains the SceneXmlGenerator class in the xml_generator module and modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
 
 3. **gui** package (gui directory in the repository): contains small graphical interfaces for constructing- and loading models and naming mocap objects during simulation.
