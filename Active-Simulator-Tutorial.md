@@ -2,7 +2,7 @@
 
 The ActiveSimulator class implements the following functionalities:
 * mirror real life objects based on motion capture system
-* simulate virtual moving objects such as quadcopters and cars
+* simulate virtual, controlled, moving objects such as quadcopters and cars
 * automatic video recording based on predefined time intervals
 * simulation of a scenario without graphics
 
@@ -29,6 +29,7 @@ ActiveSimulator is a child class of Display which is also in the classes package
 First, lets create a scene that contains a Fleet1Tenth using the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class. The following code assumes that it is saved in the scripts directory of this repository.
 
 ```python
+import os
 from util.xml_generator import SceneXmlGenerator
 from util import carHeading2quaternion
 
@@ -41,7 +42,7 @@ scene_generator = SceneXmlGenerator(xml_base_file_name)
 
 car0_name = scene_generator.add_car(pos="0 0 0.052", quat=carHeading2quaternion(0.64424), color="0.85 0.2 0.2 1.0", is_virtual=True, has_rod=False)
 
-scene.save_xml(os.path.join(xml_path, save_filename))
+scene_generator.save_xml(os.path.join(xml_path, save_filename))
 ```
 
 Now that the scene is saved, lets load it with the ActiveSimulator.
@@ -67,6 +68,7 @@ Here, car0 is an instance of the Car class that's been parsed by the simulator u
 
 ```python
 from classes.car_classes import CarTrajectory, CarLPVController
+import numpy as np
 
 car0_trajectory = CarTrajectory()
 
@@ -116,3 +118,22 @@ while not simulator.glfw_window_should_close():
 simulator.close()
 ```
 
+If simulation data of the car is needed, the following can be done.
+
+```python
+i = 0
+x=[]
+y=[]
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+    st = car0.get_state()
+    x.append(st["pos_x"])
+    y.append(st["pos_y"])
+    i += 1
+simulator.close()
+
+plt.plot(x,y)
+plt.axis('equal')
+plt.show()
+
+```
