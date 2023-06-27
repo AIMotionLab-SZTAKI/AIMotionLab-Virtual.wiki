@@ -24,7 +24,7 @@ The example object will have two wheels and a crossbar. Let's call the object bi
 * velocimeter sensor name: ```virtbicycle_n_velocimeter```
 
 ### XML model
-Next, let's build it in an XML file:
+Next, let's build it in an XML file. The object's top-level body will contain an inertia definition, a free joint, a site for attaching the sensors, a geom for the crossbar, and two more bodies for the wheels. The wheel bodies each will contain a hinge type joint and a cylinder type geom.
 
 ```xml
 <mujoco>
@@ -97,7 +97,6 @@ class Bicycle(MovingObject):
     def update(self, i, control_step):
         
         ctrl = self.controllers[0].compute_control(i)
-
         self.ctrl[0] = ctrl
 
         
@@ -105,17 +104,13 @@ class Bicycle(MovingObject):
     def parse(data: mujoco.MjData, model: mujoco.MjModel):
 
         bikes = []
-
         joint_names = mujoco_helper.get_joint_name_list(model)
 
         for name in joint_names:
-
             name_cut = name[: len(name) - 1]
 
             if name.startswith("virtbicycle") and not name_cut.endswith("wheel"):
-
                 bike = Bicycle(model, data, name)
-
                 bikes += [bike]
         
         return bikes
@@ -148,6 +143,8 @@ The compute_control method always returns 0.1 which will be the control input of
 
 ### Test the model with the ActiveSimulator class
 
+The following script assumes that the XML snippet was saved in this repository as bicycle.xml and the Bicycle and BicycleController classes were saved as bicycle.py.
+
 ```python
 import os
 from classes.active_simulation import ActiveSimulator
@@ -173,4 +170,12 @@ i = 0
 while not simulator.glfw_window_should_close():
     simulator.update(i)
     i += 1
+
+simulator.close()
 ```
+
+The script creates a one-element list out of the Bicycle.parse method and initializes the simulator with the XML file name and the parser. Then it grabs the Bicycle instance that the parser method created, initializes and assignes the controller to it, and starts the simulation. A MovingObject can have multiple controllers and can decide for itself when to use which. In this case, the bicycle only has one controller which is what its update method assumed earlier.
+
+As expected, because of the constant torque control input, the bicycle starts accelerating:
+
+![tut08](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c93508ec-4ee2-436d-be32-3a768448e51c)
