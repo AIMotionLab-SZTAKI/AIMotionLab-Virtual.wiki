@@ -132,8 +132,5 @@ while not simulator.glfw_window_should_close():
     i += 1
 simulator.close()
 
-plt.plot(x,y)
-plt.axis('equal')
-plt.show()
-
+# do something with x and y
 ```
