@@ -5,5 +5,6 @@
     * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
     * [[PassiveDisplay|Passive Display Tutorial]]
     * [[ActiveSimulator|Active Simulator Tutorial]]
+    * [[How to create a new type of object|Creating a new controlled object type]]
   * [[Naming Convention|Naming Convention]]
   * [[Code Reference|Code Reference]]
