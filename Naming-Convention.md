@@ -1,8 +1,8 @@
 Fot the parser methods and the class constructors to be able to parse moving objects or mocap objects, the objects in the XML must follow a naming convention.
 
-Replace 'n' with the index of the vehicle.
-
 ## Drones
+
+(Replace 'n' with the index of the vehicle.)
 
 real crazyflie (mocap crazyflie):
 * body name: ```realcrazyflie_n```
