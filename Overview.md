@@ -52,7 +52,7 @@ while not active_simulator.glfw_window_should_close():
 ```
 
 ## Structure of the packages
-1. All the classes (except for SceneXmlGenerator) are in the **classes package** which corresponds to the classes directory in the repository.
+1. **classes package** (classes directory in the repository): All the classes (except for SceneXmlGenerator) are in the this package.
 These classes consist of
 * base classes: MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, Display
 * PassiveDisplay
@@ -65,6 +65,6 @@ These classes consist of
 * HookedDroneTrajectory
 * PressureSampler
 
-2. The [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class is in **package util** (util directory in the repository). The util package also contains modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
+2. **util package** (util directory in the repository): The [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class is in this package. The util package also contains modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
 
-3. The **gui package** contains small graphical interfaces for constructing- and loading models and naming mocap objects during simulation.
+3. **gui package**: contains small graphical interfaces for constructing- and loading models and naming mocap objects during simulation.
