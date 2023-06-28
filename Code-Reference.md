@@ -8,7 +8,7 @@
   
   Base class for passive and active simulation. Manages window, cameras and MuJoCo.
   
-  ```
+  ```python
   __init__(self, xml_file_name, graphics_step, virt_parsers: list = None, mocap_parsers: list = None, connect_to_optitrack=True):
   ```
 Inputs:
@@ -20,9 +20,9 @@ Inputs:
 
 Description:
   
-Initializes member variables, glfw library, cameras, MuJoCo library, loads the mujoco model from xml, and looks for objects in the model that follow the [[naming convention|Naming Convention]]. The glfw library is the window manager. The cameras are MuJoCo's MjvCamera class. There is one main camera, and one "on board" camera, that can be switched from vehicle to vehicle. The on board camera is equipped with a low pass filter for the azimuth angle, and one for the elevation angle to get rid of the high frequency judder that comes from Motive.
+Initializes member variables, glfw library, cameras, MuJoCo library, loads the mujoco model from xml, and looks for objects in the model that follow the [[naming convention|Naming Convention]] using the parser methods provided. The glfw library is the window manager. The cameras are MuJoCo's MjvCamera class. There is one main camera, and one "on board" camera, that can be switched from vehicle to vehicle. The on board camera is equipped with a low pass filter for the azimuth angle, and one for the elevation angle to get rid of the high frequency judder that comes from Motive.
   
-  ```
+  ```python
   init_glfw(self):
   ```
   
@@ -30,15 +30,29 @@ Description:
   
 Initializes the glfw library. Binds methods to window events such as mouse scroll, mouse button, cursor position and keyboard.
   
-  ```
+  ```python
   init_cams(self):
   ```
   
 Description:
   
 Initializes the main camera and the on board camera. Two pairs of LiveLFilter's (see in util/mujoco_helper.py) low-pass filters are also initialized for the on board camera. One pair for the azimuth angle and one pair for the elevation angle. The reason for requiring two filters for each angle is explained in the description of update_onboard_cam in util/mujoco_helper.py.
-  
+
+  ```python
+  set_cam_position(self, azimuth: float, elevation: float, lookat: list, distance: float):
   ```
+
+Inputs:
+  * azimuth: float, rotation about the vertical axis (yaw) in degrees
+  * elevation: float, rotation about the horizontal axis perpendicular to the view direction (pitch) in degrees
+  * lookat: 3D point for the camera to look at (a list of 3 floats)
+  * distance: float, the distance from the lookat point
+
+Description:
+
+Sets the attributes of the **main** camera (not the on board camera).
+  
+  ```python
   load_model(self, xml_file_name):
   ```
   
@@ -49,7 +63,7 @@ Description:
   
 Saves the xml file name in a member variable, loads the model, creates MjData from MjModel, and initializes MjvScene, and MjrContext.
   
-  ```
+  ```python
   reload_model(self, xml_file_name, drone_names_in_motive = None):
   ```
   
@@ -60,8 +74,31 @@ Inputs:
 Description:
   
 Calls load_model(), and then checks for drones in the model that follow the naming convention (see naming_convention_in_xml.txt) and creates a Drone or DroneMocap instance for each. Then sets the name_in_motive attribute of the mocap drones based on drone_names_in_motive list.
-  
+
+  ```python
+  get_MovingObject_by_name_in_xml(self, name):
   ```
+
+Inputs:
+  * name: string, the xml name of the searched MovingObject
+
+Description:
+
+Returns the MovingObject instance whose xml name matches the name provided in the input.
+
+  ```python
+  get_MovingMocapObject_by_name_in_xml(self, name):
+  ```
+
+Inputs:
+  * name: string, the xml name of the searched MovingMocapObject
+
+Description:
+
+Returns the MovingMocapObject instance whose xml name matches the name provided in the input.
+
+  
+  ```python
   glfw_window_should_close(self):
   ```
   
@@ -69,7 +106,7 @@ Description:
   
 Makes the glfw.window_should_close() method public.
 
-  ```
+  ```python
   set_key_{key}_callback(self, callback_function):
   ```
 
@@ -80,7 +117,7 @@ Description:
 
 Binds a method to key events, to make these events public.
 
-  ```
+  ```python
   mouse_button_callback(self, window, button, action, mods):
   ```
   
@@ -90,7 +127,7 @@ Description:
 
 Saves cursor position and button state in member variables when either mouse buttons are pressed.
 
-  ```
+  ```python
   mouse_move_callback(self, window, xpos, ypos):
   ```
   
@@ -100,7 +137,7 @@ Description:
 
 If left mouse button is pressed, rotates the camera about the lookat point when mouse is moving. If right button is pressed, moves the lookat point when mouse is moving.
 
-  ```
+  ```python
   calc_dxdy(self, window):
   ```
 
@@ -111,7 +148,7 @@ Description:
 
 Calculates the cursor displacement since the last known cursor position. Helper function for mouse_move_callback()
 
-  ```
+  ```python
   zoom(self, window, x, y):
   ```
 
@@ -121,7 +158,7 @@ Description:
 
 Is bound to mouse scroll callback. Moves the camera closer or further to/from the lookat point on scrolling.
 
-  ```
+  ```python
   key_callback(self, window, key, scancode, action, mods):
   ```
   
@@ -131,7 +168,7 @@ Description:
 
 Manages keyboard events. Some events are processed in this method like TAB press and SPACE press. Other events are made public by calling a callback function like key_b_callback set previously from the outside.
 
-  ```
+  ```python
   set_title(self, window_title):
   ```
 
@@ -142,7 +179,7 @@ Description:
 
 Sets a new title for the window.
 
-  ```
+  ```python
   append_title(self, text):
   ```
 
@@ -153,31 +190,31 @@ Description:
 
 Appends a string to the window title. Like when video is being recorded to let the user know what's going on.
 
-  ```
+  ```python
   reset_title(self):
   ```
 
 Description:
 
-Resets the window title to the original title, or the newest title if the original has been changed.
+Resets the window title to the original title, or the newest title if the original has been changed. Which means that the appended text is removed.
 
-  ```
+  ```python
   connect_to_Optitrack(self):
   ```
 
 Description:
 
-Tries to connect to Motive server. Unfortunately, if Motive is not streaming, it freezes at the constructor of MotionCaptureOptitrack.
+Tries to connect to Motive server. Unfortunately, if Motive is not streaming, it freezes at the line motioncapture.MotionCaptureOptitrack.
 
-  ```
+  ```python
   change_cam(self):
   ```
 
 Description:
 
-Changes active camera to be on board camera, if it's currently main camera, and vica versa.
+Changes active camera to be the on board camera if it's currently the main camera, and vica versa.
 
-  ```
+  ```python
   save_video(self, image_list, width, height):
   ```
 
@@ -191,7 +228,7 @@ Description:
 Writes the saved frames as mp4 video to hard drive at self.video_save_folder using OpenCV's VideoWriter. If the folder does not exist, it creates it. Since the recorded frames are 1D arrays, the method converts them to the desired shape OpenCV requires.
 
 
-  ```
+  ```python
   save_video_background(self):
   ```
 
@@ -199,13 +236,13 @@ Description:
 
 Runs save_video() on a different thread with a copy of image_list, and sets image_list to an empty list, so that the next video recording can be started even before the saving process has finished.
 
-  ```
-  set_drone_names(self):
+  ```python
+  set_vehicle_names(self):
   ```
 
 Description:
 
-If there are any mocap drones, it creates a small pop-up window where the user can set the mocap drones' name_in_motive.
+If there are any mocap vehicles, it creates a small pop-up window where the user can set the mocap vehicles' name_in_motive.
   
 ## classes/active_simulation.py
 
@@ -216,23 +253,25 @@ Description:
 Child of Display. Handles the simulation the graphics, video recording and will handle data logging in the future.
 
 
-  ```
-  __init__(self, xml_file_name, video_intervals, sim_step, control_step, graphics_step, connect_to_optitrack=True):
+  ```python
+  __init__(self, xml_file_name, video_intervals, control_step, graphics_step,
+                 virt_parsers: list = None, mocap_parsers: list = None, connect_to_optitrack=True):
   ```
 Inputs:
   * xml_file_name: string, file name of the model to be loaded
   * video_intervals: list of floats, with even number of elements. Each pair represents a time interval in seconds when video should be recorded. 0 seconds is when simulation starts. Set it to None if no video needs to be recorded.
-  * sim_step: float, in seconds, how frequently physics should be updated
   * control_step: float, in seconds, how frequently control is updated
   * graphics_step: float, in seconds, how frequently graphics is updated
+  * virt_parsers: list of MovingObject parser methods
+  * mocap_parsers: list of MovingMocapObject parser methods
   * connect_to_optitrack: boolean, whether to connect to Motive or not
   
 Description:
 
-Saves the inputs for later use, and steps physics once to get inertia matrix.
+Calls the constructor of Diypla and saves the inputs as member variables.
   
   
-  ```
+  ```python
   update(self, i):
   ```
 Inputs:
@@ -241,9 +280,19 @@ Inputs:
 Description:
 
 Should be called in an infinite loop, passing in the incremented loop variable. If connected to Motive, it checks for data coming in based on which it updates the mocap vehicles. It updates simulated vehicles, steps the physics, updates the window displaying the graphics, and manages video recording.
-  
-  
+
+
+  ```python
+  update_(self, i):
   ```
+Inputs:
+  * i: the loop variable
+
+Description:
+
+Should be called in an infinite loop, passing in the incremented loop variable. This method runs the simulation without graphics, so it runs as fast as it can. It does not update mocap objects since it does not run in real time.
+
+  ```python
   manage_video_recording():
   ```
 Description:
@@ -256,14 +305,20 @@ It is called on every update. It checks whether frames should be saved based on 
 
 Description:
 
-The direction in which a propeller of a drone spins. Clockwise is 1 and counter clockwise is -1 so that the speed of the spin can easily be multiplied by it.
+The direction in which a propeller of a drone spins. Clockwise is 1 and counter clockwise is -1 so that the speed of the spin can be multiplied by it.
+
+### CRAZYFLIE_PROP(Enum)
+
+Description:
+
+Properties of the crazyflie. OFFSET is the offset of the propellers in the x and y direction from the center of mass of the drone. OFFSET_Z is the offset of the propellers in the z direction. MOTOR_PARAM is the gear parameter of the crazyflie actuators. MAX_THRUST specifies the upper limit of the actuator control range.
 
 ### class Drone
 
 Description:
 A virtually simulated drone using the MuJoCo library. It manages the data that corresponds to this drone in the MjData.
   
-  ```
+  ```python
   __init__(self, data: mujoco.MjData, name_in_xml, trajectory, controllers, parameters = {"mass" : 0.1}):
   ```
   
@@ -278,7 +333,7 @@ Description:
 
 Saves a view of the inputs in member variables. Looks for its free joint and the joint of the propellers in the data input. Saves a view of its qpos and the qpos of each propellers as member variables. Also saves a view of its control from the data input. Makes a copy of the initial propeller angle, so that the spin can be updated such that the physics does not affect it. Saves a view of its body.xquat, free_joint.qvel, and data.sensor that corresponds to this drone. These are necessary to make the methods much more readable, because in MjData, everything is stacked on top of each other, and it's a mess.
 
-  ```
+  ```python
   update(self, i):
   ```
   
@@ -289,7 +344,7 @@ Description:
 
 This needs to be called in every simulation control step. If the drone has a trajectory, it gets evaluated, and it's output is passed to the drone's controllers that compute it's control. Then the new control corresponding to this drone is set in MjData.
 
-  ```
+  ```python
   compute_control(self, input_dict):
   ```
 
@@ -300,7 +355,7 @@ Description:
 
 Depending on which controller is needed for the current part of the trajectory, the method calls the corresponding controller's control computing method.
 
-  ```
+  ```python
   spin_propellers(self, angle_step):
   ```
   
@@ -311,7 +366,7 @@ Description:
 
 It updates the propeller angles that have been copied in the constructor each with a small difference so that it is a bit more visually convincing, and updates the joint angle of each of the four propellers.
 
-  ```
+  ```python
   fake_propeller_spin(self, control_step , speed = 10):
   ```
 
@@ -323,7 +378,7 @@ Description:
 
 Spins the drone's propellers if they are above 0.1m, and stops the propellers if they are below.
 
-  ```
+  ```python
   parse_drones(data, joint_names): (static method)
   ```
 
@@ -336,7 +391,7 @@ Description:
 
 Looks for drones that follow the naming convention in the list of joints. If one is found it checks whether it's a crazyflie or a bumblebee, and whether it has a hook. Then it creates a corresponding Drone or DroneHooked instance, and places it in a list which it returns after it went through the joint list.
 
-  ```
+  ```python
   find_hook_for_drone(names, drone_name): (static method)
   ```
 
@@ -352,7 +407,7 @@ Description:
 
 Child class of Drone. Extends Drone class with a hanging hook for picking up objects. It manages the data that corresponds to this drone in the MjData.
 
-  ```
+  ```python
   __init__(self, data: mujoco.MjData, name_in_xml, hook_name_in_xml, trajectory, controller, parameters = {"mass" : 0.1}):
   ```
 
@@ -363,7 +418,7 @@ Description:
 In addition to calling Drone's constructor, it saves the hook_name_in_xml and mines the hook qpos, qvel and rod length from MjData.
 
 
-  ```
+  ```python
   update(self, i):
   ```
 
@@ -371,7 +426,7 @@ Description:
 
 Same as Drone's update.
 
-  ```
+  ```python
   compute_control(self, input_dict):
   ```
 
@@ -385,7 +440,7 @@ Description:
 
 Not simulated, only mirrors a real drone in the simulation that's being tracked by Optitrack or other motion capture systems. It manages the data that corresponds to this drone in the MjData. MuJoCo provides mocap bodies, but since those bodies cannot have child bodies, to immitate propeller spinning, each propeller needs to be defined as a separate body in the xml. If the xml is generated by util/xml_generator.py, the drones and the propellers will follow the naming convention.
 
-  ```
+  ```python
   __init__(self, model: mujoco.MjModel, data: mujoco.MjData, drone_mocapid, prop_mocapids, name_in_motive, name_in_xml):
   ```
 
@@ -401,7 +456,7 @@ Description:
 
 Saves views of the inputs, and creates a PropellerMocap instance for each propeller.
 
-  ```
+  ```python
   update(self, pos, quat):
   ```
 
@@ -409,7 +464,7 @@ Description:
 
 Updates the position and orientation of the drone and the propellers.
 
-  ```
+  ```python
   parse_mocap_drones(data, model, body_names): (static function)
   ```
 
@@ -428,7 +483,7 @@ Description:
 
 A mocap drone that has a hook hanging on a rod for picking up objects. Child class of DroneMocap. It manages the data that corresponds to this drone in the MjData. Again, since mocap bodies can't have child bodies in MuJoCo, the hook needs to be a separate body like the propellers. If it were only geoms in the drone's body, it would be glued to it, and couldn't be moving like a pendulum.
 
-  ```
+  ```python
   __init__(self, model: mujoco.MjModel, data: mujoco.MjData, drone_mocapid, prop_mocapids, name_in_motive, name_in_xml, hook_name_in_xml):
   ```
 
@@ -439,7 +494,7 @@ Description:
 In addition to DroneMocap's constructor, it saves hook_name_in_xml in a member variable, and searches for the mocapid of the hook in the model. Also saves a view of the hook's position and quaternion from MjData, so that they can be more easily updated later.
 
 
-  ```
+  ```python
   update(self, pos, quat):
   ```
 
@@ -457,7 +512,7 @@ Description:
 
 This class makes it easier to spin the propellers of DroneMocap. It provides the transformations needed to keep the propellers attached to the drone. Since the propellers are separate mocap bodies in the model, it makes sense to create a separate class for them too.
 
-  ```
+  ```python
   __init__(self, model, data, name_in_xml, drone_mocap_id, spin_direction = SPIN_DIR.CLOCKWISE):
   ```
 
@@ -472,7 +527,7 @@ Description:
 
 Saves its name_in_xml, searches for its mocapid in th model, saves a view of its porition and quaternion, identifies its offset from the center of the drone and saves a view of the owning drone's position and quaternion.
 
-  ```
+  ```python
   update(self):
   ```
 
@@ -480,7 +535,7 @@ Description:
 
 Updates the propeller's position and orientation such that it's center stays the original with respect to the drone even when the propeller is spinning and the drone is moving.
 
-  ```
+  ```python
   spin(self, control_step, spin_speed):
   ```
 
@@ -500,7 +555,7 @@ Description:
 
 Child class of Display. Use if no simulated drones are needed, only mocap drones to have a digital twin of reality.
 
-  ```
+  ```python
   __init__(self, xml_file_name, connect_to_optitrack=True):
   ```
 
@@ -508,7 +563,7 @@ Description:
 
 Same as Display's constructor.
 
-  ```
+  ```python
   run(self):
   ```
 
@@ -525,7 +580,7 @@ Description:
 
 Base class for drone trajectories. Contains the evaluate method that trajectories must implement. This acts as an interface so that it'd be easy to equip drones with different trajectories. Each drone has a Trajectory member variable whose evaluate() method is called in the drone's update(), and the evaluate() always returns the required format for the drone's controllers.
 
-  ```
+  ```python
   __init__(self, control_step):
   ```
 
@@ -536,7 +591,7 @@ Description:
 
 Initializes the dictionary that will be the output of each evaluate() call.
 
-  ```
+  ```python
   evaluate(self, i, simtime) -> dict:
   ```
 
@@ -562,7 +617,7 @@ Description:
 
 This class uses xml.etree.ElementTree to generate a MuJoCo model as an xml file.
 
-  ```
+  ```python
   __init__(self, base_scene_filename):
   ```
 
@@ -577,7 +632,7 @@ Initializes ElementTree and the counters of the objects.
 
 All the add methods follow the same pattern. If one of these methods is called, it adds one object to the xml model with varying degree of hard-coded information. The information that is not hard-coded in these methods, are the inputs (position, orientation, etc.) that can be different from object to object. Some objects can only be added to the model once like Sztaki, hospital, post office, parking lot, airport. And some objects can be added to the model multiple times, like drones, landing zones, poles, payloads.
 
-  ```
+  ```python
   save_xml(self, file_name):
   ```
 
@@ -593,7 +648,7 @@ Contains methods for building a scene with either GUI's or automatically from Mo
 
 ### Methods
 
-  ```
+  ```python
   add_building():
   ```
 
@@ -602,7 +657,7 @@ Description:
 Creates and shows a BuildingInputGui pop-up window in which the user can select the kind of building, its position and orientation. It then adds the building to the xml model by the SceneXmlGenerator. Every time the user adds a new building, the xml is saved, and reloaded in MuJoCo, so that the user can see the new model visually. Some buildings can only be added once, like hospital and Sztaki, because there's only one of them in the real test environment too. Multiple poles and landing zones can be added however.
 
 
-  ```
+  ```python
   add_drone():
   ```
 
@@ -610,7 +665,7 @@ Description:
 
 Creates and shows a DroneInputGui pop-up window in which the user can select the tye of drone, its position and orientation. Then, it adds the desired drone to the xml model via the SceneXmlGenerator, saves the xml, and gets the display to reload it so that the user can see the changes visually.
 
-  ```
+  ```python
   add_load():
   ```
 
@@ -618,7 +673,7 @@ Description:
 
 Creates and shows a PayloadInputGui pop-up window in which the user can select the color of the payload, its mass, size, position and orientation. It is then added to the xml model via SceneXmlGenerator, the xml is saved to hard disk, and reloaded in PassiveDisplay to make the changes visible to the user.
 
-  ```
+  ```python
   clear_scene():
   ```
 
@@ -626,7 +681,7 @@ Description:
 
 Reinitializes the model to the base xml model and clears counters.
 
-  ```
+  ```python
   build_from_optitrack():
   ```
 
@@ -634,7 +689,7 @@ Description:
 
 Tries to build the entire scene from Motive stream. For this, all the buildings and vehichles that appear in the scene must be ticked in the assets pane of Motive. Objects that are a plane - like airport - have a fixed z coordinate of 0.01, so that they'd be visible. The z coordinate of the position from Motive is generally not used, except for the drones. A landing zone is put underneath each drone, because landing zones don't have markers.
 
-  ```
+  ```python
   main():
   ```
 
@@ -650,7 +705,7 @@ Extends PassiveDisplay with a method to load models. The script demonstrates how
 
 ### Methods
 
-  ```
+  ```python
   load_model():
   ```
 
@@ -658,7 +713,7 @@ Description:
 
 Creates and shows a pop-up file dialog in which the user can select any MuJoCo xml models. Once a model is selected, it is loaded into the PassiveDisplay instance.
 
-  ```
+  ```python
   main():
   ```
 
@@ -670,7 +725,7 @@ Binds the load_model() method to PassiveDisplay's l keyboard event and runs the 
 
 ### util/mujoco_helper.py
 
-  ```
+  ```python
   get_joint_name_list(mjmodel: mujoco.MjModel):
   ```
 
@@ -678,7 +733,7 @@ Description:
 
 Goes through a loaded MuJoCo model, and creates a list of valid joint names that appear in the model.
 
-  ```
+  ```python
   get_geom_name_list(mjmodel: mujoco.MjModel):
   ```
 
@@ -686,7 +741,7 @@ Description:
 
 Goes through a loaded MuJoCo model, and creates a list of valid geom names that appear in the model.
 
-  ```
+  ```python
   get_body_name_list(mjmodel: mujoco.MjModel):
   ```
 
@@ -694,7 +749,7 @@ Description:
 
 Goes through a loaded MuJoCo model, and creates a list of valid body names that appear in the model.
 
-```
+```python
 update_onboard_cam(drone_qpos, cam, azim_filter_sin=None, azim_filter_cos=None, elev_filter_sin=None, elev_filter_cos=None):
 ```
 
