@@ -307,7 +307,7 @@ Description:
 
 The direction in which a propeller of a drone spins. Clockwise is 1 and counter clockwise is -1 so that the speed of the spin can be multiplied by it.
 
-### CRAZYFLIE_PROP(Enum)
+### class CRAZYFLIE_PROP(Enum)
 
 Description:
 
