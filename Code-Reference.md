@@ -20,7 +20,7 @@ Inputs:
 
 Description:
   
-Initializes member variables, glfw library, cameras, MuJoCo library, loads the mujoco model from xml, and looks for drones that follow the naming convention in the model. The glfw library is the window manager. The cameras are MuJoCo's MjvCamera class. There is one main camera, and one "on board" camera, that can be switched from vehicle to vehicle. The on board camera is equipped with a low pass filter for the azimuth angle, and one for the elevation angle to get rid of the high frequency judder that comes from Motive.
+Initializes member variables, glfw library, cameras, MuJoCo library, loads the mujoco model from xml, and looks for objects in the model that follow the [[naming convention|Naming Convention]]. The glfw library is the window manager. The cameras are MuJoCo's MjvCamera class. There is one main camera, and one "on board" camera, that can be switched from vehicle to vehicle. The on board camera is equipped with a low pass filter for the azimuth angle, and one for the elevation angle to get rid of the high frequency judder that comes from Motive.
   
   ```
   init_glfw(self):
