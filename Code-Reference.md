@@ -9,10 +9,13 @@
   Base class for passive and active simulation. Manages window, cameras and MuJoCo.
   
   ```
-  __init__(self, xml_file_name, connect_to_optitrack=True):
+  __init__(self, xml_file_name, graphics_step, virt_parsers: list = None, mocap_parsers: list = None, connect_to_optitrack=True):
   ```
 Inputs:
   * xml_file_name: string, file name of the model to be loaded
+  * graphics_step: float, time between consecutive graphics frames
+  * virt_parsers: list of MovingObject parser methods
+  * mocap_parsers: list of MovingMocapObject parser methods
   * connect_to_optitrack: boolean, whether to connect to Motive or not
 
 Description:
