@@ -1,6 +1,6 @@
 This page only discusses information relevant to this project. For the complete documentation please go to [MuJoCo docs](https://mujoco.readthedocs.io/en/stable/overview.html#)
 
-There's also a great tutorial [here](https://colab.research.google.com/github/deepmind/mujoco/blob/main/python/tutorial.ipynb).
+There's also a great introductory level Python tutorial [here](https://colab.research.google.com/github/deepmind/mujoco/blob/main/python/tutorial.ipynb).
 
 ## Building a simple scene with some objects
 ### Two boxes in a scene
