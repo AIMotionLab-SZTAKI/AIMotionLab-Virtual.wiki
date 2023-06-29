@@ -54,7 +54,7 @@ while not active_simulator.glfw_window_should_close():
 ```
 
 ## Structure of the packages
-1. **classes package** (classes directory in the repository): All the classes (except for SceneXmlGenerator) are in the this package.
+1. **classes** package (classes directory in the repository): All the classes (except for SceneXmlGenerator) are in the this package.
 These classes consist of
 * base classes: MovingObject, MovingMocapObject, ControllerBase, TrajectoryBase, Display
 * PassiveDisplay
