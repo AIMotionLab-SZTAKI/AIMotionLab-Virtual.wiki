@@ -107,7 +107,7 @@ class Bicycle(MovingObject):
 
 Bicycle is a subclass of MovingObject.
 
-The constructor also receives the entire mjModel and mjData of the model. It looks for and saves a reference of its actuator and sensor in the model so that when its update method is called, it can compute its new control based on the sensor data.
+The constructor receives the entire mjModel and mjData of the model when the parser method calls it. It looks for and saves a reference of its actuator and sensor in the model so that when its update method is called, it can compute its new control based on the sensor data. Instances of subclasses of MovingObject should not be created by the user, they should be created by the parser method (classes.object_parser.parseMovingObjects) that is called by the ActiveSimulator instance.
 
 The update method serves as a simple example to show that the developer can write whatever they want in it. This is the method that the ActiveSimulator calls at every control timestep. The MovingObject base class contains the declaration of self.controllers. It'll be clear later in this tutorial why it calls the first element of the self.controllers list.
 
@@ -145,7 +145,7 @@ xml_path = os.path.join(abs_path, "..", "xml_models")
 
 xml_filename = "bicycle.xml"
 
-virt_parsers = [Bicycle.parse]
+virt_parsers = [parseMovingObjects]
 
 simulator = ActiveSimulator(os.path.join(xml_path, xml_filename), None, 0.01, 0.02, virt_parsers, None, False)
 
@@ -163,7 +163,7 @@ while not simulator.glfw_window_should_close():
 simulator.close()
 ```
 
-The script creates a one-element list out of the Bicycle.parse method and initializes the simulator with the XML file name and the parser. Then it grabs the Bicycle instance that the parser method created, initializes and assignes the controller to it, and starts the simulation. A MovingObject can have multiple controllers and can decide for itself when to use which. In this case, the bicycle only has one controller which is what its update method assumed earlier.
+The script creates a one-element list out of the parseMovingObject function and initializes the simulator with the XML file name and the parser. Then it grabs the Bicycle instance that the parser method created, initializes and assignes the controller to it, and starts the simulation. A MovingObject can have multiple controllers and can decide for itself when to use which. In this case, the bicycle only has one controller which is what its update method assumed earlier.
 
 As expected, because of the constant torque control input, the bicycle starts accelerating:
 
