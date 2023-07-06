@@ -5,27 +5,27 @@ Fot the parser methods and the class constructors to be able to parse moving obj
 (Replace 'n' with the index of the vehicle.)
 
 real crazyflie (mocap crazyflie):
-* body name: ```realcrazyflie_n```
+* body name: ```DroneMocap_crazyflie_n```
 
 real bumblebee (mocap bumblebee):
-* body name: ```realbumblebee_n```
+* body name: ```DroneMocap_bumblebee_n```
 
 virtual crazyflie (simulated crazyflie):
-* body name: ```virtcrazyflie_n```
-* free joint name: ```virtcrazyflie_n```
+* body name: ```Drone_crazyflie_n```
+* free joint name: ```Drone_crazyflie_n```
 
 virtual bumblebee (simulated bumblebee):
-* body name: ```virtbumblebee_n```
-* free joint name: ```virtbumblebee_n```
+* body name: ```Drone_bumblebee_n```
+* free joint name: ```Drone_bumblebee_n```
 
 real bumblebee with hook (mocap bumblebee with mocap hook):
-* body name: ```realbumblebee_hooked_n```
-* hook joint name: ```realbumblebee_hooked_n_hook```
+* body name: ```DroneMocapHooked_bumblebee_n```
+* hook body name: ```HookMocap_DroneMocapHooked_bumblebee_n```
 
 virtual bumblebee with hook (simulated bumblebee with hook):
-* body name: ```virtbumblebee_hooked_n```
-* free joint name: ```virtbumblebee_hooked_n```
-* hook joint name: ```virtbumblebee_hooked_n_hook```
+* body name: ```DroneHooked_bumblebee_n```
+* free joint name: ```DroneHooked_bumblebee_n```
+* hook joint name: ```DroneHooked_bumblebee_n_hook```
 
 4 actuators per virtual drone:
 * ```drone_name_actr1```
