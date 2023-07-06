@@ -5,7 +5,7 @@ As an example, let's create a new type of controlled object from scratch that fi
 The steps are the following:
 
 ```
-- come up with a naming convention for the parts of the object
+- naming convention for main body and free joint: ClassName_index
 
 - create an XML model following the naming convention
 
@@ -18,10 +18,14 @@ The example object will have two wheels and a crossbar. Let's call the object bi
 
 ### Naming convention
 
-* top-level body name: ```virtbicycle_n```
-* free joint name: ```virtbicycle_n```
-* actuator name: ```virtbicycle_n_actr```
-* velocimeter sensor name: ```virtbicycle_n_velocimeter```
+This is the way the global parsing function creates Python instances for every object in the model. When a new class is created, it is very important **to go to file classes/object_parser.py and import the new class at the top of the file**!
+
+* top-level body name: ```Bicycle_n```
+* free joint name: ```Bicycle_n```
+* actuator name: ```Bicycle_n_actr```
+* velocimeter sensor name: ```Bicycle_n_velocimeter```
+
+These will be important when the corresponding Python class is referencing the joints, actuators and sensors.
 
 ### XML model
 Next, let's build it in an XML file. The object's top-level body will contain an inertia definition, a free joint, a site for attaching the sensors, a geom for the crossbar, and two more bodies for the wheels. The wheel bodies each will contain a hinge type joint and a cylinder type geom.
@@ -32,28 +36,28 @@ Next, let's build it in an XML file. The object's top-level body will contain an
 
     <worldbody>
 
-        <body name="virtbicycle_0" pos="0 0 0.06">
+        <body name="Bicycle_0" pos="0 0 0.06">
 
             <inertial pos="0 0 0" diaginertia=".01 .01 .01" mass="1.0" />
-            <joint type="free" name="virtbicycle_0" />
-            <site name="virtbicycle_0_cog" pos="0 0 0" />
+            <joint type="free" name="Bicycle_0" />
+            <site name="Bicycle_0_cog" pos="0 0 0" />
 
-            <geom name="virtbicycle_0_crossbar" type="box" size="0.06 0.02 0.02" pos="0. 0. 0."
+            <geom name="Bicycle_0_crossbar" type="box" size="0.06 0.02 0.02" pos="0. 0. 0."
                 rgba="0.2 0.2 0.8 1.0" />
 
-            <body name="virtbicycle_0_wheelf">
-                <joint name="virtbicycle_0_wheelf" type="hinge" pos="0.1 0 0"
+            <body name="Bicycle_0_wheelf">
+                <joint name="Bicycle_0_wheelf" type="hinge" pos="0.1 0 0"
                     axis="0 1 0" frictionloss="0.001" damping="0.00001" armature="0.01" />
 
-                <geom name="virtbicycle_0_wheelf" type="cylinder" size="0.04 0.015" pos="0.1 0 0"
+                <geom name="Bicycle_0_wheelf" type="cylinder" size="0.04 0.015" pos="0.1 0 0"
                     euler="1.571 0 0" material="material_check" />
             </body>
 
-            <body name="virtbicycle_0_wheelr">
-                <joint name="virtbicycle_0_wheelr" type="hinge" pos="-0.1 0 0"
+            <body name="Bicycle_0_wheelr">
+                <joint name="Bicycle_0_wheelr" type="hinge" pos="-0.1 0 0"
                     axis="0 1 0" frictionloss="0.001" damping="0.00001" armature="0.01" />
 
-                <geom name="virtbicycle_0_wheelr" type="cylinder" size="0.04 0.015" pos="-0.1 0 0"
+                <geom name="Bicycle_0_wheelr" type="cylinder" size="0.04 0.015" pos="-0.1 0 0"
                     euler="1.571 0 0" material="material_check" />
             </body>
         </body>
@@ -61,11 +65,11 @@ Next, let's build it in an XML file. The object's top-level body will contain an
     </worldbody>
 
     <actuator>
-        <motor name="virtbicycle_0_actr" joint="virtbicycle_0_wheelr" />
+        <motor name="Bicycle_0_actr" joint="Bicycle_0_wheelr" />
     </actuator>
 
     <sensor>
-        <velocimeter site="virtbicycle_0_cog" name="virtbicycle_0_velocimeter" />
+        <velocimeter site="Bicycle_0_cog" name="Bicycle_0_velocimeter" />
     </sensor>
 
 </mujoco>
@@ -77,12 +81,11 @@ The model looks like this:
 
 ### Corresponding Python class
 
-Let's write a class that digs out the actuator and the sensor from the model in its constructor and has a parser method.
+Let's write a class that digs out the actuator and the sensor from the model in its constructor.
 
 ```python
 import mujoco
 from classes.moving_object import MovingObject
-from util import mujoco_helper
 
 class Bicycle(MovingObject):
 
@@ -96,27 +99,13 @@ class Bicycle(MovingObject):
     
     def update(self, i, control_step):
         
-        ctrl = self.controllers[0].compute_control(i)
-        self.ctrl[0] = ctrl
+        if self.controllers is not None:
+            ctrl = self.controllers[0].compute_control(i)
 
-        
-    @staticmethod
-    def parse(data: mujoco.MjData, model: mujoco.MjModel):
-
-        bikes = []
-        joint_names = mujoco_helper.get_joint_name_list(model)
-
-        for name in joint_names:
-            name_cut = name[: len(name) - 1]
-
-            if name.startswith("virtbicycle") and not name_cut.endswith("wheel"):
-                bike = Bicycle(model, data, name)
-                bikes += [bike]
-        
-        return bikes
+            self.ctrl[0] = ctrl
 ```
 
-Bicycle is a subclass of MovingObject. The parser method receives the whole mjModel and mjData of the model described by the XML snippet above. Then, it goes through the joint names in the model to check if there are any that start with 'virtbicycle' and the name without the last character does not end with 'wheel'. If these two conditions are true, the parser method creates a new bicycle instance, and adds it to a list. After it's finished with the joint name list, it returns the list of bicycles. This parser method needs to be passed to the constructor of ActiveSimulator.
+Bicycle is a subclass of MovingObject.
 
 The constructor also receives the entire mjModel and mjData of the model. It looks for and saves a reference of its actuator and sensor in the model so that when its update method is called, it can compute its new control based on the sensor data.
 
@@ -148,8 +137,8 @@ The following script assumes that the XML snippet was saved in this repository a
 ```python
 import os
 from classes.active_simulation import ActiveSimulator
-from classes.bicycle import Bicycle
 from classes.bicycle import BicycleController
+from classes.object_parser import parseMovingObjects
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
