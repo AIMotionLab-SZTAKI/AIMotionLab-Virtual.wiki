@@ -49,9 +49,9 @@ Now that the scene is saved, lets load it with the ActiveSimulator.
 
 ```python
 from classes.active_simulation import ActiveSimulator
-from classes.car import Car
+from classes.object_parser import parseMovingObjects
 
-virt_parsers = [Car.parse]
+virt_parsers = [parseMovingObjects]
 control_step, graphics_step = 0.025, 0.025
 xml_filename = os.path.join(xml_path, save_filename)
 
