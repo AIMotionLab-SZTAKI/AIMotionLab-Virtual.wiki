@@ -134,49 +134,52 @@ And the generated XML file:
             <geom class="pole_bottom1" />
             <geom class="pole_bottom2" />
         </body>
-        <body name="virtcrazyflie_0" pos="-1 1 0" quat="1 0 0 0">
+        <body name="Drone_crazyflie_0" pos="-1 1 0" quat="1 0 0 0">
             <inertial pos="0 0 0" diaginertia="1.4e-5 1.4e-5 2.17e-5" mass="0.028" />
-            <joint name="virtcrazyflie_0" type="free" />
-            <geom name="virtcrazyflie_0_body" type="mesh" mesh="drone_body" rgba="0.2 0.2 0.85 1.0" />
-            <geom name="virtcrazyflie_0_4_motormounts" type="mesh" mesh="drone_4_motormounts"
+            <joint name="Drone_crazyflie_0" type="free" />
+            <geom name="Drone_crazyflie_0_body" type="mesh" mesh="drone_body"
                 rgba="0.2 0.2 0.85 1.0" />
-            <geom name="virtcrazyflie_0_4_motors" type="mesh" mesh="drone_4_motors"
+            <geom name="Drone_crazyflie_0_4_motormounts" type="mesh" mesh="drone_4_motormounts"
                 rgba="0.2 0.2 0.85 1.0" />
-            <site name="virtcrazyflie_0_cog" pos="0 0 0" />
-            <body name="virtcrazyflie_0_prop1">
-                <joint name="virtcrazyflie_0_prop1" axis="0 0 1" pos="0.047 -0.047 0.032" />
-                <geom name="virtcrazyflie_0_prop1" type="mesh" mesh="drone_ccw_prop" mass="0.00001"
-                    pos="0.047 -0.047 0.032" rgba="0.1 0.1 0.1 1.0" euler="0 0 -0.785" />
+            <geom name="Drone_crazyflie_0_4_motors" type="mesh" mesh="drone_4_motors"
+                rgba="0.2 0.2 0.85 1.0" />
+            <site name="Drone_crazyflie_0_cog" pos="0 0 0" />
+            <body name="Drone_crazyflie_0_prop1">
+                <joint name="Drone_crazyflie_0_prop1" axis="0 0 1" pos="0.047 -0.047 0.032" />
+                <geom name="Drone_crazyflie_0_prop1" type="mesh" mesh="drone_ccw_prop"
+                    mass="0.00001" pos="0.047 -0.047 0.032" rgba="0.1 0.1 0.1 1.0"
+                    euler="0 0 -0.785" />
             </body>
-            <body name="virtcrazyflie_0_prop2">
-                <joint name="virtcrazyflie_0_prop2" axis="0 0 1" pos="-0.047 -0.047 0.032" />
-                <geom name="virtcrazyflie_0_prop2" type="mesh" mesh="drone_cw_prop" mass="0.00001"
+            <body name="Drone_crazyflie_0_prop2">
+                <joint name="Drone_crazyflie_0_prop2" axis="0 0 1" pos="-0.047 -0.047 0.032" />
+                <geom name="Drone_crazyflie_0_prop2" type="mesh" mesh="drone_cw_prop" mass="0.00001"
                     pos="-0.047 -0.047 0.032" rgba="0.1 0.1 0.1 1.0" euler="0 0 -0.785" />
             </body>
-            <body name="virtcrazyflie_0_prop3">
-                <joint name="virtcrazyflie_0_prop3" axis="0 0 1" pos="-0.047 0.047 0.032" />
-                <geom name="virtcrazyflie_0_prop3" type="mesh" mesh="drone_ccw_prop" mass="0.00001"
-                    pos="-0.047 0.047 0.032" rgba="0.1 0.1 0.1 1.0" euler="0 0 0.785" />
+            <body name="Drone_crazyflie_0_prop3">
+                <joint name="Drone_crazyflie_0_prop3" axis="0 0 1" pos="-0.047 0.047 0.032" />
+                <geom name="Drone_crazyflie_0_prop3" type="mesh" mesh="drone_ccw_prop"
+                    mass="0.00001" pos="-0.047 0.047 0.032" rgba="0.1 0.1 0.1 1.0" euler="0 0 0.785" />
             </body>
-            <body name="virtcrazyflie_0_prop4">
-                <joint name="virtcrazyflie_0_prop4" axis="0 0 1" pos="0.047 0.047 0.032" />
-                <geom name="virtcrazyflie_0_prop4" type="mesh" mesh="drone_cw_prop" mass="0.00001"
+            <body name="Drone_crazyflie_0_prop4">
+                <joint name="Drone_crazyflie_0_prop4" axis="0 0 1" pos="0.047 0.047 0.032" />
+                <geom name="Drone_crazyflie_0_prop4" type="mesh" mesh="drone_cw_prop" mass="0.00001"
                     pos="0.047 0.047 0.032" rgba="0.1 0.1 0.1 1.0" euler="0 0 0.785" />
             </body>
         </body>
-        <body name="virtbumblebee_hooked_0" pos="1 0 1" quat="1 0 0 0">
+        <body name="DroneHooked_bumblebee_0" pos="1 0 1" quat="1 0 0 0">
             <inertial pos="0 0 0" diaginertia="1.5e-3 1.45e-3 2.66e-3" mass="0.605" />
-            <joint name="virtbumblebee_hooked_0" type="free" />
-            <geom name="virtbumblebee_hooked_0_body" pos="0.0132 0 0" type="mesh"
+            <joint name="DroneHooked_bumblebee_0" type="free" />
+            <geom name="DroneHooked_bumblebee_0_body" pos="0.0132 0 0" type="mesh"
                 quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="drone_body_large"
                 rgba="0.2 0.85 0.2 1.0" />
-            <site name="virtbumblebee_hooked_0_cog" pos="0 0 0" />
-            <body name="virtbumblebee_hooked_0_rod" pos="0 0 0">
+            <site name="DroneHooked_bumblebee_0_cog" pos="0 0 0" />
+            <body name="DroneHooked_bumblebee_0_rod" pos="0 0 0">
                 <geom type="cylinder" fromto="0 0 0  0 0 -0.4" size="0.005" mass="0.00" />
-                <site name="virtbumblebee_hooked_0_rod_end" pos="0 0 -0.4" type="sphere"
+                <site name="DroneHooked_bumblebee_0_rod_end" pos="0 0 -0.4" type="sphere"
                     size="0.002" />
-                <joint name="virtbumblebee_hooked_0_hook_y" axis="0 1 0" pos="0 0 0" damping="0.001" />
-                <body name="virtbumblebee_hooked_0_hook" pos="0 0 -0.4" euler="0 3.141592 -1.57">
+                <joint name="DroneHooked_bumblebee_0_hook_y" axis="0 1 0" pos="0 0 0"
+                    damping="0.001" />
+                <body name="DroneHooked_bumblebee_0_hook" pos="0 0 -0.4" euler="0 3.141592 -1.57">
                     <geom type="capsule" pos="0 0.01299 0.0475" euler="-1.0472 0 0"
                         size="0.005 0.018" mass="0.0001" />
                     <geom type="capsule" pos="0 0 0.02" size="0.005 0.02" mass="0.01" />
@@ -188,62 +191,62 @@ And the generated XML file:
                         size="0.005 0.018" mass="0.0001" />
                 </body>
             </body>
-            <body name="virtbumblebee_hooked_0_prop1">
-                <joint name="virtbumblebee_hooked_0_prop1" axis="0 0 1" pos="0.091 -0.087 0.036" />
-                <geom name="virtbumblebee_hooked_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
+            <body name="DroneHooked_bumblebee_0_prop1">
+                <joint name="DroneHooked_bumblebee_0_prop1" axis="0 0 1" pos="0.091 -0.087 0.036" />
+                <geom name="DroneHooked_bumblebee_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
                     mass="0.00001" pos="0.091 -0.087 0.036" rgba="0.1 0.02 0.5 1.0" />
             </body>
-            <site name="virtbumblebee_hooked_0_prop1" pos="0.091 -0.087 0.036" />
-            <body name="virtbumblebee_hooked_0_prop2">
-                <joint name="virtbumblebee_hooked_0_prop2" axis="0 0 1" pos="-0.074 -0.087 0.036" />
-                <geom name="virtbumblebee_hooked_0_prop2" type="mesh" mesh="drone_cw_prop_large"
+            <site name="DroneHooked_bumblebee_0_prop1" pos="0.091 -0.087 0.036" />
+            <body name="DroneHooked_bumblebee_0_prop2">
+                <joint name="DroneHooked_bumblebee_0_prop2" axis="0 0 1" pos="-0.074 -0.087 0.036" />
+                <geom name="DroneHooked_bumblebee_0_prop2" type="mesh" mesh="drone_cw_prop_large"
                     mass="0.00001" pos="-0.074 -0.087 0.036" rgba="0.1 0.02 0.5 1.0" />
             </body>
-            <site name="virtbumblebee_hooked_0_prop2" pos="-0.074 -0.087 0.036" />
-            <body name="virtbumblebee_hooked_0_prop3">
-                <joint name="virtbumblebee_hooked_0_prop3" axis="0 0 1" pos="-0.074 0.087 0.036" />
-                <geom name="virtbumblebee_hooked_0_prop3" type="mesh" mesh="drone_ccw_prop_large"
+            <site name="DroneHooked_bumblebee_0_prop2" pos="-0.074 -0.087 0.036" />
+            <body name="DroneHooked_bumblebee_0_prop3">
+                <joint name="DroneHooked_bumblebee_0_prop3" axis="0 0 1" pos="-0.074 0.087 0.036" />
+                <geom name="DroneHooked_bumblebee_0_prop3" type="mesh" mesh="drone_ccw_prop_large"
                     mass="0.00001" pos="-0.074 0.087 0.036" rgba="0.1 0.02 0.5 1.0" />
             </body>
-            <site name="virtbumblebee_hooked_0_prop3" pos="-0.074 0.087 0.036" />
-            <body name="virtbumblebee_hooked_0_prop4">
-                <joint name="virtbumblebee_hooked_0_prop4" axis="0 0 1" pos="0.091 0.087 0.036" />
-                <geom name="virtbumblebee_hooked_0_prop4" type="mesh" mesh="drone_cw_prop_large"
+            <site name="DroneHooked_bumblebee_0_prop3" pos="-0.074 0.087 0.036" />
+            <body name="DroneHooked_bumblebee_0_prop4">
+                <joint name="DroneHooked_bumblebee_0_prop4" axis="0 0 1" pos="0.091 0.087 0.036" />
+                <geom name="DroneHooked_bumblebee_0_prop4" type="mesh" mesh="drone_cw_prop_large"
                     mass="0.00001" pos="0.091 0.087 0.036" rgba="0.1 0.02 0.5 1.0" />
             </body>
-            <site name="virtbumblebee_hooked_0_prop4" pos="0.091 0.087 0.036" />
+            <site name="DroneHooked_bumblebee_0_prop4" pos="0.091 0.087 0.036" />
         </body>
-        <body name="realbumblebee_0" pos="0 1 1" quat="1 0 0 0" mocap="true">
-            <geom name="realbumblebee_0_body" pos="0.0132 0 0" type="mesh"
+        <body name="DroneMocap_bumblebee_0" pos="0 1 1" quat="1 0 0 0" mocap="true">
+            <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh"
                 quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="drone_body_large"
                 rgba="0.85 0.2 0.2 1.0" />
             <geom type="box" size="0.0475 0.025 0.025" pos="0.01 0 -0.02" rgba="0.85 0.2 0.2 1.0" />
-            <body name="realbumblebee_0_prop1">
-                <joint name="realbumblebee_0_prop1" axis="0 0 1" pos="-0.074 0.087 0.036" />
-                <geom name="realbumblebee_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop1">
+                <joint name="DroneMocap_bumblebee_0_prop1" axis="0 0 1" pos="-0.074 0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
                     pos="-0.074 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
-            <body name="realbumblebee_0_prop2">
-                <joint name="realbumblebee_0_prop2" axis="0 0 1" pos="0.091 -0.087 0.036" />
-                <geom name="realbumblebee_0_prop2" type="mesh" mesh="drone_ccw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop2">
+                <joint name="DroneMocap_bumblebee_0_prop2" axis="0 0 1" pos="0.091 -0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop2" type="mesh" mesh="drone_ccw_prop_large"
                     pos="0.091 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
-            <body name="realbumblebee_0_prop3">
-                <joint name="realbumblebee_0_prop3" axis="0 0 1" pos="0.091 0.087 0.036" />
-                <geom name="realbumblebee_0_prop3" type="mesh" mesh="drone_cw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop3">
+                <joint name="DroneMocap_bumblebee_0_prop3" axis="0 0 1" pos="0.091 0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop3" type="mesh" mesh="drone_cw_prop_large"
                     pos="0.091 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
-            <body name="realbumblebee_0_prop4">
-                <joint name="realbumblebee_0_prop4" axis="0 0 1" pos="-0.074 -0.087 0.036" />
-                <geom name="realbumblebee_0_prop4" type="mesh" mesh="drone_cw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop4">
+                <joint name="DroneMocap_bumblebee_0_prop4" axis="0 0 1" pos="-0.074 -0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop4" type="mesh" mesh="drone_cw_prop_large"
                     pos="-0.074 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
         </body>
-        <body name="load_0" pos="0 -1 0" quat="1 0 0 0">
-            <geom name="load_0" type="box" size=".1 .1 .1" pos="0 0 .1" mass=".15"
+        <body name="Payload_0" pos="0 -1 0" quat="1 0 0 0">
+            <geom name="Payload_0" type="box" size=".1 .1 .1" pos="0 0 .1" mass=".15"
                 rgba="0.1 0.1 0.9 1.0" />
-            <joint name="load_0" type="free" />
-            <body name="load_0_hook" pos="0 0 0.2" euler="0 0 3">
+            <joint name="Payload_0" type="free" />
+            <body name="Payload_0_hook" pos="0 0 0.2" euler="0 0 3">
                 <geom type="capsule" pos="0 0 0.02" size="0.002 0.02" mass="0.0001" />
                 <geom type="capsule" pos="0 0.01173 0.04565" euler="-1.12200 0 0"
                     size="0.004 0.01562" mass="0.0001" />
@@ -264,55 +267,56 @@ And the generated XML file:
     </worldbody>
     <contact />
     <actuator>
-        <general joint="virtcrazyflie_0_prop1" name="virtcrazyflie_0_actr1"
+        <general joint="Drone_crazyflie_0_prop1" name="Drone_crazyflie_0_actr1"
             gear=" 0 0 1 0 0 0.02514" ctrllimited="true" ctrlrange="0 0.16" />
-        <general joint="virtcrazyflie_0_prop2" name="virtcrazyflie_0_actr2"
+        <general joint="Drone_crazyflie_0_prop2" name="Drone_crazyflie_0_actr2"
             gear=" 0 0 1 0 0 -0.02514" ctrllimited="true" ctrlrange="0 0.16" />
-        <general joint="virtcrazyflie_0_prop3" name="virtcrazyflie_0_actr3"
+        <general joint="Drone_crazyflie_0_prop3" name="Drone_crazyflie_0_actr3"
             gear=" 0 0 1 0 0 0.02514" ctrllimited="true" ctrlrange="0 0.16" />
-        <general joint="virtcrazyflie_0_prop4" name="virtcrazyflie_0_actr4"
+        <general joint="Drone_crazyflie_0_prop4" name="Drone_crazyflie_0_actr4"
             gear=" 0 0 1 0 0 -0.02514" ctrllimited="true" ctrlrange="0 0.16" />
-        <general site="virtbumblebee_hooked_0_prop1" name="virtbumblebee_hooked_0_actr1"
+        <general site="DroneHooked_bumblebee_0_prop1" name="DroneHooked_bumblebee_0_actr1"
             gear=" 0 0 1 0 0 0.5954" ctrllimited="true" ctrlrange="0 15" />
-        <general site="virtbumblebee_hooked_0_prop2" name="virtbumblebee_hooked_0_actr2"
+        <general site="DroneHooked_bumblebee_0_prop2" name="DroneHooked_bumblebee_0_actr2"
             gear=" 0 0 1 0 0 -0.5954" ctrllimited="true" ctrlrange="0 15" />
-        <general site="virtbumblebee_hooked_0_prop3" name="virtbumblebee_hooked_0_actr3"
+        <general site="DroneHooked_bumblebee_0_prop3" name="DroneHooked_bumblebee_0_actr3"
             gear=" 0 0 1 0 0 0.5954" ctrllimited="true" ctrlrange="0 15" />
-        <general site="virtbumblebee_hooked_0_prop4" name="virtbumblebee_hooked_0_actr4"
+        <general site="DroneHooked_bumblebee_0_prop4" name="DroneHooked_bumblebee_0_actr4"
             gear=" 0 0 1 0 0 -0.5954" ctrllimited="true" ctrlrange="0 15" />
     </actuator>
     <sensor>
-        <gyro site="virtcrazyflie_0_cog" name="virtcrazyflie_0_gyro" />
-        <velocimeter site="virtcrazyflie_0_cog" name="virtcrazyflie_0_velocimeter" />
-        <accelerometer site="virtcrazyflie_0_cog" name="virtcrazyflie_0_accelerometer" />
-        <framepos objtype="site" objname="virtcrazyflie_0_cog" name="virtcrazyflie_0_posimeter" />
-        <framequat objtype="site" objname="virtcrazyflie_0_cog" name="virtcrazyflie_0_orimeter" />
-        <frameangacc objtype="site" objname="virtcrazyflie_0_cog"
-            name="virtcrazyflie_0_ang_accelerometer" />
-        <jointvel joint="virtbumblebee_hooked_0_hook_y"
-            name="virtbumblebee_hooked_0_hook_jointvel_y" />
-        <jointpos joint="virtbumblebee_hooked_0_hook_y"
-            name="virtbumblebee_hooked_0_hook_jointpos_y" />
-        <framepos objtype="site" objname="virtbumblebee_hooked_0_rod_end"
-            name="virtbumblebee_hooked_0_hook_pos" />
-        <framelinvel objtype="site" objname="virtbumblebee_hooked_0_rod_end"
-            name="virtbumblebee_hooked_0_hook_vel" />
-        <framequat objtype="site" objname="virtbumblebee_hooked_0_rod_end"
-            name="virtbumblebee_hooked_0_hook_quat" />
-        <frameangvel objtype="site" objname="virtbumblebee_hooked_0_rod_end"
-            name="virtbumblebee_hooked_0_hook_angvel" />
-        <gyro noise="0.0027" site="virtbumblebee_hooked_0_cog" name="virtbumblebee_hooked_0_gyro" />
-        <velocimeter noise="0.00078" site="virtbumblebee_hooked_0_cog"
-            name="virtbumblebee_hooked_0_velocimeter" />
-        <accelerometer site="virtbumblebee_hooked_0_cog" name="virtbumblebee_hooked_0_accelerometer" />
-        <framepos noise="0.00014" objtype="site" objname="virtbumblebee_hooked_0_cog"
-            name="virtbumblebee_hooked_0_posimeter" />
-        <framequat noise="0.00026" objtype="site" objname="virtbumblebee_hooked_0_cog"
-            name="virtbumblebee_hooked_0_orimeter" />
-        <frameangacc objtype="site" objname="virtbumblebee_hooked_0_cog"
-            name="virtbumblebee_hooked_0_ang_accelerometer" />
-        <framepos objtype="body" objname="load_0" name="load_0_posimeter" />
-        <framequat objtype="body" objname="load_0" name="load_0_orimeter" />
+        <gyro site="Drone_crazyflie_0_cog" name="Drone_crazyflie_0_gyro" />
+        <velocimeter site="Drone_crazyflie_0_cog" name="Drone_crazyflie_0_velocimeter" />
+        <accelerometer site="Drone_crazyflie_0_cog" name="Drone_crazyflie_0_accelerometer" />
+        <framepos objtype="site" objname="Drone_crazyflie_0_cog" name="Drone_crazyflie_0_posimeter" />
+        <framequat objtype="site" objname="Drone_crazyflie_0_cog" name="Drone_crazyflie_0_orimeter" />
+        <frameangacc objtype="site" objname="Drone_crazyflie_0_cog"
+            name="Drone_crazyflie_0_ang_accelerometer" />
+        <jointvel joint="DroneHooked_bumblebee_0_hook_y"
+            name="DroneHooked_bumblebee_0_hook_jointvel_y" />
+        <jointpos joint="DroneHooked_bumblebee_0_hook_y"
+            name="DroneHooked_bumblebee_0_hook_jointpos_y" />
+        <framepos objtype="site" objname="DroneHooked_bumblebee_0_rod_end"
+            name="DroneHooked_bumblebee_0_hook_pos" />
+        <framelinvel objtype="site" objname="DroneHooked_bumblebee_0_rod_end"
+            name="DroneHooked_bumblebee_0_hook_vel" />
+        <framequat objtype="site" objname="DroneHooked_bumblebee_0_rod_end"
+            name="DroneHooked_bumblebee_0_hook_quat" />
+        <frameangvel objtype="site" objname="DroneHooked_bumblebee_0_rod_end"
+            name="DroneHooked_bumblebee_0_hook_angvel" />
+        <gyro noise="0.0027" site="DroneHooked_bumblebee_0_cog" name="DroneHooked_bumblebee_0_gyro" />
+        <velocimeter noise="0.00078" site="DroneHooked_bumblebee_0_cog"
+            name="DroneHooked_bumblebee_0_velocimeter" />
+        <accelerometer site="DroneHooked_bumblebee_0_cog"
+            name="DroneHooked_bumblebee_0_accelerometer" />
+        <framepos noise="0.00014" objtype="site" objname="DroneHooked_bumblebee_0_cog"
+            name="DroneHooked_bumblebee_0_posimeter" />
+        <framequat noise="0.00026" objtype="site" objname="DroneHooked_bumblebee_0_cog"
+            name="DroneHooked_bumblebee_0_orimeter" />
+        <frameangacc objtype="site" objname="DroneHooked_bumblebee_0_cog"
+            name="DroneHooked_bumblebee_0_ang_accelerometer" />
+        <framepos objtype="body" objname="Payload_0" name="Payload_0_posimeter" />
+        <framequat objtype="body" objname="Payload_0" name="Payload_0_orimeter" />
     </sensor>
 </mujoco>
 ```
