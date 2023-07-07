@@ -178,4 +178,4 @@ There is a green mocap Bumblebee, a red mocap Fleet1Tenth and a hospital in it. 
 
 Notice that the list of mocap parsers now contains CarMocap.parse as well. Therefore, the PassiveDisplay class is able to parse all the mocap car objects. If 'n' is pressed on the keyboard, the pop-up window now also contains the mocap Fleet1Tenth (realfleet1tenth_0):
 
-![tut05](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/8539dbcc-8c07-49cc-96a6-5163244bcddb)
+![tut09](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/5fcbc088-c784-459b-8d81-ed9141dd951e)
