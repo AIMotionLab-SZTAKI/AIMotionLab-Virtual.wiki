@@ -61,29 +61,29 @@ The following XML contains a mocap bumblebee: its top-level body has mocap="true
 <mujoco>
     <include file="scene.xml" />
     <worldbody>
-        <body name="realbumblebee_0" pos="0 0 1" quat="1 0 0 0" mocap="true">
-            <geom name="realbumblebee_0_body" pos="0.0132 0 0" type="mesh"
+        <body name="DroneMocap_bumblebee_0" pos="0 0 1" quat="1 0 0 0" mocap="true">
+            <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh"
                 quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="drone_body_large"
                 rgba="0.2 0.2 0.85 1.0" />
             <geom type="box" size="0.0475 0.025 0.025" pos="0.01 0 -0.02" rgba="0.2 0.2 0.85 1.0" />
-            <body name="realbumblebee_0_prop1">
-                <joint name="realbumblebee_0_prop1" axis="0 0 1" pos="-0.074 0.087 0.036" />
-                <geom name="realbumblebee_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop1">
+                <joint name="DroneMocap_bumblebee_0_prop1" axis="0 0 1" pos="-0.074 0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
                     pos="-0.074 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
-            <body name="realbumblebee_0_prop2">
-                <joint name="realbumblebee_0_prop2" axis="0 0 1" pos="0.091 -0.087 0.036" />
-                <geom name="realbumblebee_0_prop2" type="mesh" mesh="drone_ccw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop2">
+                <joint name="DroneMocap_bumblebee_0_prop2" axis="0 0 1" pos="0.091 -0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop2" type="mesh" mesh="drone_ccw_prop_large"
                     pos="0.091 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
-            <body name="realbumblebee_0_prop3">
-                <joint name="realbumblebee_0_prop3" axis="0 0 1" pos="0.091 0.087 0.036" />
-                <geom name="realbumblebee_0_prop3" type="mesh" mesh="drone_cw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop3">
+                <joint name="DroneMocap_bumblebee_0_prop3" axis="0 0 1" pos="0.091 0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop3" type="mesh" mesh="drone_cw_prop_large"
                     pos="0.091 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
-            <body name="realbumblebee_0_prop4">
-                <joint name="realbumblebee_0_prop4" axis="0 0 1" pos="-0.074 -0.087 0.036" />
-                <geom name="realbumblebee_0_prop4" type="mesh" mesh="drone_cw_prop_large"
+            <body name="DroneMocap_bumblebee_0_prop4">
+                <joint name="DroneMocap_bumblebee_0_prop4" axis="0 0 1" pos="-0.074 -0.087 0.036" />
+                <geom name="DroneMocap_bumblebee_0_prop4" type="mesh" mesh="drone_cw_prop_large"
                     pos="-0.074 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
         </body>
@@ -97,71 +97,22 @@ To load it with the PassiveDisplay class, use the following script:
 
 ```python
 from classes.passive_display import PassiveDisplay
-from classes.drone import DroneMocap
+from classes.object_parser import parseMovingMocapObjects
 
-mocap_parsers = [DroneMocap.parse]
+mocap_parsers = [parseMovingMocapObjects]
 
 display = PassiveDisplay("xml_models/built_scene.xml", 0.02, None, mocap_parsers, False)
 
 display.run()
 ```
 
-This time, the DroneMocap class needs to be imported so that its parser method can be passed to the PassiveDisplay instance. This way, the class will be able to parse all the mocap drones from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the PassiveDisplay class needs to know what objects there are in the model.
+This time, the mocap object parser function needs to be imported so that it can be passed to the PassiveDisplay instance. This way, the class will be able to parse all the mocap objects from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the PassiveDisplay class needs to know what objects there are in the model.
 
-The parser method DroneMocap.parse looks like this:
-
-```python
-    @staticmethod
-    def parse(data: mujoco.MjData, model: mujoco.MjModel):
-
-        body_names = mujoco_helper.get_body_name_list(model)
-
-        realdrones = []
-        icf = 0
-        ibb = 0
-        for _name in body_names:
-
-            _name_cut = _name[:len(_name) - 1]
-
-            if _name.startswith("realbumblebee_hooked") and not _name.endswith("hook") and not _name_cut.endswith("prop"):
-                hook = DroneMocap.find_mocap_hook_for_drone(body_names, _name)
-                if hook:
-
-                    drone_mocapid = model.body(_name).mocapid[0]
-
-                    d = DroneMocapHooked(model, data, drone_mocapid, "bb" + str(ibb + 1), _name, hook)
-
-                    realdrones += [d]
-                    ibb += 1
-
-                else:
-                    print("Error: did not find hook body for this drone: " +
-                          _name + " ... Ignoring drone.")
-
-            elif _name.startswith("realbumblebee") and not _name.endswith("hook") and not _name_cut.endswith("prop"):
-
-                drone_mocapid = model.body(_name).mocapid[0]
-
-                d = DroneMocap(model, data, drone_mocapid, "bb" + str(ibb + 1), _name)
-                realdrones += [d]
-                ibb += 1
-
-            elif _name.startswith("realcrazyflie") and not _name_cut.endswith("prop"):
-
-                drone_mocapid = model.body(_name).mocapid[0]
-
-                d = DroneMocap(model, data, drone_mocapid, "cf" + str(icf + 1), _name)
-                realdrones += [d]
-                icf += 1
-
-        return realdrones
-```
-
-The method looks for bodies in the MJCF model that follow a naming convention (see [[Naming Convention|Naming Convention]]). In this case, the name of the top level body of the drone is realbumblebee_0. When the parser method finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
+The function looks for bodies in the MJCF model that follow a naming convention (see [Naming Convention](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/wiki/Naming-Convention)). In this case, the name of the top level body of the drone is DroneMocap_bumblebee_0. When the parser function finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
 
 ```python
 class DroneMocap(MovingMocapObject):
-    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, drone_mocapid, name_in_motive, name_in_xml):
+    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, drone_mocapid, name_in_xml, name_in_motive):
 
         super().__init__(name_in_xml, name_in_motive)
         self.data = data
@@ -186,21 +137,20 @@ To mirror the motion of a real world drone, the PassiveDisplay should connect to
 
 To make the PassiveDisplay class update the position and orientation of the mocap objects, the objects' name must match that of the names in the Motive stream (Motive is the software that handles the Optitrack motion capture system). To see and set the names of the objects, press 'n' when the class is already running. This produces a pop-up window:
 
-![tut03](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/6e6097a5-46b2-441b-ab31-2c741fa46198)
+![tut08](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/5b8d3c14-f054-4f85-bed7-32f1c009106f)
 
 This window displays the complete list of parsed mocap objects. On the left, their name in XML is displayed while on the right their name in Motive can be seen or set. To have the objects position and orientation updated, make sure that their name match the corresponding name ticked in Motive.
 
 ### Usage of the class with SceneXmlGenerator
 
-The XML file does not have to be created by hand, in fact the previous example was generated programmatically. There is a utility class called SceneXmlGenerator in the util package (util directory in this repository) which supports the generation of all the currently used vehicles, obstackles and buildings. Its tutorial can be accessed [[here|Scene Xml Generator Tutorial]].
+The XML file does not have to be created by hand, in fact, the previous example was generated programmatically. There is a utility class called SceneXmlGenerator in the util package (util directory in this repository) which supports the generation of all the currently used vehicles, obstacles and buildings. Its tutorial can be accessed [[here|Scene Xml Generator Tutorial]].
 
 A scene can be built and displayed the following way:
 
 ```python
 from classes.passive_display import PassiveDisplay
-from classes.drone import DroneMocap
-from classes.car import CarMocap
 from util.xml_generator import SceneXmlGenerator
+from classes.object_parser import parseMovingMocapObjects
 import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
@@ -214,9 +164,8 @@ scene_generator.add_car("0 0 0", "1 0 0 0", "1 0 0 1", False)
 scene_generator.add_hospital("0 1 0", "1 0 0 0")
 scene_generator.save_xml(os.path.join(xml_path,save_filename))
 
-mocap_parsers = [DroneMocap.parse, CarMocap.parse]
+mocap_parsers = [parseMovingMocapObjects]
 display = PassiveDisplay(os.path.join(xml_path, save_filename), 0.02, None, mocap_parsers, False)
-
 
 display.run()
 ```
