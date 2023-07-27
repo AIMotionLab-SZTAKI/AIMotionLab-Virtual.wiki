@@ -16,10 +16,10 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 ## Types of objects in the simulation
 
 Right now there are four types of objects that can take part in the simulation:
-* **Static objects**: they have fixed position throughout the simulation but take part in the collisions, like walls, floor and miniature buildings
-* **Moving objects** with degrees of freedom: like a payload or a quadcopter
-* **Controlled objects**: objects that have actuators that can be controlled by a script, like quadcopters and cars
-* **Mocap objects**: motion capture objects that take part in the collisions but do not take part in the simulation in any other way, and their position is updated based on a motion capture system
+* **Static objects**: they have fixed position throughout the simulation but take part in the collisions, like walls, floor and miniature buildings. These objects do not have corresponding python classes because they don't have to be or cannot be manipulated by a script.
+* **Moving objects** with degrees of freedom: like a payload. The corresponding python classes are child classes of MovingObject base class. The reason for python classes is to be able to read information about these objects during simulation (like the mass or position of a payload).
+* **Controlled objects**: objects that have actuators that can be controlled by a script, like quadcopters and cars. These are also child classes of MovingObject base class but have one or more controllers attached to them, that gets evaluated in their *update* method. So the difference is that these objects need controllers and trajectories.
+* **Mocap objects**: motion capture objects that take part in the collisions but do not take part in the simulation in any other way, and their position is updated based on a motion capture system. The corresponding python classes are subclasses of MovingMocapObject.
 
 
 ## General steps of simulations
