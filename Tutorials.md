@@ -7,3 +7,5 @@ The tutorials can be accessed by the following links:
 * [[ActiveSimulator|Active Simulator Tutorial]] class
 
 * [[How to create a new type of object|Creating a new controlled object type]]
+
+* [[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]
