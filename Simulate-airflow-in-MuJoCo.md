@@ -54,7 +54,7 @@ This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides where subdi
 
 ![divided_payload_00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c8861d04-724e-47f5-bc7f-9acad1e54bc8)
 
-Each dot represents the middle of a small rectangular area.
+Each dot represents the middle of a small rectangular area. The flow is currently not evaluated on the bottom of the payload.
 
 
 Then for each surface division, the force is calculated using the following formula:
@@ -65,7 +65,7 @@ $$\mathbf{F_2} = \mathbf{v} \rho a (-\mathbf{n} \cdot \mathbf{v})$$
 
 $$\mathbf{F} = \mathbf{F_1} + \mathbf{F_2}$$
 
-where **n** is the normal vector of the surface, *p* is the pressure value read from the pressure look-up table, *a* is the area of the surface, **v** is the velocity vector read from the velocity look-up table and ρ is the the density of air.
+where **n** is the normal vector of the surface, *p* is the pressure value read from the pressure look-up table, *a* is the area of the surface, **v** is the velocity vector read from the velocity look-up table and *ρ* is the the density of air.
 
 And the torque is calculated by:
 
