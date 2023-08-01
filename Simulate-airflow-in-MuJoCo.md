@@ -48,5 +48,36 @@ pressure_data[10, 15, 11] # gives the pressure value at x = 10cm, y = 15cm and z
 velocity_data[10, 15, 11] # gives the velocity vector at x = 10cm, y = 15cm and z = 11cm
 ```
 
-Now, the two look-up tables can be sampled during simulation. The look-up table is attached to the drone such that the flow is aligned with the corresponding propellers. To sample the look-up tables, we need the position and the orientation of the payload with respect to the look-up table. Then the position of each small surface division of the payload can be transformed into the coordinate system of the look-up table, converted into centimeter, rounded to the closest integer values and used as an index to get the closest pressure value and velocity vector.
+Now, the two look-up tables can be sampled during simulation. The look-up table is attached to the drone such that the flow is aligned with the corresponding propellers. This only means that the position of the look-up table is updated every control step with the drone's position. To sample the look-up tables, we need the position and the orientation of the payload with respect to the look-up table. Then the position of each small surface division of the payload can be transformed into the coordinate system of the look-up table, converted into centimeter, rounded to the closest integer values and used as an index to get the closest pressure value and velocity vector.
+
+This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides where subdivided into 30 x 30 small rectangles:
+
+![divided_payload_00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c8861d04-724e-47f5-bc7f-9acad1e54bc8)
+
+Each dot represents the middle of a small rectangular area.
+
+
+Then for each surface division, the force is calculated using the following formula:
+
+$$\mathbf{F_1} = -\mathbf{n} p a$$
+
+$$\mathbf{F_2} = \mathbf{v} \rho a (-\mathbf{n} \cdot \mathbf{v})$$
+
+$$\mathbf{F} = \mathbf{F_1} + \mathbf{F_2}$$
+
+where **n** is the normal vector of the surface, *p* is the pressure value read from the pressure look-up table, *a* is the area of the surface, **v** is the velocity vector read from the velocity look-up table and ρ is the the density of air.
+
+And the torque is calculated by:
+
+$$\textbf{M} = \mathbf{r} \times \mathbf{F}$$
+
+where **r** is the vector pointing from the center of mass of the payload to the middle of the surface area division.
+
+After calculating the force and torque for each surface division, they have to be summed to get the resultant force and torque at the center of mass.
+
+## How to use the AirflowSampler class
+
+To make simulations easier and reusable, a class was created that's responsible for sampling the look-up tables and calculating the force and torque.
+
+It can be found at classes/airflow_sampler.py in this repository.
 
