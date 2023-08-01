@@ -18,7 +18,7 @@ Since this simulation only included one propeller, the data was shifted to the f
 
 The same transformations were done on the velocity values where each 1cm<sup>3</sup> cube contains a 3D velocity vector:
 
-![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/b021f781-fbe8-4ec8-8c03-d95fc7e8f3ee)
+![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
 
 So the current model uses two look-up tables:
@@ -47,4 +47,5 @@ pressure_data[10, 15, 11] # gives the pressure value at x = 10cm, y = 15cm and z
 velocity_data[10, 15, 11] # gives the velocity vector at x = 10cm, y = 15cm and z = 11cm
 ```
 
-Now the two look-up tables can be sampled during simulation. To sample the look-up tables, the position and the orientation of the payload with respect to the big cube volume is needed.
+Now, the two look-up tables can be sampled during simulation. To sample the look-up tables, we need the position and the orientation of the payload with respect to the big cube volume.
+
