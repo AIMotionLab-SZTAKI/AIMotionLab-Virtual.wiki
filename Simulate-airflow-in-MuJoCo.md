@@ -50,7 +50,7 @@ velocity_data[10, 15, 11] # gives the velocity vector at x = 10cm, y = 15cm and 
 
 Now, the two look-up tables can be sampled during simulation. The look-up table is attached to the drone such that the flow is aligned with the corresponding propellers. This only means that the position of the look-up table is updated every control step with the drone's position. To sample the look-up tables, we need the position and the orientation of the payload with respect to the look-up table. Then the position of each small surface division of the payload can be transformed into the coordinate system of the look-up table, converted into centimeter, rounded to the closest integer values and used as an index to get the closest pressure value and velocity vector.
 
-This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides where subdivided into 30 x 30 small rectangles:
+This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides were divided into 30 x 30 small rectangles:
 
 ![divided_payload_00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c8861d04-724e-47f5-bc7f-9acad1e54bc8)
 
