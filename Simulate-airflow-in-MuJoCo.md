@@ -94,6 +94,8 @@ Steps of airflow simulation:
 6. Initialize an Airflow sampler instance with the pressure and velocity data
 7. Run the simulator, and get the force/torque from the airflow sampler in the infinite loop
 
+The following code assumes that it's in the scripts directory of this repository.
+
 ```python
 import os
 from util.xml_generator import SceneXmlGenerator
