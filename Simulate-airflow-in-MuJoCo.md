@@ -16,7 +16,7 @@ Since this simulation only included one propeller, the data was shifted to the f
 
 ![4rotor_mirrored_pressure](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/94833f6f-a2c7-43a8-9b0c-c9a7ec4840ba)
 
-The same transformations were done on the velocity values where each 1cm<sup>3</sup> cube contains a 3D velocity vector:
+The same transformations were done on the velocity values where each little cube contains a 3D velocity vector:
 
 ![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
