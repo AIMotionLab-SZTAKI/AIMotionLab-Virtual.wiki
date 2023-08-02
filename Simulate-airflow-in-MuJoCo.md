@@ -91,7 +91,7 @@ Steps of airflow simulation:
 3. Grab the simulated objects
 4. Create a controller and a trajectory for the drone
 5. Set up the payload surface mesh (by default each side is divided into 10 x 10 rectangles)
-6. Create an Airflow sampler instance
+6. Initialize an Airflow sampler instance with the pressure and velocity data
 7. Run the simulator, and get the force/torque from the airflow sampler in the infinite loop
 
 ```python
