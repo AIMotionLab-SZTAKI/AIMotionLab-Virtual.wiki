@@ -20,7 +20,7 @@ The same transformations were done on the velocity values where each little cube
 
 ![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
-Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow. Also, the current hook on which the payload hangs is more than 50cm long, therefore the payload hangs out of the airflow volume. To fix this, the payload's position is shifted up by a variable amount, which is not a great solution but once the larger look-up table is ready, this issue is solved as well.
+Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow. Also, the current hook on which the payload hangs is more than 50cm long, therefore the payload hangs out of the airflow volume. To fix this, the payload's position is shifted up by a variable amount, which is not a great solution but once the larger look-up table is ready, this issue will be solved as well.
 
 So the current model uses two look-up tables:
 * 125,000 dynamic pressure values: airflow_data/airflow_luts/flow_pressure_shifted.txt
