@@ -20,7 +20,7 @@ The same transformations were done on the velocity values where each 1cm<sup>3</
 
 ![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
-Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each others airflow. Also, the current hook on which the payload hangs is more than 50cm long, therefore the payload hangs out of the volume where the airflow is present. To fix this, the payload's position is shifted up by a variable amount, which is not a great solution but once the larger look-up table is ready, this issue is solved.
+Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each others airflow. Also, the current hook on which the payload hangs is more than 50cm long, therefore the payload hangs out of the airflow volume. To fix this, the payload's position is shifted up by a variable amount, which is not a great solution but once the larger look-up table is ready, this issue is solved as well.
 
 So the current model uses two look-up tables:
 * 125,000 dynamic pressure values: airflow_data/airflow_luts/flow_pressure_shifted.txt
@@ -57,7 +57,7 @@ This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides were divide
 Each dot represents the middle of a small rectangular area. The flow is currently not evaluated on the bottom of the payload.
 
 
-Then for each surface division, the force is calculated using the following formula:
+For each surface division, the force is calculated using the following formula:
 
 $$\mathbf{F_1} = -\mathbf{n} p a$$
 
@@ -81,3 +81,149 @@ To make simulations easier and reusable, a class was created that's responsible 
 
 It can be found at classes/airflow_sampler.py in this repository.
 
+### Example code for experimental use
+
+Steps of airflow simulation:
+1. Create a scenario:
+  * add a hooked drone
+  * add a payload
+2. Initialize the simulator
+3. Grab the simulated objects
+4. Create a controller and a trajectory for the drone
+5. Set up the payload surface mesh (by default each side is divided into 10 x 10 rectangles)
+6. Create an Airflow sampler instance
+7. Run the simulator, and get the force/torque from the airflow sampler in the infinite loop
+
+```python
+import os
+from util.xml_generator import SceneXmlGenerator
+from classes.active_simulation import ActiveSimulator
+from classes.drone_classes.drone_geom_control import GeomControl
+from classes.airflow_sampler import AirflowSampler
+from classes.object_parser import parseMovingObjects
+from classes.trajectory_base import DummyDroneTrajectory
+import numpy as np
+
+
+BLUE = "0.2 0.2 0.85 1.0"
+
+# dummy trajectory class for hovering that does nothing
+class DummyHoverTraj(DummyDroneTrajectory):
+
+    def __init__(self, load_mass, target_pos):
+        super().__init__()
+        self.load_mass = load_mass
+        self.target_pos = target_pos
+    
+    
+    def evaluate(self, state, i, time, control_step):
+
+        self.output["load_mass"] = self.load_mass
+        self.output["target_pos"] = self.target_pos
+        self.output["target_rpy"] = np.array((0.0, 0.0, 0.0))
+        self.output["target_vel"] = np.array((0.0, 0.0, 0.0))
+        self.output["target_pos_load"] = np.array((0.0, 0.0, 0.0))
+        self.output["target_eul"] = np.zeros(3)
+        self.output["target_pole_eul"] = np.zeros(2)
+        self.output["target_ang_vel"] = np.zeros(3)
+        self.output["target_pole_ang_vel"] = np.zeros(2)
+        return self.output
+
+
+# ------- 1. -------
+abs_path = os.path.dirname(os.path.abspath(__file__))
+xml_path = os.path.join(abs_path, "..", "xml_models")
+xml_base_file_name = "scene.xml"
+save_filename = "built_scene.xml"
+
+drone0_init_pos = np.array([0.0, -1.0, 2.0, 0])  # initial drone position and yaw angle
+load0_mass = 0.2
+load0_size = np.array([.07, .07, .04])
+load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_pos[2] - (2 * load0_size[2]) - .57 ])
+
+scene = SceneXmlGenerator(xml_base_file_name)
+
+drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE, True, "bumblebee", True, 2)
+
+payload0_name = scene.add_load(np.array2string(load0_initpos)[1:-1], np.array2string(load0_size)[1:-1], str(load0_mass), "1 0 0 0", BLUE)
+
+scene.save_xml(os.path.join(xml_path, save_filename))
+
+
+# ------- 2. -------
+virt_parsers = [parseMovingObjects]
+mocap_parsers = None
+
+control_step, graphics_step = 0.01, 0.02
+xml_filename = os.path.join(xml_path, save_filename)
+
+simulator = ActiveSimulator(xml_filename, None, control_step, graphics_step, virt_parsers, mocap_parsers, connect_to_optitrack=False)
+
+
+# ------- 3. -------
+drone0 = simulator.get_MovingObject_by_name_in_xml(drone0_name)
+payload0 = simulator.get_MovingObject_by_name_in_xml(payload0_name)
+
+
+# ------- 4. -------
+drone0_trajectory = DummyHoverTraj(payload0.mass, drone0_init_pos[0:3])
+drone0_controller = GeomControl(drone0.mass, drone0.inertia, simulator.gravity)
+
+drone0.set_trajectory(drone0_trajectory)
+drone0.set_controllers([drone0_controller])
+
+
+# ------- 5. -------
+payload0.set_top_mesh(30, 30)
+payload0.set_side_mesh(30, 30, 30)
+
+
+# ------- 6. -------
+pressure_data_filename = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_pressure_shifted.txt")
+velocity_data_filename = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_velocity_shifted.txt")
+
+airflow_sampl0 = AirflowSampler(pressure_data_filename, drone0, velocity_data_filename)
+
+
+# ------- 7. -------
+i = 0
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+
+    force, torque = airflow_sampl0.generate_forces_opt(payload0)
+    payload0.set_force_torque(force / 1.5, torque / 1.5)
+
+    i += 1
+
+simulator.close()
+```
+
+In the infinite loop, when the force and torque is set on the payload, they're divided by 1.5 to somewhat compensate the fact that the payload is shifted up by 15 cm by default. Later when new look-up tables have been generated, this will not be necessary.
+
+
+### Simulate airflow without extra code in the infinite loop
+
+The AirflowSampler can also be attached to the payload instance. Since Payload is a MovingObject descendant, it has an update method where the forces can be calculated. The payload has a list of airflow samplers in case the same payload were picked up by different drones sequentially. In its update method, the payload goes through this list, and sums up the forces generated by each airflow sampler and applies it on itself. Initially, the list is empty which is why the previous way of simulation works.
+
+Up to step 6, the code is the same. The rest:
+
+```python
+# ------- 6. -------
+pressure_data_filename = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_pressure_shifted.txt")
+velocity_data_filename = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_velocity_shifted.txt")
+
+airflow_sampl0 = AirflowSampler(pressure_data_filename, drone0, velocity_data_filename)
+payload0.add_airflow_sampler(airflow_sampl0)
+
+# ------- 7. -------
+i = 0
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+    i += 1
+
+simulator.close()
+```
+
+### Output of both simulations
+
+![airflo_samplr_tut00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/bc3f7a15-6eb7-466a-b7d5-3a5d3d6caf01)
