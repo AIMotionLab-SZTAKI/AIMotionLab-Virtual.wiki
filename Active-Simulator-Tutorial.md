@@ -69,23 +69,29 @@ The following XML contains a mocap bumblebee: its top-level body has mocap="true
     <include file="scene.xml" />
     <worldbody>
         <body name="DroneMocap_bumblebee_0" pos="0 0 1" quat="1 0 0 0" mocap="true">
-            <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh" quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="bumblebee_body" rgba="0.2 0.2 0.85 1.0" />
+            <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh"
+                quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="bumblebee_body"
+                rgba="0.2 0.2 0.85 1.0" />
             <geom type="box" size="0.0475 0.025 0.025" pos="0.01 0 -0.02" rgba="0.2 0.2 0.85 1.0" />
             <body name="DroneMocap_bumblebee_0_prop1">
                 <joint name="DroneMocap_bumblebee_0_prop1" axis="0 0 1" pos="-0.074 0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop1" type="mesh" mesh="bumblebee_ccw_prop" pos="-0.074 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop1" type="mesh" mesh="bumblebee_ccw_prop"
+                    pos="-0.074 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
             <body name="DroneMocap_bumblebee_0_prop2">
                 <joint name="DroneMocap_bumblebee_0_prop2" axis="0 0 1" pos="0.091 -0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop2" type="mesh" mesh="bumblebee_ccw_prop" pos="0.091 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop2" type="mesh" mesh="bumblebee_ccw_prop"
+                    pos="0.091 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
             <body name="DroneMocap_bumblebee_0_prop3">
                 <joint name="DroneMocap_bumblebee_0_prop3" axis="0 0 1" pos="0.091 0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop3" type="mesh" mesh="bumblebee_cw_prop" pos="0.091 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop3" type="mesh" mesh="bumblebee_cw_prop"
+                    pos="0.091 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
             <body name="DroneMocap_bumblebee_0_prop4">
                 <joint name="DroneMocap_bumblebee_0_prop4" axis="0 0 1" pos="-0.074 -0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop4" type="mesh" mesh="bumblebee_cw_prop" pos="-0.074 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop4" type="mesh" mesh="bumblebee_cw_prop"
+                    pos="-0.074 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
         </body>
     </worldbody>
@@ -105,7 +111,7 @@ from classes.object_parser import parseMovingMocapObjects
 
 mocap_parsers = [parseMovingMocapObjects]
 
-simulator = ActiveSimulator("xml_models/built_scene.xml", None, 0.01, 0.02, None, mocap_parsers, False)
+simulator = ActiveSimulator("xml_models/mocap_bumblebee.xml", None, 0.01, 0.02, None, mocap_parsers, False)
 
 i = 0
 while not simulator.glfw_window_should_close():
@@ -115,7 +121,7 @@ while not simulator.glfw_window_should_close():
 simulator.close()
 ```
 
-This time, the mocap object parser function needs to be imported so that it can be passed to the PassiveDisplay instance. This way, the class will be able to parse all the mocap objects from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the PassiveDisplay class needs to know what objects there are in the model.
+This time, the mocap object parser function needs to be imported so that it can be passed to the ActiveSimulator instance. This way, the class will be able to parse all the mocap objects from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the ActiveSimulator class needs to know what objects there are in the model.
 
 The function looks for bodies in the MJCF model that follow a naming convention (see [Naming Convention](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/wiki/Naming-Convention)). In this case, the name of the top level body of the drone is DroneMocap_bumblebee_0. When the parser function finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
 
@@ -142,9 +148,9 @@ The mocap bumblebee in the scene:
 
 ![image](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/dd6098ae-22c9-401e-8f27-3908e5ae98f3)
 
-To mirror the motion of a real world drone, the PassiveDisplay should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack(), or by pressing 'c' on the keyboard, when the class is already running. As of now, only Optitrack is supported and only if the python version < 3.10 (handicap of motioncapture library).
+To mirror the motion of a real world drone, the ActiveSimulator should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack(), or by pressing 'c' on the keyboard, when the class is already running. As of now, only Optitrack is supported and only if the python version < 3.10 (handicap of motioncapture library).
 
-To make the PassiveDisplay class update the position and orientation of the mocap objects, the objects' name must match that of the names in the Motive stream (Motive is the software that handles the Optitrack motion capture system). To see and set the names of the objects, press 'n' when the class is already running. This produces a pop-up window:
+To make the ActiveSimulator class update the position and orientation of the mocap objects, the objects' name must match that of the names in the Motive stream (Motive is the software that handles the Optitrack motion capture system). To see and set the names of the objects, press 'n' when the class is already running. This produces a pop-up window:
 
 ![tut08](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/5b8d3c14-f054-4f85-bed7-32f1c009106f)
 
@@ -157,7 +163,7 @@ The XML file does not have to be created by hand, in fact, the previous example 
 A scene can be built and displayed the following way:
 
 ```python
-from classes.passive_display import PassiveDisplay
+from classes.active_simulation import ActiveSimulator
 from util.xml_generator import SceneXmlGenerator
 from classes.object_parser import parseMovingMocapObjects
 import os
@@ -174,9 +180,14 @@ scene_generator.add_hospital("0 1 0", "1 0 0 0")
 scene_generator.save_xml(os.path.join(xml_path,save_filename))
 
 mocap_parsers = [parseMovingMocapObjects]
-display = PassiveDisplay(os.path.join(xml_path, save_filename), 0.02, None, mocap_parsers, False)
+simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, None, mocap_parsers, False)
 
-display.run()
+i = 0
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+    i += 1
+
+simulator.close()
 ```
 
 The model lookes like this:
@@ -185,7 +196,7 @@ The model lookes like this:
 
 There is a green mocap Bumblebee, a red mocap Fleet1Tenth and a hospital in it. The Bumblebee's position is (0, 0, 1); its orientation is given by the (1, 0, 0, 0) quaternion; its color is specified by the third input: (0, 1, 0, 1) which is an RGBA vector (green); the fourth input determines that it's not a simulated object but a mocap one; and the fifth input specifies the drone's type. The Fleet1Tenth's position is (0, 0, 0); its orientation is also (1, 0, 0, 0); its color is (1, 0, 0, 1) (red in RGBA); and the fourth input specifies that it is not a simulated object, but a mocap one.
 
-Notice that the list of mocap parsers now contains CarMocap.parse as well. Therefore, the PassiveDisplay class is able to parse all the mocap car objects. If 'n' is pressed on the keyboard, the pop-up window now also contains the mocap Fleet1Tenth (realfleet1tenth_0):
+Notice that the list of mocap parsers now contains CarMocap.parse as well. Therefore, the ActiveSimulator class is able to parse all the mocap car objects. If 'n' is pressed on the keyboard, the pop-up window now also contains the mocap Fleet1Tenth (realfleet1tenth_0):
 
 ![tut09](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/5fcbc088-c784-459b-8d81-ed9141dd951e)
 
