@@ -3,7 +3,6 @@
   * [[Modeling In MuJoCo|Modeling In MuJoCo]]
   * [[Tutorials|Tutorials]]
     * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
-    * [[PassiveDisplay|Passive Display Tutorial]]
     * [[ActiveSimulator|Active Simulator Tutorial]]
     * [[How to create a new type of object|Creating a new controlled object type]]
     * [[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]
