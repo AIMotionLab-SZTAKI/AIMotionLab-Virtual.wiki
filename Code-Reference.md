@@ -15,7 +15,7 @@ Inputs:
   * xml_file_name: string, file name of the model to be loaded
   * graphics_step: float, time between consecutive graphics frames
   * virt_parsers: list of MovingObject parser methods
-  * mocap_parsers: list of MovingMocapObject parser methods
+  * mocap_parsers: list of MocapObject parser methods
   * connect_to_optitrack: boolean, whether to connect to Motive or not
 
 Description:
@@ -87,15 +87,15 @@ Description:
 Returns the MovingObject instance whose xml name matches the name provided in the input.
 
   ```python
-  get_MovingMocapObject_by_name_in_xml(self, name):
+  get_MocapObject_by_name_in_xml(self, name):
   ```
 
 Inputs:
-  * name: string, the xml name of the searched MovingMocapObject
+  * name: string, the xml name of the searched MocapObject
 
 Description:
 
-Returns the MovingMocapObject instance whose xml name matches the name provided in the input.
+Returns the MocapObject instance whose xml name matches the name provided in the input.
 
   
   ```python
@@ -263,12 +263,12 @@ Inputs:
   * control_step: float, in seconds, how frequently control is updated
   * graphics_step: float, in seconds, how frequently graphics is updated
   * virt_parsers: list of MovingObject parser methods
-  * mocap_parsers: list of MovingMocapObject parser methods
+  * mocap_parsers: list of MocapObject parser methods
   * connect_to_optitrack: boolean, whether to connect to Motive or not
   
 Description:
 
-Calls the constructor of Diypla and saves the inputs as member variables.
+Calls the constructor of Display and saves the inputs as member variables.
   
   
   ```python
