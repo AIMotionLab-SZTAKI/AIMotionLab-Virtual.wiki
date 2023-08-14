@@ -150,7 +150,7 @@ The mocap bumblebee in the scene:
 
 To mirror the motion of a real world drone, the ActiveSimulator should connect to the motioncapture system. This can be done by setting the last input of the constructor to True, or by calling the method connect_to_Optitrack(), or by pressing 'c' on the keyboard, when the class is already running. As of now, only Optitrack is supported and only if the python version < 3.10 (handicap of motioncapture library).
 
-To make the ActiveSimulator class update the position and orientation of the mocap objects, the objects' name must match that of the names in the Motive stream (Motive is the software that handles the Optitrack motion capture system). To see and set the names of the objects, press 'n' when the class is already running. This produces a pop-up window:
+To make the ActiveSimulator class update the position and orientation of the mocap objects, the objects' name must match those in the Motive stream (Motive is the software that handles the Optitrack motion capture system). To see and set the names of the objects, press 'n' when the class is already running. This produces a pop-up window:
 
 ![tut08](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/5b8d3c14-f054-4f85-bed7-32f1c009106f)
 
