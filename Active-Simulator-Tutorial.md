@@ -9,7 +9,7 @@ The ActiveSimulator class implements the following functionalities:
 This class is in the classes package which corresponds to the classes directory in this repository.
 ActiveSimulator is a child class of Display which is also in the classes package. The main goal of this class is to enable us to simulate vehicles with the same controllers and trajectories as in real life.
 
-## Usage with a simple scene
+## Usage with a simple scene without much simulation
 First let's create an XML file that can be loaded using this class. The XML file will be the first example from [[Modeling In MuJoCo|Modeling In MuJoCo]] which contains two boxes:
 ```xml
 <mujoco model="Example">
@@ -39,17 +39,22 @@ First let's create an XML file that can be loaded using this class. The XML file
 </mujoco>
 ```
 
-Let's save this XML snippet as "boxes.xml", and write a python script that initializes a PassiveDisplay object and calls its run() method:
+Let's save this XML snippet as "boxes.xml", and write a python script that initializes an ActiveSimulator object and calls its update() method repeatedly until the user closes the window:
 
 ```python
-from classes.passive_display import PassiveDisplay
+from classes.active_simulation import ActiveSimulator
 
-display = PassiveDisplay("boxes.xml", 0.02, None, None, False)
+simulator = ActiveSimulator("boxes.xml", None, 0.01, 0.02, None, None, False)
 
-display.run()
+i = 0
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+    i += 1
+
+simulator.close()
 ```
 
-The first input of the constructor is the path to the XML file (in this example, it's in the same folder as the python script). The second input is the time between two rendered graphics frames, so in this case, the scene is displayed at 1 / 0.02s = 50Hz. The third and fourth inputs are each a list of parser methods which the class uses to parse moving objects from the model defined in the XML file. If only displaying the scene is necessary, input None's for the parser lists. The last input is a boolean that specifies whether the PassiveDisplay should connect to the Optitrack motion capture system from the start.
+The first input of the constructor is the path to the XML file (if you receive a file not found error, make sure to check where the script is being run). The second input is predefined video recording intervals (None in this case). Th third is the control timestep of simulation whish does not matter in this case because there are no controlled objects. The fourth input is the time between two rendered graphics frames, so in this case, the scene is displayed at 1 / 0.02s = 50Hz. The fifth and sixth inputs are each a parser function which the class uses to parse moving objects and mocap from the model defined in the XML file. If only displaying the scene is necessary, input None's for the parser functions. The last input is a boolean that specifies whether the ActiveSimulator should connect to the Optitrack motion capture system from the start.
 
 When the script is run, a window displaying the scene appears in which the user can navigate using the mouse buttons and wheel:
 
@@ -64,48 +69,50 @@ The following XML contains a mocap bumblebee: its top-level body has mocap="true
     <include file="scene.xml" />
     <worldbody>
         <body name="DroneMocap_bumblebee_0" pos="0 0 1" quat="1 0 0 0" mocap="true">
-            <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh"
-                quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="drone_body_large"
-                rgba="0.2 0.2 0.85 1.0" />
+            <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh" quat="-0.7071067811865475 -0.0 0.0 0.7071067811865476" mesh="bumblebee_body" rgba="0.2 0.2 0.85 1.0" />
             <geom type="box" size="0.0475 0.025 0.025" pos="0.01 0 -0.02" rgba="0.2 0.2 0.85 1.0" />
             <body name="DroneMocap_bumblebee_0_prop1">
                 <joint name="DroneMocap_bumblebee_0_prop1" axis="0 0 1" pos="-0.074 0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop1" type="mesh" mesh="drone_ccw_prop_large"
-                    pos="-0.074 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop1" type="mesh" mesh="bumblebee_ccw_prop" pos="-0.074 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
             <body name="DroneMocap_bumblebee_0_prop2">
                 <joint name="DroneMocap_bumblebee_0_prop2" axis="0 0 1" pos="0.091 -0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop2" type="mesh" mesh="drone_ccw_prop_large"
-                    pos="0.091 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop2" type="mesh" mesh="bumblebee_ccw_prop" pos="0.091 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
             <body name="DroneMocap_bumblebee_0_prop3">
                 <joint name="DroneMocap_bumblebee_0_prop3" axis="0 0 1" pos="0.091 0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop3" type="mesh" mesh="drone_cw_prop_large"
-                    pos="0.091 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop3" type="mesh" mesh="bumblebee_cw_prop" pos="0.091 0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
             <body name="DroneMocap_bumblebee_0_prop4">
                 <joint name="DroneMocap_bumblebee_0_prop4" axis="0 0 1" pos="-0.074 -0.087 0.036" />
-                <geom name="DroneMocap_bumblebee_0_prop4" type="mesh" mesh="drone_cw_prop_large"
-                    pos="-0.074 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
+                <geom name="DroneMocap_bumblebee_0_prop4" type="mesh" mesh="bumblebee_cw_prop" pos="-0.074 -0.087 0.036" rgba="0.1 0.1 0.1 1.0" />
             </body>
         </body>
     </worldbody>
+    <contact />
+    <actuator />
+    <sensor />
 </mujoco>
 ```
 
 Save this XML snippet as "mocap_bumblebee.xml" in the directory where scene.xml is (xml_models/).
 
-To load it with the PassiveDisplay class, use the following script:
+To load it with the ActiveSimulator class, use the following script:
 
 ```python
-from classes.passive_display import PassiveDisplay
+from classes.active_simulation import ActiveSimulator
 from classes.object_parser import parseMovingMocapObjects
 
 mocap_parsers = [parseMovingMocapObjects]
 
-display = PassiveDisplay("xml_models/built_scene.xml", 0.02, None, mocap_parsers, False)
+simulator = ActiveSimulator("xml_models/built_scene.xml", None, 0.01, 0.02, None, mocap_parsers, False)
 
-display.run()
+i = 0
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+    i += 1
+
+simulator.close()
 ```
 
 This time, the mocap object parser function needs to be imported so that it can be passed to the PassiveDisplay instance. This way, the class will be able to parse all the mocap objects from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the PassiveDisplay class needs to know what objects there are in the model.
