@@ -1,13 +1,15 @@
-# PassiveDisplay
-This class realizes two goals:
-* display a scene defined in an XML file as an MJCF model
-* connect to a motion capture system, and mirror real life objects in the virtual scene
+# ActiveSimulator
 
-PassiveDisplay is in the classes package (classes directory in this repository).
+The ActiveSimulator class implements the following functionalities:
+* mirror real life objects based on motion capture system
+* simulate virtual, controlled, moving objects such as quadcopters and cars
+* automatic video recording based on predefined time intervals
+* simulation of a scenario without graphics
 
-## Usage of the class
+This class is in the classes package which corresponds to the classes directory in this repository.
+ActiveSimulator is a child class of Display which is also in the classes package. The main goal of this class is to enable us to simulate vehicles with the same controllers and trajectories as in real life.
 
-### Usage with a simple scene
+## Usage with a simple scene
 First let's create an XML file that can be loaded using this class. The XML file will be the first example from [[Modeling In MuJoCo|Modeling In MuJoCo]] which contains two boxes:
 ```xml
 <mujoco model="Example">
@@ -180,17 +182,6 @@ Notice that the list of mocap parsers now contains CarMocap.parse as well. There
 
 ![tut09](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/5fcbc088-c784-459b-8d81-ed9141dd951e)
 
-
-# ActiveSimulator
-
-The ActiveSimulator class implements the following functionalities:
-* mirror real life objects based on motion capture system
-* simulate virtual, controlled, moving objects such as quadcopters and cars
-* automatic video recording based on predefined time intervals
-* simulation of a scenario without graphics
-
-This class is in the classes package which corresponds to the classes directory in this repository.
-ActiveSimulator is a child class of Display which is also in the classes package. The main goal of this class is to enable us to simulate vehicles with the same controllers and trajectories as in real life.
 
 
 ## Usage with controlled vehicles
