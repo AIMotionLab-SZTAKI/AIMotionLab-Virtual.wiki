@@ -107,9 +107,9 @@ To load it with the ActiveSimulator class, use the following script:
 
 ```python
 from classes.active_simulation import ActiveSimulator
-from classes.object_parser import parseMovingMocapObjects
+from classes.object_parser import parseMocapObjects
 
-mocap_parsers = [parseMovingMocapObjects]
+mocap_parsers = [parseMocapObjects]
 
 simulator = ActiveSimulator("xml_models/mocap_bumblebee.xml", None, 0.01, 0.02, None, mocap_parsers, False)
 
@@ -126,7 +126,7 @@ This time, the mocap object parser function needs to be imported so that it can 
 The function looks for bodies in the MJCF model that follow a naming convention (see [Naming Convention](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/wiki/Naming-Convention)). In this case, the name of the top level body of the drone is DroneMocap_bumblebee_0. When the parser function finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
 
 ```python
-class DroneMocap(MovingMocapObject):
+class DroneMocap(MocapObject):
     def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, drone_mocapid, name_in_xml, name_in_motive):
 
         super().__init__(name_in_xml, name_in_motive)
@@ -165,7 +165,7 @@ A scene can be built and displayed the following way:
 ```python
 from classes.active_simulation import ActiveSimulator
 from util.xml_generator import SceneXmlGenerator
-from classes.object_parser import parseMovingMocapObjects
+from classes.object_parser import parseMocapObjects
 import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
@@ -179,7 +179,7 @@ scene_generator.add_car("0 0 0", "1 0 0 0", "1 0 0 1", False)
 scene_generator.add_hospital("0 1 0", "1 0 0 0")
 scene_generator.save_xml(os.path.join(xml_path,save_filename))
 
-mocap_parsers = [parseMovingMocapObjects]
+mocap_parsers = [parseMocapObjects]
 simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, None, mocap_parsers, False)
 
 i = 0
