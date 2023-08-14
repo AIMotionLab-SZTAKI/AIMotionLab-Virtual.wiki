@@ -60,7 +60,7 @@ When the script is run, a window displaying the scene appears in which the user 
 
 ![tut00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/a654373a-9fe4-49d3-bc61-93cc7c3bc350)
 
-### Usage with a scene that contains mocap objects
+## Usage with a scene that contains mocap objects
 #### Parsing mocap objects in the MJCF model
 The following XML contains a mocap bumblebee: its top-level body has mocap="true". In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
 
@@ -156,7 +156,7 @@ To make the ActiveSimulator class update the position and orientation of the moc
 
 This window displays the complete list of parsed mocap objects. On the left, their name in XML is displayed while on the right their name in Motive can be seen or set. To have the objects position and orientation updated, make sure that their name match the corresponding name ticked in Motive.
 
-### Usage of the class with SceneXmlGenerator
+## Usage of the class with SceneXmlGenerator
 
 The XML file does not have to be created by hand, in fact, the previous example was generated programmatically. There is a utility class called SceneXmlGenerator in the util package (util directory in this repository) which supports the generation of all the currently used vehicles, obstacles and buildings. Its tutorial can be accessed [[here|Scene Xml Generator Tutorial]].
 
