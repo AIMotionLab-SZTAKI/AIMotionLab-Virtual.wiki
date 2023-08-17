@@ -245,7 +245,8 @@ scene_generator.save_xml(os.path.join(xml_path,save_filename))
 
 mocap_parsers = [parseMocapObjects]
 virtual_parsers = [parseMovingObjects]
-simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, virtual_parsers, mocap_parsers, False)
+simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, 
+                            virtual_parsers, mocap_parsers, False)
 
 i = 0
 while not simulator.glfw_window_should_close():
