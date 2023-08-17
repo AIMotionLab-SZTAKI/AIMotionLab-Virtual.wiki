@@ -169,7 +169,7 @@ As expected, because of the constant torque control input, the bicycle starts ac
 
 ![tut08](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c93508ec-4ee2-436d-be32-3a768448e51c)
 
-## Generate the XML file by Python code
+## Generate the XML code by Python code
 
 If the XML needs to be generated automatically, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class can be used. For every new object, the class can be extended with a method that generates the new object type.
 
