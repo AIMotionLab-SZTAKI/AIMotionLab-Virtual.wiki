@@ -42,7 +42,7 @@ Next, let's build it in an XML file. The object's top-level body will contain an
             <joint type="free" name="Bicycle_0" />
             <site name="Bicycle_0_cog" pos="0 0 0" />
 
-            <geom name="Bicycle_0_crossbar" type="box" size="0.06 0.02 0.02" pos="0. 0. 0."
+            <geom name="Bicycle_0_crossbar" type="box" size="0.06 0.015 0.02" pos="0. 0. 0."
                 rgba="0.2 0.2 0.8 1.0" />
 
             <body name="Bicycle_0_wheelf">
@@ -168,3 +168,130 @@ The script creates a one-element list out of the parseMovingObject function and 
 As expected, because of the constant torque control input, the bicycle starts accelerating:
 
 ![tut08](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c93508ec-4ee2-436d-be32-3a768448e51c)
+
+## Generate the XML file by Python code
+
+If the XML needs to be generated automatically, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class can be used. For every new object, the class can be extended with a method that generates the new object type.
+
+The constructor of the class initializes the xml.etree.ElementTree module that will generate the XML. Let's also add a counter variable to the constructor to keep record of how many bicycles have been added to the model:
+
+```python
+    def __init__(self, base_scene_filename):
+
+        self.root = ET.Element("mujoco")
+        ET.SubElement(self.root, "include", file=base_scene_filename)
+        self.worldbody = ET.SubElement(self.root, "worldbody")
+        self.contact = ET.SubElement(self.root, "contact")
+        self.actuator = ET.SubElement(self.root, "actuator")
+        self.sensor = ET.SubElement(self.root, "sensor")
+
+        self._bicycle_cntr = 0
+```
+
+Next, let's create the method that adds the necessary XML elements to the tree:
+
+```python
+    def add_bicycle(self, pos, quat, color):
+
+        name = "Bicycle_" + str(self._bicycle_counter)
+        self._bicycle_counter += 1
+
+        site_name = name + "_cog"
+
+        bicycle = ET.SubElement(self.worldbody, "body", name=name, pos=pos, quat=quat)
+
+        ET.SubElement(bicycle, "inertial", pos="0 0 0", diaginertia=".01 .01 .01", mass="1.0")
+        ET.SubElement(bicycle, "joint", name = name, type="free")
+        ET.SubElement(bicycle, "site", name=site_name, pos="0 0 0")
+
+        ET.SubElement(bicycle, "geom", name=name + "_crossbar", type="box", size=".06 .015 .02", pos="0 0 0", rgba=color)
+
+        front_wheel_name = name + "_wheelf"
+        wheelf = ET.SubElement(bicycle, "body", name=front_wheel_name)
+
+        ET.SubElement(wheelf, "joint", name=front_wheel_name, type="hinge", pos="0.1 0 0",
+                      axis="0 1 0", frictionloss="0.001", damping="0.00001", armature="0.01")
+        ET.SubElement(wheelf, "geom", name=front_wheel_name, type="cylinder", size="0.04 0.015",
+                      pos="0.1 0 0", euler="1.571 0 0", material="material_check")
+
+        rear_wheel_name = name + "_wheelr"
+        wheelr = ET.SubElement(bicycle, "body", name=rear_wheel_name)
+
+        ET.SubElement(wheelr, "joint", name=rear_wheel_name, type="hinge", pos="-0.1 0 0",
+                      axis="0 1 0", frictionloss="0.001", damping="0.00001", armature="0.01")
+        ET.SubElement(wheelr, "geom", name=rear_wheel_name, type="cylinder", size="0.04 0.015",
+                      pos="-0.1 0 0", euler="1.571 0 0", material="material_check")
+        
+        ET.SubElement(self.actuator, "motor", name=name + "_actr", joint=rear_wheel_name)
+        ET.SubElement(self.sensor, "velocimeter", site=site_name, name=name + "_velocimeter")
+```
+
+This is how to use it in a script:
+
+```python
+from classes.active_simulation import ActiveSimulator
+from util.xml_generator import SceneXmlGenerator
+from classes.object_parser import parseMocapObjects, parseMovingObjects
+import os
+
+abs_path = os.path.dirname(os.path.abspath(__file__))
+xml_path = os.path.join(abs_path, "..", "xml_models")
+xml_base_filename = "scene.xml"
+save_filename = "built_scene.xml"
+
+scene_generator = SceneXmlGenerator(xml_base_filename)
+scene_generator.add_bicycle("0 0 0", ".7 0 0 .7", "0.1 0.7 0.7 1.0")
+scene_generator.save_xml(os.path.join(xml_path,save_filename))
+
+mocap_parsers = [parseMocapObjects]
+virtual_parsers = [parseMovingObjects]
+simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, virtual_parsers, mocap_parsers, False)
+
+i = 0
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+    i += 1
+
+simulator.close()
+```
+
+This adds a bicycle to the model, that has a turquoise colored crossbar:
+
+![turquoise_bicycle](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/84185733/54af7796-ee4a-418e-8692-197afdef355f)
+
+And the generated XML is the following:
+
+```xml
+<mujoco>
+    <include file="scene.xml" />
+    <worldbody>
+        <body name="Bicycle_0" pos="0 0 0" quat=".7 0 0 .7">
+            <inertial pos="0 0 0" diaginertia=".01 .01 .01" mass="1.0" />
+            <joint name="Bicycle_0" type="free" />
+            <site name="Bicycle_0_cog" pos="0 0 0" />
+            <geom name="Bicycle_0_crossbar" type="box" size=".06 .015 .02" pos="0 0 0"
+                rgba="0.1 0.7 0.7 1.0" />
+            <body name="Bicycle_0_wheelf">
+                <joint name="Bicycle_0_wheelf" type="hinge" pos="0.1 0 0" axis="0 1 0"
+                    frictionloss="0.001" damping="0.00001" armature="0.01" />
+                <geom name="Bicycle_0_wheelf" type="cylinder" size="0.04 0.015" pos="0.1 0 0"
+                    euler="1.571 0 0" material="material_check" />
+            </body>
+            <body name="Bicycle_0_wheelr">
+                <joint name="Bicycle_0_wheelr" type="hinge" pos="-0.1 0 0" axis="0 1 0"
+                    frictionloss="0.001" damping="0.00001" armature="0.01" />
+                <geom name="Bicycle_0_wheelr" type="cylinder" size="0.04 0.015" pos="-0.1 0 0"
+                    euler="1.571 0 0" material="material_check" />
+            </body>
+        </body>
+    </worldbody>
+    <contact />
+    <actuator>
+        <motor name="Bicycle_0_actr" joint="Bicycle_0_wheelr" />
+    </actuator>
+    <sensor>
+        <velocimeter site="Bicycle_0_cog" name="Bicycle_0_velocimeter" />
+    </sensor>
+</mujoco>
+```
+
