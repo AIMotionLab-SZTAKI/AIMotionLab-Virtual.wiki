@@ -1,5 +1,5 @@
 ## Drone
-
+All the drone types can be descended from the Drone class. This class does everything that all drones have in common such as referencing the four rotor actuators, the various sensors, implementing the update() method, 
 
 
 ## Crazyflie
