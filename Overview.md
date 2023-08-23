@@ -31,7 +31,7 @@ Right now there are four types of objects that can take part in the simulation:
 
 A scene can be constructed by hand which is not recommended, or by the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class which contains definitions for a set of predefined objects and can generate XML files based on them. For details on how to build models and objects, see [[Modeling In Mujoco|Modeling In Mujoco]]
 
-2. **Loading the model**: the model can be loaded by either the [[PassiveDisplay|Passive Display Tutorial]] class or the [[ActiveSimulator|Active Simulator Tutorial]] class that call the mujoco.MjModel.from_xml_path() to obtain the mjModel. The difference between the two classes is that the PassiveDisplay cannot do any controlled vehicle simulation. The PassiveDisplay class can be used to inspect scenes, or mirror mocap objects. On initialization, these classes call the list of object parser functions that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Naming Convention]], they create a list of corresponding Python objects and return this list. The PassiveDisplay or the ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method. The list of currently existing Python object types, each of which having its own parser method:
+2. **Loading the model**: the model can be loaded by the [[ActiveSimulator|Active Simulator Tutorial]] class that calls the mujoco.MjModel.from_xml_path() to obtain the mjModel. On initialization, the class calls the list of object parser functions that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Naming Convention]], they create a list of corresponding Python objects and return this list. The ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method. The list of currently existing Python object types, each of which having its own parser method:
   * MovingObject subclasses:
     * Uncontrolled:
       * Payload
@@ -44,12 +44,97 @@ A scene can be constructed by hand which is not recommended, or by the [[SceneXm
     * HookMocap
     * DroneMocap
     * CarMocap
-3. **Running the simulation**: After the PassiveDisplay loaded and parsed the mjModel, it can be run by calling its run() method which has an infinite loop inside. All it does is repeatedly fetch data from the Optitrack motioncapture system, update the position of mocap objects, step the physics engine, render the graphics and save the rendered frames in a list if video recording is on. Runnig the ActiveSimulator class is different because its update method needs to be called repeatedly in an infinite loop. This method does everything that the run() method of the PassiveDisplay does, plus it calls update on every parsed object.
+3. **Running the simulation**: After the ActiveSimulator loaded and parsed the mjModel, its update method needs to be called repeatedly in an infinite loop to carry out the simulation. This method fetches data from the Optitrack motioncapture system, updates the position of mocap objects, steps the physics engine, renders the graphics and saves the rendered frames in a list if video recording is on.
+
+Here is a complete example of a drone hovering simulation:
+
 ```python
+import os
+import numpy as np
+from util import xml_generator
+from classes.active_simulation import ActiveSimulator
+from classes.drone_classes.hooked_drone_lq_control import LqrLoadControl
+from classes.trajectory_base import DummyDroneTrajectory
+from classes.object_parser import parseMovingObjects
+
+
+class DummyHoverTraj(DummyDroneTrajectory):
+
+    def __init__(self, load_mass, target_pos):
+        super().__init__()
+        self.load_mass = load_mass
+        self.target_pos = target_pos
+    
+    
+    def evaluate(self, state, i, time, control_step):
+
+        self.output["load_mass"] = self.load_mass
+        self.output["target_pos"] = self.target_pos
+        self.output["target_rpy"] = np.array((0.0, 0.0, 0.0))
+        self.output["target_vel"] = np.array((0.0, 0.0, 0.0))
+        self.output["target_pos_load"] = np.array((0.0, 0.0, 0.0))
+        self.output["target_eul"] = np.zeros(3)
+        self.output["target_pole_eul"] = np.zeros(2)
+        self.output["target_ang_vel"] = np.zeros(3)
+        self.output["target_pole_ang_vel"] = np.zeros(2)
+        return self.output
+
+
+RED_COLOR = "0.85 0.2 0.2 1.0"
+BLUE_COLOR = "0.2 0.2 0.85 1.0"
+
+
+abs_path = os.path.dirname(os.path.abspath(__file__))
+xml_path = os.path.join(abs_path, "..", "xml_models")
+xmlBaseFileName = "scene.xml"
+save_filename = "built_scene.xml"
+
+# Set scenario parameters
+drone0_init_pos = np.array([0.0, 0.0, 1.2, 0])
+load0_mass = 0.2
+load0_size = np.array([.07, .07, .04])
+load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_pos[2] - (2 * load0_size[2]) - .57 ])
+
+# create the model as xml
+scene = xml_generator.SceneXmlGenerator(xmlBaseFileName)
+
+drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE_COLOR, True, "bumblebee",
+                                True, 2)
+
+payload0_name = scene.add_load(np.array2string(load0_initpos)[1:-1], np.array2string(load0_size)[1:-1], str(load0_mass), "1 0 0 0", RED_COLOR)
+
+scene.save_xml(os.path.join(xml_path, save_filename))
+
+virt_parsers = [parseMovingObjects]
+mocap_parsers = None
+
+control_step, graphics_step = 0.01, 0.02
+xml_filename = os.path.join(xml_path, save_filename)
+
+
+simulator = ActiveSimulator(xml_filename, None, control_step, graphics_step, virt_parsers, mocap_parsers,
+                            connect_to_optitrack=False)
+
+
+drone0 = simulator.get_MovingObject_by_name_in_xml(drone0_name)
+payload0 = simulator.get_MovingObject_by_name_in_xml(payload0_name)
+
+drone0_trajectory = DummyHoverTraj(payload0.mass, drone0_init_pos[0:3])
+drone0_controller = LqrLoadControl(drone0.mass, drone0.inertia, simulator.gravity)
+
+
+drone0_controllers = [drone0_controller]
+drone0.set_trajectory(drone0_trajectory)
+drone0.set_controllers(drone0_controllers)
+
 i = 0
-while not active_simulator.glfw_window_should_close():
-    active_simulator.update(i)
+while not simulator.glfw_window_should_close():
+    simulator.update(i)
+
     i += 1
+
+simulator.close()
+
 ```
 
 ## Structure of the packages
