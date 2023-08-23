@@ -143,13 +143,13 @@ These classes consist of
 * base classes: MovingObject, MocapObject, ControllerBase, TrajectoryBase, Display
 * PassiveDisplay
 * ActiveSimulator
-* Car, CarMocap
-* Drone, DroneHooked, DroneMocap, DroneMocapHooked
+* Car, Fleet1Tenth CarMocap
+* Drone, Crazyflie, Bumblebee, DroneHooked, BumblebeeHooked, DroneMocap, DroneMocapHooked
 * Payload, PayloadMocap
 * CarTrajectory, CarLPVController
 * GeomControl, LqrLoadControl, LtvLqrLoadControl
 * HookedDroneTrajectory
-* PressureSampler
+* AirflowSampler
 
 2. **util** package (util directory in the repository): contains the SceneXmlGenerator class in the xml_generator module and modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
 
