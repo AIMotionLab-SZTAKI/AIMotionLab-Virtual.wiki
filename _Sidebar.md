@@ -6,5 +6,6 @@
     * [[ActiveSimulator|Active Simulator Tutorial]]
     * [[How to create a new type of object|Creating a new controlled object type]]
     * [[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]
+  * [[Vehicle Descriptions|Vehicle Descriptions]]
   * [[Naming Convention|Naming Convention]]
   * [[Code Reference|Code Reference]]
