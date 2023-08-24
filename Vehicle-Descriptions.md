@@ -4,4 +4,4 @@ All the drone types can be descended from the Drone class. This class does every
 
 ## Crazyflie
 
-Crazyflie is a direct subclass of the Drone class that is the subclass of MovingObject. The Crazyflie class can be found in the classes/drone.py file. 
+Crazyflie is a direct subclass of the Drone class that is subclass of MovingObject. The Crazyflie class can be found in the classes/drone.py file. 
