@@ -141,7 +141,6 @@ simulator.close()
 1. **classes** package (classes directory in the repository): All the classes (except for SceneXmlGenerator) are in the this package.
 These classes consist of
    * base classes: MovingObject, MocapObject, ControllerBase, TrajectoryBase, Display
-   * PassiveDisplay
    * ActiveSimulator
    * Car, Fleet1Tenth CarMocap
    * Drone, Crazyflie, Bumblebee, DroneHooked, BumblebeeHooked, DroneMocap, DroneMocapHooked
