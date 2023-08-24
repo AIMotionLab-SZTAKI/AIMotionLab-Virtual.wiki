@@ -23,27 +23,27 @@ Right now there are four types of objects that can take part in the simulation:
 
 ## General steps of simulations
 1. **Scene construction**: the scene is defined in one or more XML files. These files have to contain definitions of the objects that need to take part in the simulation because once the model is loaded, new objects cannot be added programmatically. Elements that may be needed to define objects:
-  * Meshes, textures, materials that can define what objects look like
-  * Bodies that contain geoms, joints, other bodies, sites and definitions of inertia and mass
-  * Actuators
-  * Sensors
-  * Contacts
+   * Meshes, textures, materials that can define what objects look like
+   * Bodies that contain geoms, joints, other bodies, sites and definitions of inertia and mass
+   * Actuators
+   * Sensors
+   * Contacts
 
 A scene can be constructed by hand which is not recommended, or by the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class which contains definitions for a set of predefined objects and can generate XML files based on them. For details on how to build models and objects, see [[Modeling In Mujoco|Modeling In Mujoco]]
 
 2. **Loading the model**: the model can be loaded by the [[ActiveSimulator|Active Simulator Tutorial]] class that calls the mujoco.MjModel.from_xml_path() to obtain the mjModel. On initialization, the class calls the list of object parser functions that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Naming Convention]], they create a list of corresponding Python objects and return this list. The ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method. The list of currently existing Python object types, each of which having its own parser method:
-  * MovingObject subclasses:
-    * Uncontrolled:
-      * Payload
-    * Controlled
-      * Drone
-      * DroneHooked
-      * Car
-  * MocapObject subclasses:
-    * PayloadMocap
-    * HookMocap
-    * DroneMocap
-    * CarMocap
+   * MovingObject subclasses:
+     * Uncontrolled:
+       * Payload
+     * Controlled
+       * Drone
+       * DroneHooked
+       * Car
+   * MocapObject subclasses:
+     * PayloadMocap
+     * HookMocap
+     * DroneMocap
+     * CarMocap
 3. **Running the simulation**: After the ActiveSimulator loaded and parsed the mjModel, its update method needs to be called repeatedly in an infinite loop to carry out the simulation. This method fetches data from the Optitrack motioncapture system, updates the position of mocap objects, steps the physics engine, renders the graphics and saves the rendered frames in a list if video recording is on.
 
 Here is a complete example of a drone hovering simulation:
@@ -140,16 +140,16 @@ simulator.close()
 ## Structure of the packages
 1. **classes** package (classes directory in the repository): All the classes (except for SceneXmlGenerator) are in the this package.
 These classes consist of
-* base classes: MovingObject, MocapObject, ControllerBase, TrajectoryBase, Display
-* PassiveDisplay
-* ActiveSimulator
-* Car, Fleet1Tenth CarMocap
-* Drone, Crazyflie, Bumblebee, DroneHooked, BumblebeeHooked, DroneMocap, DroneMocapHooked
-* Payload, PayloadMocap
-* CarTrajectory, CarLPVController
-* GeomControl, LqrLoadControl, LtvLqrLoadControl
-* HookedDroneTrajectory
-* AirflowSampler
+   * base classes: MovingObject, MocapObject, ControllerBase, TrajectoryBase, Display
+   * PassiveDisplay
+   * ActiveSimulator
+   * Car, Fleet1Tenth CarMocap
+   * Drone, Crazyflie, Bumblebee, DroneHooked, BumblebeeHooked, DroneMocap, DroneMocapHooked
+   * Payload, PayloadMocap
+   * CarTrajectory, CarLPVController
+   * GeomControl, LqrLoadControl, LtvLqrLoadControl
+   * HookedDroneTrajectory
+   * AirflowSampler
 
 2. **util** package (util directory in the repository): contains the SceneXmlGenerator class in the xml_generator module and modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
 
