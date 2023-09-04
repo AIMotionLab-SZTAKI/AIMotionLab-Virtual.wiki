@@ -127,11 +127,8 @@ drone0_controllers = [drone0_controller]
 drone0.set_trajectory(drone0_trajectory)
 drone0.set_controllers(drone0_controllers)
 
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-
-    i += 1
+    simulator.update()
 
 simulator.close()
 
