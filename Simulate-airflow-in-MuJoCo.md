@@ -188,14 +188,11 @@ airflow_sampl0 = AirflowSampler(pressure_data_filename, drone0, velocity_data_fi
 
 
 # ------- 7. -------
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
+    simulator.update()
 
     force, torque = airflow_sampl0.generate_forces_opt(payload0)
     payload0.set_force_torque(force / 1.5, torque / 1.5)
-
-    i += 1
 
 simulator.close()
 ```
@@ -218,10 +215,8 @@ airflow_sampl0 = AirflowSampler(pressure_data_filename, drone0, velocity_data_fi
 payload0.add_airflow_sampler(airflow_sampl0)
 
 # ------- 7. -------
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
