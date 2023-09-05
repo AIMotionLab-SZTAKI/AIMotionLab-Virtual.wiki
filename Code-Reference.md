@@ -272,21 +272,17 @@ Calls the constructor of Display and saves the inputs as member variables.
   
   
   ```python
-  update(self, i):
+  update(self):
   ```
-Inputs:
-  * i: the loop variable
   
 Description:
 
-Should be called in an infinite loop, passing in the incremented loop variable. If connected to Motive, it checks for data coming in based on which it updates the mocap vehicles. It updates simulated vehicles, steps the physics, updates the window displaying the graphics, and manages video recording.
+Should be called in an infinite loop. If connected to Motive, it checks for data coming in based on which it updates the mocap vehicles. It updates simulated vehicles, steps the physics, updates the window displaying the graphics, and manages video recording.
 
 
   ```python
-  update_(self, i):
+  update_(self):
   ```
-Inputs:
-  * i: the loop variable
 
 Description:
 
