@@ -308,6 +308,7 @@ If simulation data of the car is needed, the following can be done.
 x=[]
 y=[]
 while not simulator.glfw_window_should_close():
+    simulator.update()
     st = car0.get_state()
     x.append(st["pos_x"])
     y.append(st["pos_y"])
