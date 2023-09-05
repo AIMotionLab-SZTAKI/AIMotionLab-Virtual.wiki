@@ -46,10 +46,8 @@ from classes.active_simulation import ActiveSimulator
 
 simulator = ActiveSimulator("boxes.xml", None, 0.01, 0.02, None, None, False)
 
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
@@ -113,10 +111,8 @@ mocap_parsers = [parseMocapObjects]
 
 simulator = ActiveSimulator("xml_models/mocap_bumblebee.xml", None, 0.01, 0.02, None, mocap_parsers, False)
 
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
@@ -182,10 +178,8 @@ scene_generator.save_xml(os.path.join(xml_path,save_filename))
 mocap_parsers = [parseMocapObjects]
 simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, None, mocap_parsers, False)
 
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
@@ -302,10 +296,8 @@ car0.set_controllers([car0_controller])
 And finally, let's run the simulator.
 
 ```python
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
@@ -313,15 +305,13 @@ simulator.close()
 If simulation data of the car is needed, the following can be done.
 
 ```python
-i = 0
 x=[]
 y=[]
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
     st = car0.get_state()
     x.append(st["pos_x"])
     y.append(st["pos_y"])
-    i += 1
+
 simulator.close()
 
 # do something with x and y
