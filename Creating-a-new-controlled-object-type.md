@@ -155,10 +155,8 @@ bicycle0_controller = BicycleController()
 
 bicycle0.set_controllers([bicycle0_controller])
 
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
@@ -248,10 +246,8 @@ virtual_parsers = [parseMovingObjects]
 simulator = ActiveSimulator(os.path.join(xml_path, save_filename), None, 0.01, 0.02, 
                             virtual_parsers, mocap_parsers, False)
 
-i = 0
 while not simulator.glfw_window_should_close():
-    simulator.update(i)
-    i += 1
+    simulator.update()
 
 simulator.close()
 ```
