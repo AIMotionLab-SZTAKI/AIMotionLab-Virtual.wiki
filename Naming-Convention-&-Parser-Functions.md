@@ -247,3 +247,7 @@ virtual car sensors:
     </sensor>
 </mujoco>
 ```
+
+# Parse the vehicles from the loaded model
+
+...
