@@ -7,5 +7,5 @@
     * [[How to create a new type of object|Creating a new controlled object type]]
     * [[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]
   * [[Vehicle Descriptions|Vehicle Descriptions]]
-  * [[Naming Convention|Naming Convention]]
+  * [[Naming Convention & Parser Functions|Naming Convention & Parser Functions]]
   * [[Code Reference|Code Reference]]
