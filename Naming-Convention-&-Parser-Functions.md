@@ -1,4 +1,4 @@
-Fot the parser methods and the class constructors to be able to parse moving objects or mocap objects, the objects in the XML must follow a naming convention.
+For the parser methods and the class constructors to be able to parse moving objects or mocap objects, the objects in the XML must follow a naming convention.
 
 ## Drones
 
@@ -203,4 +203,4 @@ virtual car sensors:
 
 # Parse the vehicles from the loaded model
 
-...
+As of now, one parser function is used to parse all the virtual objects, and one is used to parse all the mocap objects. Both of them can be found in classes/object_parser.py, even though they are not classes only two functions.
