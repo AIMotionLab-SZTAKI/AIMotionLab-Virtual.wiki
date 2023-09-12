@@ -64,7 +64,7 @@ The following XML contains a mocap bumblebee: its top-level body has mocap="true
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
     <worldbody>
         <body name="DroneMocap_bumblebee_0" pos="0 0 1" quat="1 0 0 0" mocap="true">
             <geom name="DroneMocap_bumblebee_0_body" pos="0.0132 0 0" type="mesh"
@@ -166,7 +166,7 @@ import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
-xml_base_filename = "scene.xml"
+xml_base_filename = "scene_base.xml"
 save_filename = "built_scene.xml"
 
 scene_generator = SceneXmlGenerator(xml_base_filename)
@@ -221,7 +221,7 @@ from util import carHeading2quaternion
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
-xml_base_file_name = "scene.xml"
+xml_base_file_name = "scene_base.xml"
 save_filename = "built_scene.xml"
 
 scene_generator = SceneXmlGenerator(xml_base_file_name)
