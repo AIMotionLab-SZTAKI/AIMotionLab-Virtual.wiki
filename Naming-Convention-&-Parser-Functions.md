@@ -51,7 +51,7 @@ sensors for drone:
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
     <worldbody>
         <body name="Crazyflie_0" pos="0 0 1" quat="1 0 0 0">
             <inertial pos="0 0 0" diaginertia="1.4e-5 1.4e-5 2.17e-5" mass="0.028" />
@@ -139,7 +139,7 @@ virtual car sensors:
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
     <worldbody>
         <body name="Fleet1Tenth_0" pos="0 0 .052388" quat="1 0 0 0">
             <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
