@@ -90,7 +90,7 @@ The blue box geom is now part of the body element called pendulum. Inside it, th
 Multiple XML files can be used to build a single MJCF model. An XML file can be included in another by the following syntax:
 
 ```xml
-<include file="scene.xml" />
+<include file="scene_base.xml" />
 ```
 
 This way, all the materials, textures, meshes, objects and other elements that can be reused can be separated in a different file.
@@ -131,7 +131,7 @@ A 3D mesh is not available for the car, so it is constructed out of MuJoCo's bui
     </body>
 </body>
 ```
-In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom. The material of the wheel is defined in the "scene.xml" base XML file, so for this snippet to compile, the base XML needs to be included as discussed in the previous section.
+In this XML snippet, the main body of the car contains 4 bodies, each of which contain a cylinder type geom. The material of the wheel is defined in the "scene_base.xml" base XML file, so for this snippet to compile, the base XML needs to be included as discussed in the previous section.
 If displayed, it'd look like this, where the tiny sphere in the middle is the visual representation of the site:
 
 <img src="https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/7aa4a5dc-e631-4a66-9268-79e41db34212" width="400" >
@@ -257,7 +257,7 @@ A scene containing one single Fleet1Tenth car:
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
     <worldbody>
         <body name="virtfleet1tenth_0" pos="0 0 .052388" quat="1 0 0 0">
             <inertial pos="0 0 0" diaginertia=".05 .05 .08" mass="3.0" />
