@@ -52,7 +52,7 @@ while not simulator.glfw_window_should_close():
 simulator.close()
 ```
 
-The first input of the constructor is the path to the XML file (if you receive a file not found error, make sure to check where the script is being run). The second input is predefined video recording intervals (None in this case). Th third is the control timestep of simulation whish does not matter in this case because there are no controlled objects. The fourth input is the time between two rendered graphics frames, so in this case, the scene is displayed at 1 / 0.02s = 50Hz. The fifth and sixth inputs are each a parser function which the class uses to parse moving objects and mocap from the model defined in the XML file. If only displaying the scene is necessary, input None's for the parser functions. The last input is a boolean that specifies whether the ActiveSimulator should connect to the Optitrack motion capture system from the start.
+The first input of the constructor is the path to the XML file (if you receive a file not found error, make sure to check where the script is being run). The second input is predefined video recording intervals (None in this case). Th third is the control timestep of simulation whish does not matter in this case because there are no controlled objects. The fourth input is the time between two rendered graphics frames, so in this case, the scene is displayed at 1 / 0.02s = 50Hz. The fifth and sixth inputs are each a parser function which the class uses to parse moving objects and mocap objects from the model defined in the XML file. If only displaying the scene is necessary, input None's for the parser functions. The last input is a boolean that specifies whether the ActiveSimulator should connect to the Optitrack motion capture system from the start.
 
 When the script is run, a window displaying the scene appears in which the user can navigate using the mouse buttons and wheel:
 
@@ -250,7 +250,7 @@ Get the objects that need control and trajectory from the simulator.
 car0 = simulator.get_MovingObject_by_name_in_xml(car0_name)
 ```
 
-Here, car0 is an instance of the Car class that's been parsed by the simulator using the Car.parse method. Let's create a controller and a trajectory for it and assign them to it.
+Here, car0 is an instance of the Car class that's been parsed by the simulator using the parseMovingObjects function. Let's create a controller and a trajectory for it and assign them to it. It's important to note, that controllers and trajectories are not necessary parts of the simulation process, the user can write anything in the object's update() method.
 
 ```python
 from classes.car_classes import CarTrajectory, CarLPVController
