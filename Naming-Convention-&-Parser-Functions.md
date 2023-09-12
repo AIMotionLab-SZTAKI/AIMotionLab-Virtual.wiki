@@ -203,4 +203,34 @@ virtual car sensors:
 
 # Parse the vehicles from the loaded model
 
-As of now, one parser function is used to parse all the virtual objects, and one is used to parse all the mocap objects. Both of them can be found in classes/object_parser.py, even though they are not classes only two functions.
+Currently, one parser function is used to parse all the simulated moving objects, and one is used to parse all the mocap objects. Both of them can be found in classes/object_parser.py, even though they are not classes, only two functions.
+
+The function that parses virtual moving objects:
+
+```python
+def parseMovingObjects(data: mujoco.MjData, model: mujoco.MjModel):
+
+    moving_objects = []
+
+    freejoint_names = mujoco_helper.get_freejoint_name_list(model)
+
+    for i in range(len(freejoint_names)):
+        name = freejoint_names[i]
+        split_name = name.split("_")
+
+        try:
+            class_to_be_created = globals()[split_name[0]]
+
+            moving_obj = class_to_be_created(model, data, name)
+
+            moving_objects += [moving_obj]
+
+        except Exception as e:
+            print()
+            print("[parseMovingObjects] Could not find class for ", e)
+
+    
+    return moving_objects
+```
+
+First, it gets a list of free joints (as every simulated moving object has a free joint). Then, it goes through the list, and checks whether there is an imported class that matches the first part of its name (up to the first underscore). If yes, an instance of that class is created, and appended to the list that the function will return. When the objects are created, the MjModel, MjData and their name are passed to their constructor, so that they can find all their corresponding data in the model.
