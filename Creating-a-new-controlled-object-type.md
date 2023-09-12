@@ -32,7 +32,7 @@ Next, let's build it in an XML file. The object's top-level body will contain an
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
 
     <worldbody>
 
@@ -234,7 +234,7 @@ import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
-xml_base_filename = "scene.xml"
+xml_base_filename = "scene_base.xml"
 save_filename = "built_scene.xml"
 
 scene_generator = SceneXmlGenerator(xml_base_filename)
@@ -260,7 +260,7 @@ And the generated XML is the following:
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
     <worldbody>
         <body name="Bicycle_0" pos="0 0 0" quat=".7 0 0 .7">
             <inertial pos="0 0 0" diaginertia=".01 .01 .01" mass="1.0" />
