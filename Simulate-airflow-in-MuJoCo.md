@@ -135,7 +135,7 @@ class DummyHoverTraj(DummyDroneTrajectory):
 # ------- 1. -------
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
-xml_base_file_name = "scene.xml"
+xml_base_file_name = "scene_base.xml"
 save_filename = "built_scene.xml"
 
 drone0_init_pos = np.array([0.0, -1.0, 2.0, 0])  # initial drone position and yaw angle
