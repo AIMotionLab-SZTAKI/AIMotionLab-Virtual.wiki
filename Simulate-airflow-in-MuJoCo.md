@@ -141,7 +141,7 @@ save_filename = "built_scene.xml"
 drone0_init_pos = np.array([0.0, -1.0, 2.0, 0])  # initial drone position and yaw angle
 load0_mass = 0.2
 load0_size = np.array([.07, .07, .04])
-load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_pos[2] - (2 * load0_size[2]) - .57 ])
+load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_pos[2] - (2 * load0_size[2]) - .6 ])
 
 scene = SceneXmlGenerator(xml_base_file_name)
 
