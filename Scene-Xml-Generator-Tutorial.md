@@ -44,7 +44,7 @@ import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
-xml_base_filename = "scene.xml"
+xml_base_filename = "scene_base.xml"
 save_filename = "built_scene.xml"
 
 scene_generator = SceneXmlGenerator(xml_base_filename)
@@ -113,7 +113,7 @@ And the generated XML file:
 
 ```xml
 <mujoco>
-    <include file="scene.xml" />
+    <include file="scene_base.xml" />
     <worldbody>
         <body name="hospital" pos="1 1 0" quat="1 0 0 0">
             <geom name="hospital" type="box" pos="0 0 0.445" size="0.1275 0.13 0.445"
