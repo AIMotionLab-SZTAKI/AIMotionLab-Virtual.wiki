@@ -66,34 +66,38 @@ scene_generator.add_pole("0.4 0.4 0", "1 0 0 0")
 To add drones to the model:
 
 ```python
+from classes.drone import DRONE_TYPES
+
 position = "-1 1 0"
 orientation = "1 0 0 0" # as quaternion
 color = "0.2 0.2 0.85 1.0"
 
 # this will be a simulated (not a mocap), blue crazyflie drone
-drone0_name = scene_generator.add_drone(position, orientation, color, True, "crazyflie")
+drone0_name = scene_generator.add_drone(position, orientation, color, DRONE_TYPES.CRAZYFLIE)
 
 position = "1 0 1"
 orientation = "1 0 0 0"
 color = "0.2 0.85 0.2 1.0"
 
-# this will be a simulated (not a mocap), green bumblebee drone with a hook (because last argument is True)
-drone1_name = scene_generator.add_drone(position, orientation, color, True, "bumblebee", True)
+# this will be a simulated (not a mocap), green bumblebee drone with a hook
+drone1_name = scene_generator.add_drone(position, orientation, color, DRONE_TYPES.BUMBLEBEE_HOOKED)
 
 
 position = "0 1 1"
 orientation = "1 0 0 0"
 color = "0.85 0.2 0.2 1.0"
 
-# this will be a mocap (because 4th argument is False), red bumblebee drone without a hook
-drone2_name = scene_generator.add_drone(position, orientation, color, False, "bumblebee", False)
+# this will be a mocap, red bumblebee drone without a hook
+drone2_name = scene_generator.add_mocap_drone(position, orientation, color, DRONE_TYPES.BUMBLEBEE)
 ```
 
 To add a payload to the model:
 
 ```python
+from classes.payload import PAYLOAD_TYPES
+
 # arguments are position, size, mass, quaternion and color
-scene_generator.add_load("0 -1 0", ".1 .1 .1", ".15", "1 0 0 0", "0.1 0.1 0.9 1.0")
+scene_generator.add_payload("0 -1 0", ".1 .1 .1", ".15", "1 0 0 0", "0.1 0.1 0.9 1.0", PAYLOAD_TYPES.Box)
 ```
 
 To save the xml to hard disk:
