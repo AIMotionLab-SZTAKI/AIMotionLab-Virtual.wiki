@@ -56,6 +56,7 @@ from classes.active_simulation import ActiveSimulator
 from classes.drone_classes.hooked_drone_lq_control import LqrLoadControl
 from classes.trajectory_base import DummyDroneTrajectory
 from classes.object_parser import parseMovingObjects
+from classes.drone import DRONE_TYPES
 
 
 class DummyHoverTraj(DummyDroneTrajectory):
@@ -80,8 +81,8 @@ class DummyHoverTraj(DummyDroneTrajectory):
         return self.output
 
 
-RED_COLOR = "0.85 0.2 0.2 1.0"
-BLUE_COLOR = "0.2 0.2 0.85 1.0"
+RED = "0.85 0.2 0.2 1.0"
+BLUE = "0.2 0.2 0.85 1.0"
 
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
@@ -98,10 +99,9 @@ load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_po
 # create the model as xml
 scene = xml_generator.SceneXmlGenerator(xmlBaseFileName)
 
-drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE_COLOR, True, "bumblebee",
-                                True, 2)
+drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE, DRONE_TYPES.BUMBLEBEE_HOOKED, 2)
 
-payload0_name = scene.add_load(np.array2string(load0_initpos)[1:-1], np.array2string(load0_size)[1:-1], str(load0_mass), "1 0 0 0", RED_COLOR)
+payload0_name = scene.add_payload(np.array2string(load0_initpos)[1:-1], np.array2string(load0_size)[1:-1], str(load0_mass), "1 0 0 0", RED)
 
 scene.save_xml(os.path.join(xml_path, save_filename))
 
