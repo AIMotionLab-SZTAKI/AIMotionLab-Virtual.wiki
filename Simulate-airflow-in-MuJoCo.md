@@ -104,6 +104,7 @@ from classes.drone_classes.drone_geom_control import GeomControl
 from classes.airflow_sampler import AirflowSampler
 from classes.object_parser import parseMovingObjects
 from classes.trajectory_base import DummyDroneTrajectory
+from classes.drone import DRONE_TYPES
 import numpy as np
 
 
@@ -145,9 +146,9 @@ load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_po
 
 scene = SceneXmlGenerator(xml_base_file_name)
 
-drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE, True, "bumblebee", True, 2)
+drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE, DRONE_TYPES.BUMBLEBEE_HOOKED, 2)
 
-payload0_name = scene.add_load(np.array2string(load0_initpos)[1:-1], np.array2string(load0_size)[1:-1], str(load0_mass), "1 0 0 0", BLUE)
+payload0_name = scene.add_payload(np.array2string(load0_initpos)[1:-1], np.array2string(load0_size)[1:-1], str(load0_mass), "1 0 0 0", BLUE)
 
 scene.save_xml(os.path.join(xml_path, save_filename))
 
@@ -176,8 +177,7 @@ drone0.set_controllers([drone0_controller])
 
 
 # ------- 5. -------
-payload0.set_top_mesh(30, 30)
-payload0.set_side_mesh(30, 30, 30)
+payload0.create_surface_mesh(0.00001)
 
 
 # ------- 6. -------
