@@ -162,6 +162,7 @@ A scene can be built and displayed the following way:
 from classes.active_simulation import ActiveSimulator
 from util.xml_generator import SceneXmlGenerator
 from classes.object_parser import parseMocapObjects
+from classes.drone import DRONE_TYPES
 import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
@@ -170,7 +171,7 @@ xml_base_filename = "scene_base.xml"
 save_filename = "built_scene.xml"
 
 scene_generator = SceneXmlGenerator(xml_base_filename)
-scene_generator.add_drone("0 0 1", "1 0 0 0", "0 1 0 1", False, "bumblebee")
+scene_generator.add_drone("0 0 1", "1 0 0 0", "0 1 0 1", DRONE_TYPES.BUMBLEBEE)
 scene_generator.add_car("0 0 0", "1 0 0 0", "1 0 0 1", False)
 scene_generator.add_hospital("0 1 0", "1 0 0 0")
 scene_generator.save_xml(os.path.join(xml_path,save_filename))
