@@ -93,7 +93,7 @@ Multiple XML files can be used to build a single MJCF model. An XML file can be 
 <include file="scene_base.xml" />
 ```
 
-This way, all the materials, textures, meshes, objects and other elements that can be reused can be separated in a different file.
+This way, all the materials, textures, meshes, objects and other elements that can be reused can be stored in a separate file.
 In the case of this project, there is a base XML file (xml_models/scene.xml) that contains the AIMotionLab 3D model and a number of meshes, textures and materials. This file can be included in all the other generated XML files and it usually is.
 
 It contains the following objects:
