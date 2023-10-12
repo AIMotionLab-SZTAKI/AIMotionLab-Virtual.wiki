@@ -98,13 +98,13 @@ The following code assumes that it's in the scripts directory of this repository
 
 ```python
 import os
-from util.xml_generator import SceneXmlGenerator
-from classes.active_simulation import ActiveSimulator
-from classes.drone_classes.drone_geom_control import GeomControl
-from classes.airflow_sampler import AirflowSampler
-from classes.object_parser import parseMovingObjects
-from classes.trajectory_base import DummyDroneTrajectory
-from classes.drone import DRONE_TYPES
+from aiml_virtual.xml_generator import SceneXmlGenerator
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.controller import GeomControl
+from aiml_virtual.airflow import AirflowSampler
+from aiml_virtual.object import parseMovingObjects
+from aiml_virtual.trajectory import TrajectoryBase
+from aiml_virtual.object.drone import DRONE_TYPES
 import numpy as np
 
 
