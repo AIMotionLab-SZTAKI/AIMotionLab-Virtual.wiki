@@ -85,7 +85,7 @@ Let's write a class that digs out the actuator and the sensor from the model in 
 
 ```python
 import mujoco
-from classes.moving_object import MovingObject
+from aiml_virtual.object.moving_object import MovingObject
 
 class Bicycle(MovingObject):
 
@@ -116,7 +116,7 @@ The update method serves as a simple example to show that the developer can writ
 Let's create a dummy controller to show how the components fit together.
 
 ```python
-from classes.controller_base import ControllerBase
+from aiml_virtual.controller import ControllerBase
 
 class BicycleController(ControllerBase):
 
@@ -136,9 +136,9 @@ The following script assumes that the XML snippet was saved in this repository a
 
 ```python
 import os
-from classes.active_simulation import ActiveSimulator
-from classes.bicycle import BicycleController
-from classes.object_parser import parseMovingObjects
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.object.bicycle import BicycleController
+from aiml_virtual.object import parseMovingObjects
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
@@ -149,7 +149,7 @@ virt_parsers = [parseMovingObjects]
 
 simulator = ActiveSimulator(os.path.join(xml_path, xml_filename), None, 0.01, 0.02, virt_parsers, None, False)
 
-bicycle0 = simulator.get_MovingObject_by_name_in_xml("virtbicycle_0")
+bicycle0 = simulator.get_MovingObject_by_name_in_xml("Bicycle_0")
 
 bicycle0_controller = BicycleController()
 
@@ -227,9 +227,9 @@ Next, let's create the method that adds the necessary XML elements to the tree:
 This is how to use it in a script:
 
 ```python
-from classes.active_simulation import ActiveSimulator
-from util.xml_generator import SceneXmlGenerator
-from classes.object_parser import parseMocapObjects, parseMovingObjects
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.xml_generator import SceneXmlGenerator
+from aiml_virtual.object import parseMocapObjects, parseMovingObjects
 import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
