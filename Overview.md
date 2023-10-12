@@ -56,7 +56,7 @@ Here is a complete example of a drone hovering simulation:
 
 ```python
 import os
-from aiml_virtual.xml_generator import xml_generator
+from aiml_virtual.xml_generator import SceneXmlGenerator
 from aiml_virtual.simulator import ActiveSimulator
 from aiml_virtual.controller import LqrLoadControl
 from aiml_virtual.object.drone import DRONE_TYPES
@@ -103,7 +103,7 @@ load0_size = np.array([.07, .07, .04])
 load0_initpos = np.array([drone0_init_pos[0], drone0_init_pos[1], drone0_init_pos[2] - (2 * load0_size[2]) - .57 ])
 
 # create the model as xml
-scene = xml_generator.SceneXmlGenerator(xmlBaseFileName)
+scene = SceneXmlGenerator(xmlBaseFileName)
 
 drone0_name = scene.add_drone(np.array2string(drone0_init_pos[0:3])[1:-1], "1 0 0 0", BLUE, DRONE_TYPES.BUMBLEBEE_HOOKED, 2)
 
