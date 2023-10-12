@@ -42,7 +42,7 @@ First let's create an XML file that can be loaded using this class. The XML file
 Let's save this XML snippet as "boxes.xml", and write a python script that initializes an ActiveSimulator object and calls its update() method repeatedly until the user closes the window:
 
 ```python
-from classes.active_simulation import ActiveSimulator
+from aiml_virtual.simulator import ActiveSimulator
 
 simulator = ActiveSimulator("boxes.xml", None, 0.01, 0.02, None, None, False)
 
@@ -104,8 +104,8 @@ Save this XML snippet as "mocap_bumblebee.xml" in the directory where scene.xml 
 To load it with the ActiveSimulator class, use the following script:
 
 ```python
-from classes.active_simulation import ActiveSimulator
-from classes.object_parser import parseMocapObjects
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.object import parseMocapObjects
 
 mocap_parsers = [parseMocapObjects]
 
@@ -159,10 +159,10 @@ The XML file does not have to be created by hand, in fact, the previous example 
 A scene can be built and displayed the following way:
 
 ```python
-from classes.active_simulation import ActiveSimulator
-from util.xml_generator import SceneXmlGenerator
-from classes.object_parser import parseMocapObjects
-from classes.drone import DRONE_TYPES
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.xml_generator import SceneXmlGenerator
+from aiml_virtual.object import parseMocapObjects
+from aiml_virtual.object.drone import DRONE_TYPES
 import os
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
@@ -217,8 +217,8 @@ First, lets create a scene that contains a Fleet1Tenth using the [[SceneXmlGener
 
 ```python
 import os
-from util.xml_generator import SceneXmlGenerator
-from util import carHeading2quaternion
+from aiml_virtual.xml_generator import SceneXmlGenerator
+from aiml_virtual.util import carHeading2quaternion
 
 abs_path = os.path.dirname(os.path.abspath(__file__))
 xml_path = os.path.join(abs_path, "..", "xml_models")
@@ -235,8 +235,8 @@ scene_generator.save_xml(os.path.join(xml_path, save_filename))
 Now that the scene is saved, lets load it with the ActiveSimulator.
 
 ```python
-from classes.active_simulation import ActiveSimulator
-from classes.object_parser import parseMovingObjects
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.object import parseMovingObjects
 
 virt_parsers = [parseMovingObjects]
 control_step, graphics_step = 0.025, 0.025
@@ -254,7 +254,8 @@ car0 = simulator.get_MovingObject_by_name_in_xml(car0_name)
 Here, car0 is an instance of the Car class that's been parsed by the simulator using the parseMovingObjects function. Let's create a controller and a trajectory for it and assign them to it. It's important to note, that controllers and trajectories are not necessary parts of the simulation process, the user can write anything in the object's update() method.
 
 ```python
-from classes.car_classes import CarTrajectory, CarLPVController
+from aiml_virtual.trajectory import CarTrajectory
+from aiml_virtual.controller import CarLPVController
 import numpy as np
 
 car0_trajectory = CarTrajectory()
