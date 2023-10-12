@@ -32,7 +32,7 @@ These models include:
 # Usage
 
 ```python
-from util.xml_generator import SceneXmlGenerator
+from aiml_virtual.xml_generator import SceneXmlGenerator
 ```
 
 The constructor of SceneXmlGenerator expects an xml file name. This file can contain default classes, meshes, textures, materials and static objects that have a fixed position throughout the simulation. In our case, this file is xml_models/scene.xml that contains drone- and building meshes, carpet textures etc. Initially, scene.xml is displayed when scripts/load_and_display_scene.py is run. SceneXmlGenerator will "include" this file in the generated XML file as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
@@ -66,7 +66,7 @@ scene_generator.add_pole("0.4 0.4 0", "1 0 0 0")
 To add drones to the model:
 
 ```python
-from classes.drone import DRONE_TYPES
+from aiml_virtual.object.drone import DRONE_TYPES
 
 position = "-1 1 0"
 orientation = "1 0 0 0" # as quaternion
@@ -94,7 +94,7 @@ drone2_name = scene_generator.add_mocap_drone(position, orientation, color, DRON
 To add a payload to the model:
 
 ```python
-from classes.payload import PAYLOAD_TYPES
+from aiml_virtual.object.payload import PAYLOAD_TYPES
 
 # arguments are position, size, mass, quaternion and color
 scene_generator.add_payload("0 -1 0", ".1 .1 .1", ".15", "1 0 0 0", "0.1 0.1 0.9 1.0", PAYLOAD_TYPES.Box)
