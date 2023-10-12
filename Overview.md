@@ -35,10 +35,16 @@ A scene can be constructed by hand which is not recommended, or by the [[SceneXm
    * MovingObject subclasses:
      * Uncontrolled:
        * Payload
+         * BoxPayload
+         * TeardropPayload
      * Controlled
        * Drone
+         * Crazyflie
+         * Bumblebee
        * DroneHooked
+         * BumblebeeHooked
        * Car
+         * Fleet1Tenth
    * MocapObject subclasses:
      * PayloadMocap
      * HookMocap
@@ -50,16 +56,16 @@ Here is a complete example of a drone hovering simulation:
 
 ```python
 import os
+from aiml_virtual.xml_generator import xml_generator
+from aiml_virtual.simulator import ActiveSimulator
+from aiml_virtual.controller import LqrLoadControl
+from aiml_virtual.object.drone import DRONE_TYPES
+from aiml_virtual.object import parseMovingObjects
+from aiml_virtual.trajectory import TrajectoryBase
 import numpy as np
-from util import xml_generator
-from classes.active_simulation import ActiveSimulator
-from classes.drone_classes.hooked_drone_lq_control import LqrLoadControl
-from classes.trajectory_base import DummyDroneTrajectory
-from classes.object_parser import parseMovingObjects
-from classes.drone import DRONE_TYPES
 
 
-class DummyHoverTraj(DummyDroneTrajectory):
+class DummyHoverTraj(TrajectoryBase):
 
     def __init__(self, load_mass, target_pos):
         super().__init__()
@@ -135,18 +141,45 @@ simulator.close()
 ```
 
 ## Structure of the packages
-1. **classes** package (classes directory in the repository): All the classes (except for SceneXmlGenerator) are in the this package.
-These classes consist of
-   * base classes: MovingObject, MocapObject, ControllerBase, TrajectoryBase, Display
-   * ActiveSimulator
-   * Car, Fleet1Tenth CarMocap
-   * Drone, Crazyflie, Bumblebee, DroneHooked, BumblebeeHooked, DroneMocap, DroneMocapHooked
-   * Payload, PayloadMocap
-   * CarTrajectory, CarLPVController
-   * GeomControl, LqrLoadControl, LtvLqrLoadControl
-   * HookedDroneTrajectory
-   * AirflowSampler
 
-2. **util** package (util directory in the repository): contains the SceneXmlGenerator class in the xml_generator module and modules mujoco_helper and util. The mujoco_helper module a set of functions that can be useful during setup and simulation like quaternion conversion to euler and vica versa, quaternion multiplication, name extraction from an mjModel, etc.
+```
+/aiml_virtual
+  /airflow
+  /controller
+  /gui
+  /object
+  /simulator
+  /trajectory
+  /util
+  /xml_generator
+```
 
-3. **gui** package (gui directory in the repository): contains small graphical interfaces for constructing- and loading models and naming mocap objects during simulation.
+### Classes in the packages:
+  * **airflow**:
+    * AirflowSampler
+  * **controller**:
+    * ControllerBase
+    * CarLPVController
+    * GeomControl
+    * LqrLoadControl
+    * LtvLqrLoadControl
+  * **gui**:
+    * BuildingInputGui
+    * PayloadInputGui
+    * VehicleInputGui
+    * VehicleNameGui
+  * **object**:
+    * MovingObject
+    * Car, Fleet1Tenth, CarMocap
+    * Drone, DroneHooked, Crazyflie, Bumblebee, BumblebeeHooked, DroneMocap, DroneMocapHooked, HookMocap
+    * Payload, BoxPayload, TeardropPayload, PayloadMocap
+  * **simulator**:
+    * Display
+    * ActiveSimulator
+  * **trajectory**:
+    * TrajectoryBase
+    * CarTrajectory
+    * HookedDroneTrajectory
+    * TrajectoryDistributor, RemoteDroneTrajectory
+  * **xml_generator**:
+    * SceneXmlGenerator
