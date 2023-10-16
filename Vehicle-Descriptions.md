@@ -18,4 +18,8 @@ BumblebeeHooked is the subclass of DroneHooked not Bumblebee because two hooked 
 
 # Car
 
-The Car class can be the base class for all four-wheeled ground vehicles. It consists of two front wheels and two rear wheels. The front wheels have two actuators each: one for steering, and one for rolling. The rear wheels only have one actuator each. 
+The Car class can be the base class for all four-wheeled ground vehicles. It consists of two front wheels and two rear wheels. The front wheels have two actuators each: one for steering, and one for rolling. The rear wheels only have one actuator each for rolling. Currently, the only type of simulated car is the Fleet1Tenth.
+
+## Fleet1Tenth
+
+The parameters of the car (such as friction, inertia of the wheels, damping of the joints, actuator feedback gains, etc.) were determined based on measurements on the real car and experimentation in the simulator to match the real parameters.
