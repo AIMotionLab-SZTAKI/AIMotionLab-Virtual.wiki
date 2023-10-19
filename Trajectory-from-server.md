@@ -42,7 +42,6 @@ from aiml_virtual.xml_generator import SceneXmlGenerator
 from aiml_virtual.object.drone import DRONE_TYPES
 from aiml_virtual.object import parseMovingObjects, parseMocapObjects
 import os
-import numpy as np
 
 RED = "0.85 0.2 0.2 1.0"
 BLUE = "0.2 0.2 0.85 1.0"
@@ -94,6 +93,7 @@ from aiml_virtual.xml_generator import SceneXmlGenerator
 from aiml_virtual.object.drone import DRONE_TYPES
 from aiml_virtual.object import parseMovingObjects
 import os
+
 RED = "0.85 0.2 0.2 1.0"
 BLUE = "0.2 0.2 0.85 1.0"
 
