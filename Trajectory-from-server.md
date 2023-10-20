@@ -12,6 +12,14 @@ The constructor of the class needs the list of simulated vehicles, a file path o
 
 ## RemoteDroneTrajectory class
 
+```
+1. initialize the scenario with the required buildings and vehicles
+2. create controllers for the vehicles
+3. create a RemoteTrajectory object for the required vehicles
+4. initialize the TrajectoryDistributor object with the list of vehicles acquired from the simulator object
+5. run the simulator
+```
+
 The TrajectoryDistributor class assumes that the simulated vehicles it handles have this type of trajectory object. As of now, the cars' trajectory cannot be obtained from the server, therefore, only drones have been made a remote trajectory class. This is also a subclass of TrajectoryBase.
 
 The class has a threading.Lock object to make it thread safe. Whenever the trajectory is being evaluated or updated, the lock is activated so that only one thread can have access to it at a time. The trajectory data should be a dictionary in the following format (the point values are not necessarily valid, but it has to be a list of lists like below, for exact explanation, ask Botond Gaál):
