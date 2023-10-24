@@ -4,13 +4,19 @@ To make the simulated vehicles behave as close to the real vehicles as possible,
 
 ## TrajectoryDistributor class
 
+The class can be found in aiml_virtual/trajectory/remote_trajectory.py.
+
 The class can work in two different modes:
 * ```skyc_play_mode = False```: the default mode where the server sends all the trajectory information (bezier curves) and commands (take off, start, land, etc.). At the end of the scenario, the server also sends the entire thing as a SKYC file that the class saves to hard disk.
 * ```skyc_play_mode = True```: where the class loads the trajectories from a SKYC file, initializes the vehicles and waits for a "show" command from the server.
 
 The constructor of the class needs the list of simulated vehicles, a file path of where to save or from where to load the SKYC file, and a boolean to determine which mode the class is supposed to run in. Then, the instance of the class can be connected to the server with the *connect()* method by specifying the IP address and the port of the server. After that, the background thread can be started. It runs on a different thread simultaneously with the simulator so as not to cause jams during simulation.
 
+The list of simulated vehicles can be acquired from the simulator object. Currently, there is a dictionary that determines which server drone id corresponds to which simulated drone id. 
+
 ## RemoteDroneTrajectory class
+
+The class can be found in aiml_virtual/trajectory/remote_trajectory.py.
 
 The TrajectoryDistributor class assumes that the simulated vehicles it handles have this type of trajectory object. As of now, the cars' trajectory cannot be obtained from the server, therefore, only drones have been made a remote trajectory class. This is also a subclass of TrajectoryBase.
 
