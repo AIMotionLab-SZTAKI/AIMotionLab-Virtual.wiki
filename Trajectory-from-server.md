@@ -20,7 +20,7 @@ The class can be found in aiml_virtual/trajectory/remote_trajectory.py.
 
 The TrajectoryDistributor class assumes that the simulated vehicles it handles have this type of trajectory object. As of now, the cars' trajectory cannot be obtained from the server, therefore, only drones have been made a remote trajectory class. This is also a subclass of TrajectoryBase.
 
-The class has a threading.Lock object to make it thread safe. Whenever the trajectory is being evaluated or updated, the lock is activated so that only one thread can have access to it at a time. The trajectory data should be a dictionary in the following format (the point values are not necessarily valid, but it has to be a list of lists like below, for exact explanation, ask Botond Gaál):
+The class has a threading.Lock object to make it thread safe. Whenever the trajectory is being evaluated or updated, the lock is activated so that only one thread can have access to the trajectory data at a time. The trajectory data should be a dictionary in the following format (the point values are not necessarily valid, but it has to be a list of lists like below, for exact explanation, ask Botond Gaál):
 
 ```
 {
