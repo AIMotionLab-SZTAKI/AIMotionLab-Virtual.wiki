@@ -12,7 +12,7 @@ The class can work in two different modes:
 
 The constructor of the class needs the list of simulated vehicles, a file path of where to save or from where to load the SKYC file, and a boolean to determine which mode the class is supposed to run in. Then, the instance of the class can be connected to the server with the *connect()* method by specifying the IP address and the port of the server. After that, the background thread can be started. It runs on a different thread simultaneously with the simulator so as not to cause jams during simulation.
 
-The list of simulated vehicles can be acquired from the simulator object. Currently, there is a dictionary that determines which server drone id corresponds to which simulated drone id. 
+The list of simulated vehicles can be acquired from the simulator object. Currently, the TrajectoryDistributor class only handles crazyflies. Whenever a new drone ID is received from the server (e.g. ```09_CMDSTART_upload```), it is paired with one of the crazyflies in the simulation. The information about which ID belongs to which crazyflie is stored in a dictionary (```id_to_vehicle```). Later, this dictionary is used when a new command is received for an already existing ID. The vehicle is grabbed from the dictionary and its trajectory is manipulated according to the received command.
 
 ## RemoteDroneTrajectory class
 
