@@ -1,5 +1,5 @@
 ## Purpose
-The purpose of this software is to make us able to flexibly simulate autonomous drones, and autonomous ground vehicles in the MuJoCo environment. The software's aim is to make complex simulation experiments easy to configure. The simulations can serve as a basis for controller design and trajectory planning algorithms. The core of the 
+The purpose of this software is to make us able to flexibly simulate autonomous drones, and autonomous ground vehicles in the MuJoCo environment. The software's aim is to make complex simulation experiments easy to configure. The simulations can serve as a basis for controller design and trajectory planning algorithms.
 
 ## MuJoCo
 [MuJoCo](https://mujoco.readthedocs.io/en/latest/overview.html) stands for Multi-Joint dynamics with Contact. It is a general purpose physics engine that aims to facilitate research and development in robotics, biomechanics, graphics and animation, machine learning, and other areas that demand fast and accurate simulation of articulated structures interacting with their environment. It is a C/C++ library with a C API and python bindings. The Python API is consistent with the underlying C API which leads to some non-Pythonic code structure, but this way the documentation is supposed to be applicable to both languages.
@@ -12,6 +12,17 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 (text editor) → MJCF/URDF file → (MuJoCo parser → mjCModel → MuJoCo compiler) → mjModel
 
 [[Modeling In MuJoCo|Modeling In MuJoCo]] provides a more detailed description of how to build a model.
+
+# Main sections of the documentation
+1. Creating MuJoCo models as XML
+2. ActiveSimulator class that manages the vehicles and the MuJoCo physics engine
+3. Trajectory classes for vehicle trajectories
+4. Controller classes to control vehicles
+5. Communication with motion capture systems
+
+## 1. Creating MuJoCo models as XML
+
+This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. The user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the SceneXmlGenerator class serves as an example on how to generate XML files with a Python program. 
 
 ## Types of objects in the simulation
 
