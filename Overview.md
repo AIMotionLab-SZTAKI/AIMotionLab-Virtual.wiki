@@ -13,7 +13,7 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 [[Modeling In MuJoCo|Modeling In MuJoCo]] provides a more detailed description of how to build a model.
 
-# Main sections of the documentation
+# General concepts of the framework
 1. Creating MuJoCo models as XML
 2. ActiveSimulator class that manages the vehicles and the MuJoCo physics engine
 3. Trajectory classes for vehicle trajectories
@@ -22,7 +22,11 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 ## 1. Creating MuJoCo models as XML
 
-This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. The user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the SceneXmlGenerator class serves as an example on how to generate XML files with a Python program. 
+This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. The user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class serves as an example on how to generate XML files with a Python program.
+
+## 2. ActiveSimulator class
+
+This is the main class that initializes the environment and takes care of updating the vehicles, stepping the physics engine, 
 
 ## Types of objects in the simulation
 
