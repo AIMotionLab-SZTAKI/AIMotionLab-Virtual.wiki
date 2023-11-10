@@ -26,7 +26,7 @@ This framework has only been used and tested with MJCF models, therefore, only t
 
 ## 2. ActiveSimulator class
 
-This is the main class that initializes the environment and takes care of updating the vehicles, stepping the physics engine, 
+This is the main class that initializes the environment and takes care of updating the vehicles, stepping the physics engine, updating the graphics, handling key press events, etc.
 
 ## Types of objects in the simulation
 
