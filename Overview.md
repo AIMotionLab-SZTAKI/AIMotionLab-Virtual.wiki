@@ -20,19 +20,27 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 4. Controller classes to control vehicles
 5. Communication with motion capture systems
 
-## 1. Creating MuJoCo models as XML
+### 1. Creating MuJoCo models as XML
 
 This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. The user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class serves as an example on how to generate XML files with a Python program.
 
-## 2. ActiveSimulator class
+### 2. ActiveSimulator class
 
-This is the main simulator class that initializes the MuJoCo environment and takes care of updating the vehicles, stepping the physics engine, updating the graphics, handling key press events, etc. 
+This is the main simulator class that initializes the MuJoCo environment and takes care of updating the vehicles, stepping the physics engine, updating the graphics, handling key press events, etc. The simulation itself takes place in MuJoCo, this class only facilitates it.
 
 Since MuJoCo is written in C and C++, all the information about the simulation is stored in a huge structure called MjData, where the data of an individual object can be accessed with its index which can be confusing in case of a complex simulation. This class provides a solution to this problem. When an instance of the class is created with an MJCF model, it calls the parser functions it received in the constructor with the MJCF model as an input. The parser functions each return a list of MovingObjects or MocapObjects that they found in the model. These are Python objects that reference all the necessary arrays in memory that correspond to the given MJCF object in MuJoCo's MjData. Therefore, the sensor-, actuator- and other data of an object can be accessed in a more straightforward way.
 
 This class does not know what kind of objects it is simulating, it only knows that each object is a subclass of MovingObject or MocapObject and therefore, has an *update* method that it needs to call at every control step. This way, it's simple to create a new type of simulated object because all it has to do is have an update method with the correct header.
 
 In a simulation, there can be objects whose data is unimportant and do not need to be accessed in any way. They still take part in the physics simulation as they are in the MJCF model, but these objects do not require a corresponding Python object and do not need to be parsed.
+
+### 3. Trajectory classes for vehicle trajectories
+
+A MovingObject instance can have a trajectory object attached to it. All the trajectory classes should be child classes of TrajectoryBase, therefore they should have an ***evaluate*** method with the correct header (see in TrajectoryBase), and return a dictionary containing the setpoint. This is the method that calculates the next setpoint for the vehicle according to its state and the time. The user can decide how to implement the algorithms in the *evaluate* method. The general concept is that the simulator calls every MovingObject instance's *update* method in which the *evaluate* method is called with the vehicle's state and the returned setpoint is used to calculate control for the vehicle.
+
+### 4. Controller classes to control vehicles
+
+A MovingObject instance can have one or more controller objects attached to it. All the controller classes should be child classes of ControllerBase, therefore they should have a ***compute_control*** method with the correct header (see in ControllerBase). The input of the method is the setpoint coming from the trajectory's *evaluate()* and the output is the control input of the actuators. The vehicle can decide whether to switch controllers based on its state, or based on a signal from the trajectory object. The MovingObject class also provides the option to accept a function written by the user that can determine which controller to use.
 
 ## Types of objects in the simulation
 
