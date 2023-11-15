@@ -32,7 +32,7 @@ Since MuJoCo is written in C and C++, all the information about the simulation i
 
 This class does not know what kind of objects it is simulating, it only knows that each object is a subclass of MovingObject or MocapObject and therefore, has an *update* method that it needs to call at every control step. This way, it's simple to create a new type of simulated object because all it has to do is have an update method with the correct header.
 
-In a simulation, there can be objects whose data is unimportant and do not need to be accessed in any way. They still take part in the physics simulation as they are in the MJCF model, but these objects do not require a corresponding Python object and do not need to be parsed.
+In a simulation, there can be objects whose data is unimportant and do not need to be accessed in any way. They still take part in the physics simulation as they are in the MJCF model, but these objects do not require a corresponding Python class and do not need to be parsed.
 
 ### 3. Trajectory classes for vehicle trajectories
 
