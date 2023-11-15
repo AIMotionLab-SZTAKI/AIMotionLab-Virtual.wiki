@@ -22,7 +22,7 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 ### 1. Creating MuJoCo models as XML
 
-This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. The user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class serves as an example on how to generate XML files with a Python program.
+This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. MuJoCo does not yet provide the option to build models programmatically, so the user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class serves as an example on how to generate XML files with a Python program. The class uses the xml.etree.ElementTree package to build the XML tree and then to save it as text.
 
 ### 2. ActiveSimulator class
 
@@ -38,9 +38,17 @@ In a simulation, there can be objects whose data is unimportant and do not need 
 
 A MovingObject instance can have a trajectory object attached to it. All the trajectory classes should be child classes of TrajectoryBase, therefore they should have an ***evaluate*** method with the correct header (see in TrajectoryBase), and return a dictionary containing the setpoint. This is the method that calculates the next setpoint for the vehicle according to its state and the time. The user can decide how to implement the algorithms in the *evaluate* method. The general concept is that the simulator calls every MovingObject instance's *update* method in which the *evaluate* method is called with the vehicle's state and the returned setpoint is used to calculate control for the vehicle.
 
+In AIMotionLab, the actual vehicles receive their dynamic trajectory from a SkyBrush server, so we implemented a similar communication in the simulation framework. To receive trajectories in the simulation, TCP communication is used that runs on a background thread. The data has to be sent in a predefined format so that it can be decoded on the receiving end. The proposed architecture consists of two classes: one that takes care of the communication, and distributes the received trajectory data among the vehicles on a background thread, and one that is the subclass of TrajectoryBase and can store the current piece of trajectory that needs to be evaluated. The latter is responsible for maintaining thread-safety when its trajectory data is being updated or evaluated, because they could happen at the same time.
+
 ### 4. Controller classes to control vehicles
 
 A MovingObject instance can have one or more controller objects attached to it. All the controller classes should be child classes of ControllerBase, therefore they should have a ***compute_control*** method with the correct header (see in ControllerBase). The input of the method is the setpoint coming from the trajectory's *evaluate()* and the output is the control input of the actuators. The vehicle can decide whether to switch controllers based on its state, or based on a signal from the trajectory object. The MovingObject class also provides the option to accept a function written by the user that can determine which controller to use.
+
+### 5. Communication with motion capture systems
+
+To display the motion of real objects in a virtual environment as a digital twin, their position and orientation need to be updated in real time. Visually, the same virtual objects as the ones used for simulation can be used. Only, they do not need any actuators, sensors and joints, and they have to be marked "mocap" objects. The mocap objects' position and orientation can be directly updated by rewriting the corresponding array in the MjData instance. These objects only take part in collisions, no other forces are calculated on them.
+
+Depending on what motion capture system is used, and how fast the data is streamed, the communication can run on the same thread as the simulation or on a different thread (if streaming is too slow) like in the case of the trajectories. Our setup uses the Optitrack system that can stream at 120 Hz. Control for the vehicles is generally calculated at 100 Hz, so the communication is handled on the main thread because whenever there are simulated vehicles simultaneously with mocap vehicles the communication will not cause jams. [This](https://github.com/IMRCLab/libmotioncapture) package is used to communicate with Optitrack.
 
 ## Types of objects in the simulation
 
