@@ -1,6 +1,5 @@
 [[Mujoco-Simulator Documentation|Home]]
   * [[Overview|Overview]]
-  * [[Modeling In MuJoCo|Modeling In MuJoCo]]
   * [[Tutorials|Tutorials]]
     * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
     * [[ActiveSimulator|Active Simulator Tutorial]]
@@ -9,4 +8,5 @@
     * [[How to receive trajectory from server|Trajectory from server]]
   * [[Vehicle Descriptions|Vehicle Descriptions]]
   * [[Naming Convention & Parser Functions|Naming Convention & Parser Functions]]
+  * [[Creating the Model of a Vehicle|Modeling In MuJoCo]]
   * [[Code Reference|Code Reference]]
