@@ -1,5 +1,6 @@
 [[Mujoco-Simulator Documentation|Home]]
   * [[Overview|Overview]]
+  * [[Creating XML Models|Creating MuJoCo models as XML]]
   * [[Tutorials|Tutorials]]
     * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
     * [[ActiveSimulator|Active Simulator Tutorial]]
