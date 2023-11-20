@@ -50,11 +50,11 @@ To display the motion of real objects in a virtual environment as a digital twin
 
 Depending on what motion capture system is used, and how fast the data is streamed, the communication can run on the same thread as the simulation or on a different thread (if streaming is too slow) like in the case of the trajectories. Our setup uses the Optitrack system that can stream at 120 Hz. Control for the vehicles is generally calculated at 100 Hz, so the communication is handled on the main thread because whenever there are simulated vehicles simultaneously with mocap vehicles the communication will not cause jams. [This](https://github.com/IMRCLab/libmotioncapture) package is used to communicate with Optitrack.
 
-## Types of objects in the simulation
+# Types of objects in the simulation
 
-Right now there are four types of objects that can take part in the simulation:
-* **Static objects**: they have fixed position throughout the simulation but take part in the collisions, like walls, floor and miniature buildings. These objects do not have corresponding python classes because they don't have to be or cannot be manipulated by a script.
-* **Moving objects** with degrees of freedom: like a payload or drones. The corresponding python classes are child classes of MovingObject base class. The reason for python classes is to be able to read and modify parameters and data of these objects during simulation (such as the mass or position of a payload or control input of a drone). These objects can be controlled or uncontrolled which is determined by whether they have actuators or not. Therefore, their update method needs to be written accordingly.
+
+* **Background objects**: These objects do not have corresponding python classes because they don't have to be or cannot be manipulated by a script and no information about them needs to be collected during simulation. They can be static objects, like floor, walls, etc. or they can be free objects like a something falling from the sky.
+* **Moving objects** with degrees of freedom: like a payload, drones, cars. The corresponding python classes are child classes of MovingObject base class. The reason for python classes is to be able to read and modify parameters, properties and other data of these objects during simulation (such as the mass or position of a payload or control input of a drone). These objects can be controlled or uncontrolled which is determined by whether they have actuators or not. Therefore, their update method needs to be written accordingly.
 * **Mocap objects**: motion capture objects that take part in the collisions but do not take part in the simulation in any other way, and their position is updated based on a motion capture system. The corresponding python classes are subclasses of MocapObject.
 
 
