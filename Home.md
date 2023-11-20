@@ -4,7 +4,7 @@ Welcome to the AIMotionLab-Virtual simulator documentation.
 * [[Creating XML models|Creating MuJoCo models as XML]]
 * [[Tutorials|Tutorials]]
 * [[Vehicle Descriptions|Vehicle Descriptions]]
-* [[Modeling In Mujoco|Modeling In Mujoco]]
+* [[Creating the Model of a Vehicle|Modeling In Mujoco]]
 * [[Code Reference|Code Reference]]
 
 
