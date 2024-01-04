@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 class SceneXmlGenerator:
 
     def __init__(self, base_scene_filename):
+
         self.base_scene_filename = base_scene_filename
         
         self.root = ET.Element("mujoco")
@@ -23,9 +24,8 @@ class SceneXmlGenerator:
         self.contact = ET.SubElement(self.root, "contact")
         self.actuator = ET.SubElement(self.root, "actuator")
         self.sensor = ET.SubElement(self.root, "sensor")
-
-
 ```
+This way, there's a reference to each subelement for later use.
 
 #### 2. Create a method within the class that saves the XML tree to a file
 
@@ -60,3 +60,47 @@ And the generated ```empty.xml``` looks like this:
 
 Asset, worldbody, contact, actuator and sensor are the subelements where other elements will be placed later. As can be seen, there's also an include subelement, where other XML files can be linked to the file that's to be generated. The included file must be a valid XML file and can contain predefined assets, settings, objects, etc. The file location is relative to the directory of the main MJCF file. So the ```base_scene.xml``` file should be in the same directory as the generated ```empty.xml```. If the file is not in the same directory, it should be prefixed with a relative path.
 
+#### 3. Writing methods within the class to generate particular objects
+
+As a very simple example, here is a method that creates a "ball":
+
+```python
+    def add_ball(self, pos, size, color, name):
+
+        body = ET.SubElement(self.worldbody, "body", name=name, pos=pos)
+
+        ET.SubElement(body, "geom", type="sphere", size=size, rgba=color)
+        ET.SubElement(body, "joint", type="free", name=name)
+```
+
+The method creates a body subelement in the worldbody element, plus a sphere type geom and a free joint within this body.
+
+Here is a simple script that uses the new method:
+
+```python
+from aiml_virtual.xml_generator import SceneXmlGenerator
+
+scene = SceneXmlGenerator("base_scene.xml")
+
+scene.add_ball("0 0 1", "0.1", "0.3 0.4 0.5 1.0", "labda00")
+
+scene.save_xml("ball.xml")
+```
+
+And the ```ball.xml``` file that's been generated:
+
+```xml
+<mujoco>
+    <include file="base_scene.xml" />
+    <asset />
+    <worldbody>
+        <body name="labda00" pos="0 0 1">
+            <geom type="sphere" size="0.1" rgba="0.3 0.4 0.5 1.0" />
+            <joint type="free" name="labda00" />
+        </body>
+    </worldbody>
+    <contact />
+    <actuator />
+    <sensor />
+</mujoco>
+```
