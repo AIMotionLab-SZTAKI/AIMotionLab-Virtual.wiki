@@ -11,7 +11,7 @@ Store a reference to every subelement that might be needed later. These are asse
 ```python
 import xml.etree.ElementTree as ET
 
-class SceneXmlGenerator:
+class XmlGenerator:
 
     def __init__(self, base_scene_filename):
 
@@ -37,15 +37,15 @@ This way, there's a reference to each subelement for later use.
         tree = ET.ElementTree(self.root)
         tree.write(file_name)
         print()
-        print("[SceneXmlGenerator] Scene xml file saved at: " + os.path.normpath(file_name))
+        print("[XmlGenerator] Scene xml file saved at: " + os.path.normpath(file_name))
 ```
 
 After an instance of the class is initialized, the tree can already be saved to see what a template XML file looks like:
 
 ```python
-import SceneXmlGenerator # from wherever it is (in the framework, it is in aiml_virtual.xml_generator)
-scene = SceneXmlGenerator("base_scene.xml")
-scene.save_xml("empty.xml")
+import XmlGenerator # from wherever it is
+xml_generator = XmlGenerator("base_scene.xml")
+xml_generator.save_xml("empty.xml")
 ```
 And the generated ```empty.xml``` looks like this:
 
@@ -80,13 +80,13 @@ The method creates a body subelement in the worldbody element, plus a sphere typ
 Here is a simple script that uses the new method:
 
 ```python
-from aiml_virtual.xml_generator import SceneXmlGenerator
+import XmlGenerator
 
-scene = SceneXmlGenerator("base_scene.xml")
+xml_generator = XmlGenerator("base_scene.xml")
 
-scene.add_ball("0 0 1", "0.1", "0.3 0.4 0.5 1.0", "labda00")
+xml_generator.add_ball("0 0 1", "0.1", "0.3 0.4 0.5 1.0", "labda00")
 
-scene.save_xml("ball.xml")
+xml_generator.save_xml("ball.xml")
 ```
 
 And the ```ball.xml``` file that's been generated:
@@ -106,3 +106,5 @@ And the ```ball.xml``` file that's been generated:
     <sensor />
 </mujoco>
 ```
+
+In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class follows this concept.
