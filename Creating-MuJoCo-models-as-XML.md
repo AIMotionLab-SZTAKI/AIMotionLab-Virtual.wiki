@@ -45,7 +45,7 @@ import SceneXmlGenerator # from wherever it is (in the framework, it is in aiml_
 scene = SceneXmlGenerator("base_scene.xml")
 scene.save_xml("empty.xml")
 ```
-And the generated XML looks like this:
+And the generated ```empty.xml``` looks like this:
 
 ```xml
 <mujoco>
