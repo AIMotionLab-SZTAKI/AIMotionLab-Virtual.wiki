@@ -40,7 +40,7 @@ This way, there's a reference to each subelement for later use.
         print("[SceneXmlGenerator] Scene xml file saved at: " + os.path.normpath(file_name))
 ```
 
-After an instance of the class is initialized, the tree can already be saved to see what an template XML file looks like:
+After an instance of the class is initialized, the tree can already be saved to see what a template XML file looks like:
 
 ```python
 import SceneXmlGenerator # from wherever it is (in the framework, it is in aiml_virtual.xml_generator)
