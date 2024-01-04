@@ -1,4 +1,4 @@
-SceneXmlGenerator can be found in the util package which corresponds to the util directory in this repository. The purpose of this class is to provide a way to programmatically generate MuJoCo MJCF models as an XML file using a set of predefined models. They are defined in the class's methods themselves which generate parts of the XML file based on the provided inputs.
+SceneXmlGenerator can be found in the aiml_virtual.xml_generator package which corresponds to the xml_generator directory in the aiml_virtual directory in this repository. The purpose of this class is to provide a way to programmatically generate MuJoCo MJCF models as an XML file using a set of predefined models. They are defined in the class's methods themselves which generate parts of the XML file based on the provided inputs.
 These models include:
 * Miniature buildings used at AIMotionLab:
   * Hospital
