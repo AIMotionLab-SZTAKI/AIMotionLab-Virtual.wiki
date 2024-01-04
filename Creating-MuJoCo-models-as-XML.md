@@ -6,6 +6,8 @@ In this section, the concept of creating an MJCF model as an XML file will be di
 
 #### 1. Create a class that initializes the xml.etree.ElementTree package in its constructor
 
+Store a reference to every subelement that might be needed later. These are asset, worldbody, contact, actuator and sensor. Textures, materials, meshes etc. can be added in the asset element. Bodies, geoms can be added to the worldbody element. Friction between objects can be specified in the contact element. In the actuator element, actuators can be attached to objects. And finally, various sensors can be attached to objects in the sensor element.
+
 ```python
 import xml.etree.ElementTree as ET
 
