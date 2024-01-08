@@ -4,7 +4,7 @@ In this section, the concept of creating an MJCF model as an XML file will be di
 
 ## Organizing the XML generator code into a class
 
-#### 1. Create a class that initializes the xml.etree.ElementTree package in its constructor
+### 1. Create a class that initializes the xml.etree.ElementTree package in its constructor
 
 Store a reference to every subelement that might be needed later. These are asset, worldbody, contact, actuator and sensor. Textures, materials, meshes etc. can be added in the asset element. Bodies, geoms can be added to the worldbody element. Friction between objects can be specified in the contact element. In the actuator element, actuators can be attached to objects. And finally, various sensors can be attached to objects in the sensor element.
 
@@ -29,7 +29,7 @@ class XmlGenerator:
 ```
 This way, there's a reference to each subelement for later use.
 
-#### 2. Create a method within the class that saves the XML tree to a file
+### 2. Create a method within the class that saves the XML tree to a file
 
 ```python
     def save_xml(self, file_name):
@@ -62,7 +62,7 @@ And the generated ```empty.xml``` looks like this:
 
 Asset, worldbody, contact, actuator and sensor are the subelements where other elements will be placed later. As can be seen, there's also an include subelement, where other XML files can be linked to the file that's to be generated. The included file must be a valid XML file and can contain predefined assets, settings, objects, etc. The file location is relative to the directory of the main MJCF file. So the ```base_scene.xml``` file should be in the same directory as the generated ```empty.xml```. If the file is not in the same directory, it should be prefixed with a relative path.
 
-#### 3. Writing methods within the class to generate particular objects
+### 3. Writing methods within the class to generate particular objects
 
 As a very simple example, here is a method that creates a "ball":
 
@@ -107,4 +107,4 @@ And the ```ball.xml``` file that's been generated:
 </mujoco>
 ```
 
-In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class follows this concept.
+In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class follows this concept. To create more complex MuJoCo objects, the same rules can be followed.
