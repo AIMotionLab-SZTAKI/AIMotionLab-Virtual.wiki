@@ -13,6 +13,8 @@ Tasks of the simulator:
 
 ## Display and ActiveSimulator classes
 
+The Display class is the base class for ActiveSimulator.
+
 ## Managing the MuJoCo and GLFW libraries
 
 When a simulator instance is created, it initializes a GLFW window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example.
