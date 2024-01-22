@@ -2,7 +2,9 @@ The radar field is generated using the following equation:
 
 $$z = a \cdot sin\left(cos^{-1}\left(\frac{a - x}{a}\right)\right) \cdot \left(sin\left(\frac{cos^{-1}\left(\frac{a - x}{a}\right)}{2}\right)\right)^n$$
 
-$ 0 \geq x \geq 2 \cdot a$
+where
+
+$$ 0 \leq x \leq 2 \cdot a $$
 
 If $a = 20$ and $n = 1.5$, the curve looks like in the plot below:
 
