@@ -19,13 +19,14 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 * managing the window
 * setting up the cameras
 * loading the MJCF model
-* parsing the model
 * handling callbacks
+* implementing the render method
 * implementing methods for video capture
 * connecting to Optitrack
 * implementing methods for acquiring MovingObject and MocapObject instances
 
 ```ActiveSimulator``` is responsible for
+* parsing the MJCF model for MovingObject and MocapObject instances
 * stepping the physics engine
 * updating MovingObject and MocapObject instances at every control timestep
 * rendering the graphics
@@ -38,4 +39,4 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 
 ## Managing the MuJoCo and GLFW libraries
 
-When a simulator instance is created, it initializes a GLFW window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example.
+When a simulator instance is created, it initializes a GLFW window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide 
