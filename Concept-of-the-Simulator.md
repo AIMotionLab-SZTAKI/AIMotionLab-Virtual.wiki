@@ -13,7 +13,28 @@ Tasks of the simulator:
 
 ## Display and ActiveSimulator classes
 
-The Display class is the base class for ActiveSimulator.
+The ```Display``` class is the base class for ```ActiveSimulator```.
+
+```Display``` is responsible for
+* managing the window
+* setting up the cameras
+* loading the MJCF model
+* parsing the model
+* handling callbacks
+* implementing methods for video capture
+* connecting to Optitrack
+* implementing methods for acquiring MovingObject and MocapObject instances
+
+```ActiveSimulator``` is responsible for
+* stepping the physics engine
+* updating MovingObject and MocapObject instances at every control timestep
+* rendering the graphics
+* calculating actual control- and graphics frequency
+* synchronizing the simulation to the wall clock
+* implementing simulation without graphics
+* managing the video capture
+* pausing and unpausing the simulation
+
 
 ## Managing the MuJoCo and GLFW libraries
 
