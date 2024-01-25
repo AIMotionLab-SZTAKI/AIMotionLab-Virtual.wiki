@@ -5,7 +5,6 @@ Tasks of the simulator:
 * Manage the MuJoCo and GLFW libraries
 * Ability to handle simulated objects (MovingObject) and motion capture objects (MocapObject)
 * Ability to connect to the Optitrack motion capture system and display the digital twin model of a given scenario in real time
-* Ability to simulate virtual equivalent of real vehicles
 * Ability to record video of simulations
 * Ability to carry out a simulation without graphics, so that it can run as fast as possible
 * Ability to pause the simulation
@@ -57,4 +56,9 @@ When implementing a Python class for an object, a few things need to be kept in 
 
 ## Connecting to the motion capture system
 
-Most motion capture systems are able to stream positions at high frequency.
+Most motion capture systems are able to stream positions at a high frequency. The Optitrack system can stream at 120Hz. To connect to the system, the ```motioncapture``` Python package is used. The package provides a class called ```MotionCaptureOptitrack``` that can connect to the Motive stream and request position data of the tracked objects. If the stream is not available, unfortunately, the simulator freezes and needs to be restarted. Otherwise, since the data is streamed at 120Hz and most simulations are run at 100Hz control frequency, updating the mocap objects during simulation does not cause any jams.
+
+The simulator can connect to the stream at initialization, or at any later time if the user presses 'c' on the keyboard. Connection can also be established in a script by calling the ```connect_to_Optitrack()``` method on the simulator.
+
+## Simulation without graphics
+
