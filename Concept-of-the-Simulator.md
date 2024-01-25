@@ -47,9 +47,14 @@ Once everything has been initialized, the physics engine can be stepped by the A
 
 ## Handling simulated objects (MovingObject) and mocap objects (MocapObject)
 
-When the MJCF model is loaded, the simulator parses it with the parser functions received in the constructor. The purpose of this is to create a corresponding Python object to every object of interest in the MJCF model. At the end of the parsing process, the simulator will have a list of ```MovingObject```'s and a list of ```MocapObject```'s.
+When the MJCF model is loaded, the simulator parses it with the parser functions received in the constructor. The purpose of this is to create a corresponding Python object to every object of interest in the MJCF model. At the end of the parsing process, the simulator will have a list of ```MovingObject```'s and a list of ```MocapObject```'s. The simulator then goes through the list of ```MovingObject```'s at every update call, and calls ```update``` on each ```MovingObject```. This is when new control can be calculated for the given vehicle. At every update call, the simulator also updates any ```MocapObject``` instances in its list that received new position from the motion capture system.
 
 When implementing a Python class for an object, a few things need to be kept in mind:
 
-* The resulting class should be a subclass of ```MovingObject```, or at least be modeled after the ```MovingObject``` class
-* The evaluation of its trajectory and control needs to be implemented in its update method
+* The resulting class should be a subclass of ```MovingObject```, or at least be modeled after the ```MovingObject``` class.
+* The evaluation of its trajectory and control needs to be implemented in its update method. It is recommended to create separate classes for the trajectory and the controller, and assign an instance of them to the instance of the given object.
+* The sensors, actuators and any other useful property of the object should be referenced in the constructor of the corresponding python class, to enable use of them later
+
+## Connecting to the motion capture system
+
+Most motion capture systems are able to stream positions at high frequency.
