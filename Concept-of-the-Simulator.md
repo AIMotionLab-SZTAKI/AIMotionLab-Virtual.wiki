@@ -39,4 +39,17 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 
 ## Managing the MuJoCo and GLFW libraries
 
-When a simulator instance is created, it initializes a GLFW window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide 
+When a simulator instance is created, it initializes a GLFW window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide the user with abilities such as navigation within the scene, setting the name of mocap objects to their corresponding name in Motive, pausing and unpausing the simulation.
+
+The MuJoCo library is basically initialized by loading the specified MJCF model; creating it's corresponding ```MjData``` object; acquiring parameters of the simulation (like gravity value, and simulation timestep); creating an ```MjvScene```-, an ```MjrContext```- and an ```MjvOption``` object; creating a viewport for the window; and initializing two ```MjvCamera``` objects (one as a main camera, and one as an on-board camera for the vehicles).
+
+Once everything has been initialized, the physics engine can be stepped by the ActiveSimulator class by calling one of its ```update``` methods. In the ```update``` method, the cameras, the mocap- and simulated vehicles and the physics get updated in the correct order.
+
+## Handling simulated objects (MovingObject) and mocap objects (MocapObject)
+
+When the MJCF model is loaded, the simulator parses it with the parser functions received in the constructor. The purpose of this is to create a corresponding Python object to every object of interest in the MJCF model. At the end of the parsing process, the simulator will have a list of ```MovingObject```'s and a list of ```MocapObject```'s.
+
+When implementing a Python class for an object, a few things need to be kept in mind:
+
+* The resulting class should be a subclass of ```MovingObject```, or at least be modeled after the ```MovingObject``` class
+* The evaluation of its trajectory and control needs to be implemented in its update method
