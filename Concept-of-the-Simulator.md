@@ -38,11 +38,34 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 
 ## Managing the MuJoCo and GLFW libraries
 
-When a simulator instance is created, it initializes a GLFW window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide the user with abilities such as navigation within the scene, setting the name of mocap objects to their corresponding name in Motive, pausing and unpausing the simulation.
+When a simulator instance is created, it initializes a **GLFW** window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide the user with abilities such as navigation within the scene, setting the name of mocap objects to their corresponding name in Motive, pausing and unpausing the simulation.
 
-The MuJoCo library is basically initialized by loading the specified MJCF model; creating it's corresponding ```MjData``` object; acquiring parameters of the simulation (like gravity value, and simulation timestep); creating an ```MjvScene```-, an ```MjrContext```- and an ```MjvOption``` object; creating a viewport for the window; and initializing two ```MjvCamera``` objects (one as a main camera, and one as an on-board camera for the vehicles).
+The **MuJoCo** library is basically initialized by loading the specified MJCF model; creating it's corresponding ```MjData``` object; acquiring parameters of the simulation (like gravity value, and simulation timestep); creating an ```MjvScene```-, an ```MjrContext```- and an ```MjvOption``` object; creating a viewport for the window; and initializing two ```MjvCamera``` objects (one as a main camera, and one as an on-board camera for the vehicles).
 
 Once everything has been initialized, the physics engine can be stepped by the ActiveSimulator class by calling one of its ```update``` methods. In the ```update``` method, the cameras, the mocap- and simulated vehicles and the physics get updated in the correct order.
+
+### The MuJoCo data structures
+
+The MjModel is the data structure holding the MuJoCo model while the MjData holds the current state of the simulation. They are both a big C struct that contains arrays for the information stored in them. In the python API these arrays are 1D numpy arrays with the data placed in them sequentially. For example, if there is one free joint and one hinge joint in the entire model and the free joint is included first, the data.qpos array will look like below
+
+$$\left[p_{fx}, p_{fy}, p_{fz}, q_{fw}, q_{fx}, q_{fy}, q_{fz}, \theta_h\right]$$
+
+where $p_{fx},$ $p_{fy}$ and $p_{fz}$ are the position of the free joint, $q_{fw}$, $q_{fx}$, $q_{fy}$ and $q_{fz}$ are the quaternion of the free joint, and $\theta_h$ is the angle of the hinge joint.
+
+If the hinge joint were added to the model first, the array would look like this:
+
+$$\left[\theta_h, p_{fx}, p_{fy}, p_{fz}, q_{fw}, q_{fx}, q_{fy}, q_{fz}\right]$$
+
+The same pattern can be observed in the case of data.sensor and data.ctrl arrays.
+If there are many objects with many joints, sensors and actuators in the model, the data of the objects is put in the 1D arrays sequentially, in the same order as the objects appear in the XML file. This can get confusing very quickly when trying to simulate a complex model.
+
+Fortunately, the Python API provides the capability to search in the arrays by name. If there is a free joint called "joint_sixdof" in the model, the following line of code returns to position of this joint only:
+
+```python
+joint_sixdof_qpos = data.joint("joint_sixdof").qpos
+```
+
+Here, ```joint_sixdof_qpos``` will be a numpy array of 7 elements: 3 for the position and 4 for the quaternion.
 
 ## Handling simulated objects (MovingObject) and mocap objects (MocapObject)
 
