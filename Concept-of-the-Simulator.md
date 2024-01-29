@@ -85,3 +85,4 @@ The simulator can connect to the stream at initialization, or at any later time 
 
 ## Simulation without graphics
 
+Most of the time, the simulation is slowed down on purpose to provide real time graphics. So whenever the physics update is carried out faster than the physics simulation time step, the program pauses for the difference of the two. 
