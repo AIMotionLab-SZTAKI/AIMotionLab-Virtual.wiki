@@ -93,3 +93,5 @@ There are three kinds of time steps used for simulation:
 Most of the time, the simulation is slowed down on purpose to provide real time graphics. So whenever simulation time is faster than real time, the simulation is delayed by the difference of the two. Syncing to wall clock is carried out at every control step. For example, if timestep is 0.001s and control step is 0.01s, and it takes 0.0033s to step the simulation 10 times and calculate new control, then the simulation is delayed for 0.0067s before any other operation. This is done so that the scene can be rendered as if it happened in real time and the simulation does not run ahead.
 
 It can be useful to run the simulation as fast as possible to collect lots of data. In this case, the simulator can be run without graphics. This has to be specified in the constructor of the simulator, so it would not create a window. The simulation is simplified by a lot, because there is no need to handle any mocap objects, calculate frequencies, render the scene, record video, etc.
+
+Data can be collected in the infinite loop of the simulation, by calling the appropriate methods on the vehicle instances.
