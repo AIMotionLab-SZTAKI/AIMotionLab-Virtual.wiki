@@ -22,7 +22,7 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 * implementing the render method
 * implementing methods for video capture
 * connecting to Optitrack
-* implementing methods for acquiring MovingObject and MocapObject instances
+* implementing methods for acquiring MovingObject and MocapObject instances using the received parser functions
 
 ```ActiveSimulator``` is responsible for
 * parsing the MJCF model for MovingObject and MocapObject instances
@@ -85,4 +85,11 @@ The simulator can connect to the stream at initialization, or at any later time 
 
 ## Simulation without graphics
 
-Most of the time, the simulation is slowed down on purpose to provide real time graphics. So whenever the physics update is carried out faster than the physics simulation time step, the program pauses for the difference of the two. 
+There are three kinds of time steps used for simulation:
+* **timestep**: The integrator timestep. This can be set in the XML file like so: ```<option timestep="0.001"/>```. It's called ```sim_step``` in the simulator class.
+* **control step**: How frequently new control is computed for the vehicles. This can be set in the constructor of the simulator. It should be an integer multiple of timestep. If timestep is 0.001 and control step is 0.01, the physics is stepped 10 times between control calculations, so the vehicles go for 10 timesteps with the same control.
+* **graphics step**: How frequently the scene is rendered. This should be an integer multiple of control step. MuJoCo limits the render frequency to 60 Hz, so graphics step should be greater than $\frac{1}{60}$.
+
+Most of the time, the simulation is slowed down on purpose to provide real time graphics. So whenever simulation time is faster than real time, the simulation is delayed by the difference of the two. Syncing to wall clock is carried out at every control step. For example, if timestep is 0.001s and control step is 0.01s, and it takes 0.0033s to step the simulation 10 times and calculate new control, then the simulation is delayed for 0.0067s before any other operation. This is done so that the scene can be rendered as if it happened in real time and the simulation does not run ahead.
+
+It can be useful to run the simulation as fast as possible to collect lots of data. In this case, the simulator can be run without graphics. This has to be specified in the constructor of the simulator, so it would not create a window. The simulation is simplified by a lot, because there is no need to handle any mocap objects, calculate frequencies, render the scene, record video, etc.
