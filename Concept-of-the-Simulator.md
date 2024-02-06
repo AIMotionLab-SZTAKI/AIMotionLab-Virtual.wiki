@@ -95,3 +95,7 @@ Most of the time, the simulation is slowed down on purpose to provide real time 
 It can be useful to run the simulation as fast as possible to collect lots of data. In this case, the simulator can be run without graphics. This has to be specified in the constructor of the simulator, so it would not create a window. The simulation is simplified by a lot, because there is no need to handle any mocap objects, calculate frequencies, render the scene, record video, etc.
 
 Data can be collected in the infinite loop of the simulation, by calling the appropriate methods on the vehicle instances.
+
+## Pausing the simulation
+
+Sometimes, it can be useful to pause the simulation in such a way, that the scene does not freeze, so the user can move around with the cameras to visually check the state of the simulation. For this, the scene has to be rendered the same way, but the new state does not have to be calculated, i.e. the ```mujoco.mj_step()``` function does not have to be called. This way, the scene keeps being rendered with the same simulation state, while the cameras can still be moved. The problem with pausing the infinite loop is that the entire window freezes and becomes unresponsive.
