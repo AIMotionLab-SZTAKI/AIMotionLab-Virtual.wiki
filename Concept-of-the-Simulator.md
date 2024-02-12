@@ -10,7 +10,7 @@ Tasks of the simulator:
 * Ability to pause the simulation
 
 
-## Display and ActiveSimulator classes
+# Display and ActiveSimulator classes
 
 The ```Display``` class is the base class for ```ActiveSimulator```.
 
@@ -36,7 +36,7 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 * pausing and unpausing the simulation
 
 
-## Managing the MuJoCo and GLFW libraries
+# Managing the MuJoCo and GLFW libraries
 
 When a simulator instance is created, it initializes a **GLFW** window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide the user with abilities such as navigation within the scene, setting the name of mocap objects to their corresponding name in Motive, pausing and unpausing the simulation.
 
@@ -67,7 +67,7 @@ joint_sixdof_qpos = data.joint("joint_sixdof").qpos
 
 Here, ```joint_sixdof_qpos``` will be a numpy array of 7 elements: 3 for the position and 4 for the quaternion.
 
-## Handling simulated objects (MovingObject) and mocap objects (MocapObject)
+# Handling simulated objects (MovingObject) and mocap objects (MocapObject)
 
 When the MJCF model is loaded, the simulator parses it with the parser functions received in the constructor. The purpose of this is to create a corresponding Python object to every object of interest in the MJCF model. At the end of the parsing process, the simulator will have a list of ```MovingObject```'s and a list of ```MocapObject```'s. The simulator then goes through the list of ```MovingObject```'s at every update call, and calls ```update``` on each ```MovingObject```. This is when new control can be calculated for the given vehicle. At every update call, the simulator also updates any ```MocapObject``` instances in its list that received new position from the motion capture system.
 
@@ -77,7 +77,7 @@ When implementing a Python class for an object, a few things need to be kept in 
 * The evaluation of its trajectory and control needs to be implemented in its update method. It is recommended to create separate classes for the trajectory and the controller, and assign an instance of them to the instance of the given object.
 * The sensors, actuators and any other useful property of the object should be referenced in the constructor of the corresponding python class, to enable use of them later
 
-## Connecting to the motion capture system
+# Connecting to the motion capture system
 
 Most motion capture systems are able to stream positions at a high frequency. The Optitrack system can stream at 120Hz. To connect to the system, the ```motioncapture``` Python package is used. The package provides a class called ```MotionCaptureOptitrack``` that can connect to the Motive stream and request position data of the tracked objects. If the stream is not available, unfortunately, the simulator freezes and needs to be restarted. Otherwise, since the data is streamed at 120Hz and most simulations are run at 100Hz control frequency, updating the mocap objects during simulation does not cause any jams.
 
@@ -96,6 +96,6 @@ It can be useful to run the simulation as fast as possible to collect lots of da
 
 Data can be collected in the infinite loop of the simulation, by calling the appropriate methods on the vehicle instances.
 
-## Pausing the simulation
+# Pausing the simulation
 
 Sometimes, it can be useful to pause the simulation in such a way, that the scene does not freeze, so the user can move around with the cameras to visually check the state of the simulation. For this, the scene has to be rendered the same way, but the new state does not have to be calculated, i.e. the ```mujoco.mj_step()``` function does not have to be called. This way, the scene keeps being rendered with the same simulation state, while the cameras can still be moved. The problem with pausing the infinite loop is that the entire window freezes and becomes unresponsive.
