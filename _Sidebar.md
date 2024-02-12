@@ -1,4 +1,4 @@
-[[Mujoco-Simulator Documentation|Home]]
+[[AIMotionLab-Virtual Documentation|Home]]
   * [[Overview|Overview]]
   * [[Generating XML Models|Generating MuJoCo models as XML]]
   * [[Concept of the Simulator|Concept of the Simulator]]
