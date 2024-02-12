@@ -44,7 +44,7 @@ The **MuJoCo** library is basically initialized by loading the specified MJCF mo
 
 Once everything has been initialized, the physics engine can be stepped by the ActiveSimulator class by calling one of its ```update``` methods. In the ```update``` method, the cameras, the mocap- and simulated vehicles and the physics get updated in the correct order.
 
-### The MuJoCo data structures
+## The MuJoCo data structures
 
 The MjModel is the data structure holding the MuJoCo model while the MjData holds the current state of the simulation. They are both big C structs that contain arrays for the information stored in them. In the python API these arrays are 1D numpy arrays with the data placed in them sequentially. For example, if there is one free joint and one hinge joint in the entire model and the free joint is included first, the data.qpos array will look like below
 
