@@ -62,4 +62,4 @@ Now, the update method of the vehicle is extended so that it can handle multiple
 
 # Dynamic Trajectory
 
-In real life, the trajectories are calculated on a separate computer
+In real life, the trajectories are calculated on a separate computer. To be continued...
