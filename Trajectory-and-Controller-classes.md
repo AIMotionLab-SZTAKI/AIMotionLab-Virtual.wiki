@@ -40,6 +40,8 @@ def get_controller_index(state, setpoint, time, i):
 drone.set_update_controller_type_method(get_controller_index)
 ```
 
+The function can be more complex, and also take into account the state and the setpoint of the vehicle. This is just a simple example to demonstrate the concept of how to use multiple controllers.
+
 The drone stores a reference to the function ```get_controller_index()``` in the ```Drone.update_controller_type_function``` variable. This function can be called in the update of the drone like this:
 
 ```python
@@ -55,3 +57,9 @@ The drone stores a reference to the function ```get_controller_index()``` in the
 
         self.set_ctrl(control)
 ```
+
+Now, the update method of the vehicle is extended so that it can handle multiple controllers.
+
+# Dynamic Trajectory
+
+In real life, the trajectories are calculated on a separate computer
