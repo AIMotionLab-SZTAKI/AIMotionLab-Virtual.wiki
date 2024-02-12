@@ -40,3 +40,18 @@ def get_controller_index(state, setpoint, time, i):
 drone.set_update_controller_type_method(get_controller_index)
 ```
 
+The drone stores a reference to the function ```get_controller_index()``` in the ```Drone.update_controller_type_function``` variable. This function can be called in the update of the drone like this:
+
+```python
+    def update(self, i, control_step):
+
+        setpoint = self.trajectory.evaluate(self.state, i, control_step)
+
+        controller_index = self.update_controller_type_function(self.state, setpoint, time, i)
+        self.controller = self.controllers[controller_index]
+
+        time = i * control_step
+        control = self.controller.compute_control(self.state, setpoint, time)
+
+        self.set_ctrl(control)
+```
