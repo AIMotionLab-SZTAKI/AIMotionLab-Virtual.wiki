@@ -1,6 +1,6 @@
 In this page, the concept of trajectory and controller of the vehicles will be discussed.
 
-As mentioned earlier, the simulator only knows that the simulated vehicles have an ```update()``` method which has to be called at every control step. In this method, the developer can put basically anything, but it is recommended to use two separate classes for the vehicle's trajectory and controller.
+As mentioned earlier, the simulator only knows that the simulated vehicles have an ```update()``` method which has to be called at every control step. In this method, the developer can put basically anything, but it is recommended to use two separate classes for the vehicle's trajectory and controller. It is assumed that the trajectory class has a method called ```evaluate``` and the controller class has one called ```compute_control``` but they can be constructed in any other way that makes sense.
 
 Conceptually, the update method of the vehicles is the following:
 
@@ -62,4 +62,6 @@ Now, the update method of the vehicle is extended so that it can handle multiple
 
 # Dynamic Trajectory
 
-In real life, the trajectories are calculated on a separate computer. To be continued...
+In real life, the trajectories are calculated on a separate computer and are sent to the vehicles from the Skybrush server. To copy this behavior, the simulation has to be able to connect to the server to receive trajectories for certain vehicles. The communication must happen on a different thread from the simulation so that they would not block each other.
+
+The architecture is the following: a new class is needed for the vehicles' trajectory that stores, decodes and evaluates the current trajectory data (which will be called ```RemoteTrajectory```); and a new class is needed that starts a separate thread, handles the communication with the server, and updates the data in the individual vehicles' trajectory object (which will be called ```TrajectoryDistributor```).
