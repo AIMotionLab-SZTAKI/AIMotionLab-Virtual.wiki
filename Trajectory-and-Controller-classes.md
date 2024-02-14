@@ -64,4 +64,14 @@ Now, the update method of the vehicle is extended so that it can handle multiple
 
 In real life, the trajectories are calculated on a separate computer and are sent to the vehicles from the Skybrush server. To copy this behavior, the simulation has to be able to connect to the server to receive trajectories for certain vehicles. The communication must happen on a different thread from the simulation so that they would not block each other.
 
-The architecture is the following: a new class is needed for the vehicles' trajectory that stores, decodes and evaluates the current trajectory data (which will be called ```RemoteTrajectory```); and a new class is needed that starts a separate thread, handles the communication with the server, and updates the data in the individual vehicles' trajectory object (which will be called ```TrajectoryDistributor```).
+The architecture is the following: a class is needed for the vehicles' trajectory that stores, decodes and evaluates the current trajectory data (which will later be called ```RemoteTrajectory```); and a class is needed that starts a separate thread, handles the communication with the server, and updates the data in the individual vehicles' trajectory object (which will later be called ```TrajectoryDistributor```).
+
+The steps of a simulation with dynamic trajectories:
+
+```
+1. Generate the XML file with the required vehicles.
+2. Initialize the simulator with the generated model.
+3. Grab the vehicles from the simulator and assign them a RemoteTrajectory object and a controller.
+4. Create a TrajectoryDistributor instance with the list of vehicles acquired from the simulator, use it to connect to the server and start the background thread if the connection was successful. Meanwhile, the server should already be running.
+5. Carry out the simulation by updating the simulator repeatedly in an infinite loop.
+```
