@@ -71,7 +71,11 @@ The steps of a simulation with dynamic trajectories:
 ```
 1. Generate the XML file with the required vehicles.
 2. Initialize the simulator with the generated model.
-3. Grab the vehicles from the simulator and assign them a RemoteTrajectory object and a controller.
-4. Create a TrajectoryDistributor instance with the list of vehicles acquired from the simulator, use it to connect to the server and start the background thread if the connection was successful. Meanwhile, the server should already be running.
+3. Grab the vehicles from the simulator and assign them
+   a RemoteTrajectory object and a controller.
+4. Create a TrajectoryDistributor instance with the list
+   of vehicles acquired from the simulator,
+   use it to connect to the server and start the background thread
+   if the connection was successful. Meanwhile, the server should already be running.
 5. Carry out the simulation by updating the simulator repeatedly in an infinite loop.
 ```
