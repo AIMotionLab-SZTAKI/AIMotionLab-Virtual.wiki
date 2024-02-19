@@ -21,3 +21,7 @@ To visualize the space that the radars "see", 3D shapes like the following are g
 
 To achieve this, a 2D teardrop shape is rotated by 360° about the vertical axis and an stl file is generated from the resulting vertices. [[This page|Radar field]] documents the steps of the 3D model generation.
 
+When a model is created, the user can add multiple radars to it. SceneXmlGenerator implements the functionality to add radars to a model. The collision for radars is turned off, so that drones can pass through them. The code that checks whether a drone is inside the radar field has to be put in the infinite loop of the simulator, because it is not the simulator's responsibility. A Radar class has been written that takes care of all this, so the user  only has to call methods on this class.
+
+
+
