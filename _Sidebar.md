@@ -12,4 +12,5 @@
   * [[Vehicle Descriptions|Vehicle Descriptions]]
   * [[Naming Convention & Parser Functions|Naming Convention & Parser Functions]]
   * [[Creating the Model of a Vehicle|Modeling In MuJoCo]]
+  * [[Terrain Model with Radars|Terrain Model with Radars]]
   * [[Code Reference|Code Reference]]
