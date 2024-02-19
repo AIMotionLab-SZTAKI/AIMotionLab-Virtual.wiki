@@ -25,7 +25,7 @@ Finally, the teardrop shape is rotated about the vertical axis by 360° to get t
 
 ![radar_field3D](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/2de3c619-6baf-4072-a99e-1ba0f11d8448)
 
-This is done by the aiml_virtual.util.mujoco_helper.create_radar_field_stl function.
+This is done by the ```aiml_virtual.util.mujoco_helper.create_radar_field_stl``` function.
 
 
 The teardrop shape can also be tilted before the rotation to imitate the lobe of a real radar:
