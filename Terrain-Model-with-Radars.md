@@ -6,7 +6,7 @@ MuJoCo provides tools to handle terrain models in height field format. A height 
 
 ![hfield_and_texture](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/8765f896-8d32-41c0-83dc-c0d879e83255)
 
-This model was generated using a program called [World Machine](https://www.world-machine.com/) by following this [tutorial](https://www.world-machine.com/content/index/how/WMFeature1.mp4). The project file can be found on nextcloud [here](https://nextcloud.sztaki.hu/f/1329391).
+This model was generated using a program called [World Machine](https://www.world-machine.com/) by following [this tutorial](https://www.world-machine.com/content/index/how/WMFeature1.mp4). The project file can be found on nextcloud [here](https://nextcloud.sztaki.hu/f/1329391).
 
 In the MuJoCo environment, it looks like this:
 
