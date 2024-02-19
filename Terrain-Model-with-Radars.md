@@ -1,0 +1,9 @@
+This page discusses how to put together a scenario in which a drone avoids radars placed on mountains.
+
+# The model of the mountain terrain
+
+MuJoCo provides tools to handle terrain models in height field format. A height field is a rectangular grid of elevation data loaded from either PNG or binary files. The compiler normalizes the data to the range [0-1]. The actual spatial extent of the height field is then determined by the size parameters of the referencing geom in which the height field is loaded. To make the model realistic, a texture of the same rectangular shape can be placed on the height field. An example of a height field and its texture can be seen below:
+
+![hfield_and_texture](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/8765f896-8d32-41c0-83dc-c0d879e83255)
+
+This model was generated using a program called [World Machine](https://www.world-machine.com/) by following this [tutorial](https://www.world-machine.com/content/index/how/WMFeature1.mp4)
