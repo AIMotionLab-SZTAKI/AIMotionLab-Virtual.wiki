@@ -26,6 +26,8 @@ When a model is created, the user can add multiple radars to it. SceneXmlGenerat
 
 ## How to check if the radar can see a point in space
 
+For this, it needs to be determined whether the 3D point is inside the surface of the 3D donut shape.
+
 If the 2D teardrop shape is **not tilted** before the 360° rotation, just calculate the distance *d* on the x-y plane between the center of the radar and the point. Then if *d > 2a*, the point is outside of the radar field:
 
 ![dtoogreat](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/168149b6-babe-45a3-8a5a-868fb8130a02)
