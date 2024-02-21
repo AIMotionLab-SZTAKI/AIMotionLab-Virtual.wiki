@@ -73,7 +73,7 @@ Steps:
 6. Run the simulator
 ```
 
-The ```Radar``` class differs from other MuJoCo object classes (like ```Drone```) in that it is not a ```MovingObject``` nor a ```MocapObject```, therefore, the simulator cannot parse it automatically. The user has to do it by calling the parse method on the Radar instances. This way the Radar instances can store a reference to their data. This will be useful when a radar will be mounted on an airplane, and the radar field has to move with the plane. The position of the Radar instance can just be updated in the MuJoCo model based on the position of the airplane.
+The ```Radar``` class differs from other MuJoCo object classes (like ```Drone```) in that it is not a ```MovingObject``` nor a ```MocapObject```, therefore, the simulator cannot parse it automatically. The user has to do it by calling the parse method on the Radar instances. This way the Radar instances can store a reference to their data. This will be useful when a radar will be mounted on an airplane, and the radar field has to move with the plane. The position of the Radar instance can just be updated in the MuJoCo data structure based on the position of the airplane.
 
 ```python
 import os
