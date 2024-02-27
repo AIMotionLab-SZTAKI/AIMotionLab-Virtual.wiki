@@ -15,9 +15,10 @@ In the MuJoCo environment, it looks like this:
 
 # The radar model
 
-To visualize the space that the radars "can see", 3D shapes like the following are generated:
+The goal is to create a radar model such as this:
 
-![radar](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/2382c0df-8fd5-41f8-874b-1ee6af8df067)
+![radar_goal](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/755ac92f-1794-4edf-ad9b-e5a5aa0d5aa2)
+
 
 The radar lobe is approximated by a teardrop shape.
 To create the 3D model, a 2D teardrop shape is rotated by 360° about the vertical axis where every rotation is saved and an stl file is generated from the resulting vertices. [[This page|Radar field]] documents the steps of the 3D model generation.
