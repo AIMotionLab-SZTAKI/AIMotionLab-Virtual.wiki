@@ -37,7 +37,7 @@ Otherwise, substitute *d* for *x* in the equation of the curve:
 
 $$z_{lim} = a \cdot sin\left(cos^{-1}\left(\frac{a - d}{a}\right)\right) \cdot \left(sin\left(\frac{cos^{-1}\left(\frac{a - d}{a}\right)}{2}\right)\right)^n$$
 
-And check if the third coordinate of the point is within $\pm z_{lim}$ of the center of the radar.
+And check if the third coordinate of the point is within $\pm z_{lim}$ from the center of the radar.
 
 ![point_inside](https://github.com/AIMotionLab-SZTAKI/AIMotionLab-Virtual/assets/8826953/d087a244-4a57-48b1-b5d3-8d373088fbb3)
 
