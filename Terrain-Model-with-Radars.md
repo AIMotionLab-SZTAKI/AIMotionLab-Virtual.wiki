@@ -147,6 +147,21 @@ Since the trajectory planner runs independently of the simulator, a configuratio
 2. The highest point of the mountain.
 3. The filename of the height map that contains the mountain model.
 4. The list of the target points among which the drones have to move.
-5. The list of drone parameters where each element contains the size of the drone, an index that specifies its starting position from the target point list and the radius of its safe sphere. The center of the safe sphere is bound to the target position of the drone's setpoint. The drone should follow the trajectory such that it always stays inside the safe sphere.
-6. The list of the parameters of the radars. Each element contains the *position*, *a*, *exp*, *height_scale* and *tilt* of an individual radar.
+5. The list of drone parameters where each element contains the size of the drone, an index that specifies
+its starting position from the target point list and the radius of its safe sphere. The center of the
+safe sphere is bound to the target position of the drone's setpoint. The drone should follow the trajectory
+such that it always stays inside the safe sphere.
+6. The list of the parameters of the radars. Each element contains the *position*, *a*, *exp*, *height_scale*
+and *tilt* of an individual radar.
+```
+
+An example configuration file with 1 drone and 3 radars:
+
+```
+x: 5000 y: 5000 z: 1500 # simulation volume size
+maxh: 1000 # highest point of the mountain
+world0.png # height map name
+[[-250 2325 224] [2250 -2250 108]] # target point list
+[[[1. 1. 1.] [1] [10]]] # drone sizes, positions, safe sphere radiuses
+[[[-2250 2250 1000] [1000] [1.5] [1.] [-0.3]] [[1000 1900 800] [1000] [2.5] [1.] [0.]] [[-1800 -1900 360] [750] [2.5] [1.] [0.0]]] # parameters of the radars: position, a, exp, height_scale, tilt
 ```
