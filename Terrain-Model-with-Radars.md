@@ -165,3 +165,7 @@ world0.png
 [[[1. 1. 1.] [1] [10]]]
 [[[-2250 2250 1000] [1000] [1.5] [1.] [-0.3]] [[1000 1900 800] [1000] [2.5] [1.] [0.]] [[-1800 -1900 360] [750] [2.5] [1.] [0.0]]]
 ```
+
+In the framework, a class has been created that is responsible for loading the configuration file and creating the necessary objects described in the file. The class is located in ```aiml_virtual/scenario/radar_scenario.py``` and is called *RadarScenario*.
+
+To load the file, call the static method ```parse_config_file``` on the class that returns an instance of the class in which the necessary information has already been loaded. After this, the MuJoCo XML file can be generated that contains the terrain, the radars and the drones by calling the generate_xml method.
