@@ -136,3 +136,17 @@ while not simulator.should_close():
 
 simulator.close()
 ```
+
+
+# Configuration file that describes a radar world scenario
+
+Since the trajectory planner runs independently of the simulator, a configuration file is needed that describes the scenario. Both the trajectory planner and the simulator can load this file and behave accordingly. In the file, the following information is needed:
+
+```
+1. The simulation volume size.
+2. The highest point of the mountain.
+3. The filename of the height map that contains the mountain model.
+4. The list of the target points among which the drones have to move.
+5. The list of drone parameters where each element contains the size of the drone, an index that specifies its starting position from the target point list and the radius of its safe sphere. The center of the safe sphere is bound to the target position of the drone's setpoint. The drone should follow the trajectory such that it always stays inside the safe sphere.
+6. The list of the parameters of the radars. Each element contains the *position*, *a*, *exp*, *height_scale* and *tilt* of an individual radar.
+```
