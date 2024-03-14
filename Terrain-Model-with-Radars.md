@@ -174,6 +174,7 @@ To load the file, call the static method ```parse_config_file``` on the class th
 Example script to parse the config file:
 
 ```python
+import os
 from aiml_virtual.scenario import RadarScenario
 
 # can set the resolution of the radars beforehand
