@@ -168,4 +168,28 @@ world0.png
 
 In the framework, a class has been created that is responsible for loading the configuration file and creating the necessary objects described in the file. The class is located in ```aiml_virtual/scenario/radar_scenario.py``` and is called *RadarScenario*.
 
-To load the file, call the static method ```parse_config_file``` on the class that returns an instance of the class in which the necessary information has already been loaded. After this, the MuJoCo XML file can be generated that contains the terrain, the radars and the drones by calling the generate_xml method.
+To load the file, call the static method ```parse_config_file``` on the class that returns an instance of the class in which the necessary information has already been loaded. After this, the MuJoCo XML file can be generated that contains the terrain, the radars and the drones by calling the ```generate_xml method```. The stl resolution of the radars is not contained in the config file, so it is stored in static variables in the *RadarScenario* class, and can be changed **before** the parse method is called. If it is changed after the file has been parsed, it has no effect on the generated scene.
+
+
+Example script to parse the config file:
+
+```python
+from aiml_virtual.scenario import RadarScenario
+
+# can set the resolution of the radars beforehand
+RadarScenario.radar_stl_resolution = 50
+RadarScenario.radar_stl_rot_resolution = 60
+
+abs_path = os.path.dirname(os.path.abspath(__file__))
+
+filename = os.path.join(abs_path, "..", "radar_scenario.config")
+radar_scenario = RadarScenario.parse_config_file(filename)
+
+abs_path = os.path.dirname(os.path.abspath(__file__))
+xml_path = os.path.join(abs_path, "..", "xml_models")
+xml_base_file_name = "scene_base_terrain.xml"
+
+xml_filename, drone_names = radar_scenario.generate_xml(xml_base_file_name, xml_path)
+```
+
+The ```generate_xml``` method returns the full filepath to the generated XML file, and the list of drone names in the XML.
