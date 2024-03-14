@@ -155,6 +155,7 @@ such that it always stays inside the safe sphere.
 and *tilt* of an individual radar.
 ```
 
+Each category has to be in one line. The lists should be in box brackets.
 An example configuration file with 1 drone and 3 radars:
 
 ```
