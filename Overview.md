@@ -23,7 +23,7 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 ### 1. Types of objects in the simulation
 
-* **Background objects**: These objects do not have corresponding python classes because they don't have to be or cannot be manipulated by a script and no information about them needs to be collected during simulation. They can be static objects, like floor, walls, etc. or they can be free objects like a something falling from the sky.
+* **Background objects**: These can be static objects, like floor, walls, etc. or they can be free objects like a something falling from the sky. They do not have corresponding python classes because they don't have to be or cannot be manipulated by a script and no information about them needs to be collected during simulation. 
 * **Moving objects** with degrees of freedom: like a payload, drones, cars. The corresponding python classes are child classes of MovingObject base class. The reason for python classes is to be able to read and modify parameters, properties and other data of these objects during simulation (such as the mass or position of a payload or control input of a drone). These objects can be controlled or uncontrolled which is determined by whether they have actuators or not. Therefore, their update method needs to be written accordingly.
 * **Mocap objects**: motion capture objects that take part in the collisions but do not take part in the simulation in any other way, and their position is updated based on a motion capture system. The corresponding python classes are subclasses of MocapObject.
 
