@@ -160,7 +160,7 @@ drone0_controllers = [drone0_controller]
 drone0.set_trajectory(drone0_trajectory)
 drone0.set_controllers(drone0_controllers)
 
-# -------------------------------- 3. ---------------------------------
+# -------------------------------- 4. ---------------------------------
 while not simulator.should_close():
     simulator.update()
 
