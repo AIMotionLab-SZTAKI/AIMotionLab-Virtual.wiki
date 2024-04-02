@@ -1,6 +1,6 @@
 [[AIMotionLab-Virtual Documentation|Home]]
   * [[Overview|Overview]]
-  * [[Generating XML Models|Generating MuJoCo models as XML]]
+  * [[Generating MuJoCo XML Models|Generating MuJoCo XML Models]]
   * [[Concept of the Simulator|Concept of the Simulator]]
   * [[Trajectory and Controller Classes|Trajectory and Controller Classes]]
   * [[Tutorials|Tutorials]]
