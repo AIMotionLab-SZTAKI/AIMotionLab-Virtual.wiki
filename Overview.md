@@ -62,6 +62,9 @@ Depending on what motion capture system is used, and how fast the data is stream
 
 ## General steps of simulations
 
+Rather than the concept of the simulator, these are the steps of a simulation in practice.
+
+
 1. **Scene construction**: the scene is defined in one or more XML files. These files have to contain definitions of the objects that need to take part in the simulation because once the model is loaded, new objects cannot be added programmatically. Elements that may be needed to define objects:
    * Meshes, textures, materials that can define what objects look like
    * Bodies that contain geoms, joints, other bodies, sites and definitions of inertia and mass
