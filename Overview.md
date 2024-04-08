@@ -76,7 +76,7 @@ A scene can be constructed by hand which is not recommended, or by the [[SceneXm
 
 2. **Loading the model**: the model can be loaded by the [[ActiveSimulator|Active Simulator Tutorial]] class that calls the mujoco.MjModel.from_xml_path() to obtain the mjModel. On initialization, the class calls the list of object parser functions that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Naming Convention & Parser Functions]], they create a list of corresponding Python objects and return this list. The ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method.
 
-3. Creating and assigning controllers and trajectories to vehicles.
+3. Creating and assigning **controllers and trajectories** to vehicles.
 
 4. **Running the simulation**: After the ActiveSimulator loaded and parsed the mjModel, its update method needs to be called repeatedly in an infinite loop to carry out the simulation. This method fetches data from the Optitrack motioncapture system, updates the position of mocap objects, steps the physics engine, renders the graphics and saves the rendered frames in a list if video recording is on.
 
