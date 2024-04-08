@@ -120,10 +120,11 @@ The class has a threading.Lock object to make it thread safe. Whenever the traje
 
 ```
 1. initialize the scenario with the required buildings and vehicles
-2. create controllers for the vehicles
-3. create a RemoteTrajectory object for each required vehicle
-4. initialize the TrajectoryDistributor object with the list of vehicles acquired from the simulator object
-5. run the simulator
+2. create a simulator instance with the scenario
+3. create controllers for the vehicles
+4. create a RemoteTrajectory object for each required vehicle
+5. initialize the TrajectoryDistributor object with the list of vehicles acquired from the simulator object
+6. run the simulator
 ```
 
 In the following example, the TrajectoryDistributor class is operated in skyc_play_mode = True. It is assumed that in the skyc_save_directory, there is a latest_skyc_filename.txt file which contains the path and filename of the SKYC file that needs to be loaded. For example:
@@ -148,11 +149,13 @@ xml_path = os.path.join(abs_path, "..", "xml_models")
 xmlBaseFileName = "scene_base.xml"
 save_filename = "built_scene.xml"
 
+# -------------------------------- 1. ---------------------------------
 scene = SceneXmlGenerator(xmlBaseFileName)
 
 drone0_name = scene.add_drone("0 0 0", "1 0 0 0", RED, DRONE_TYPES.CRAZYFLIE)
 scene.save_xml(os.path.join(xml_path, save_filename))
 
+# -------------------------------- 2. ---------------------------------
 virt_parsers = [parseMovingObjects]
 mocap_parsers = [parseMocapObjects]
 
@@ -163,16 +166,20 @@ simulator = ActiveSimulator(xml_filename, None, control_step, graphics_step, vir
 
 drone0 = simulator.get_MovingObject_by_name_in_xml(drone0_name)
 
+# -------------------------------- 3-4. ---------------------------------
 trajectory0 = RemoteDroneTrajectory(can_execute=False, init_pos="0 0 0")
 controller0 = GeomControl(drone0.mass, drone0.inertia, simulator.gravity)
 
 drone0.set_trajectory(trajectory0)
 drone0.set_controllers([controller0])
 
+# -------------------------------- 5. ---------------------------------
 td = TrajectoryDistributor(simulator.get_all_MovingObjects(), os.path.join(abs_path, ".."), True)
 if td.connect("192.168.2.77", 6002):
     td.start_background_thread()
 
+
+# -------------------------------- 6. ---------------------------------
 while not simulator.glfw_window_should_close():
 
     simulator.update()
