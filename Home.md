@@ -2,7 +2,7 @@ Welcome to the AIMotionLab-Virtual simulator documentation.
 
   * [[Overview|Overview]]
   * [[Generating MuJoCo XML Models|Generating MuJoCo XML Models]]
-  * [[Concept of the Simulator|Concept of the Simulator]]
+  * [[Display and ActiveSimulator Classes|Display and ActiveSimulator Classes]]
   * [[Trajectory and Controller Classes|Trajectory and Controller Classes]]
   * [[Tutorials|Tutorials]]
     * [[SceneXmlGenerator|Scene Xml Generator Tutorial]]
