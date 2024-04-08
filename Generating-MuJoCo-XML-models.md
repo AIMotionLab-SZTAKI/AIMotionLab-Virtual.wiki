@@ -4,7 +4,7 @@ Three main sections of this page:
 
 [EXAMPLE #1: Creating the model of the Fleet1Tenth car by hand](#creating-the-model-of-the-fleet1tenth-car-by-hand): Walks you through some very simple general examples on how to create valid MuJoCo models, and a more complex example that shows how to build a model for the Fleet1Tenth car.
 
-[EXAMPLE #2: Creating a random actuated MovingObject](#creating-a-random-actuated-movingobject): demonstrates how to build a simple actuated vehicle from zero, with a corresponding Python class.
+[EXAMPLE #2: Creating the model of a random actuated MovingObject](#creating-the-model-of-a-random-actuated-movingobject): demonstrates how to build a simple actuated vehicle from zero, with a corresponding Python class.
 
 [SceneXmlGenerator Tutorial](#scenexmlgenerator-tutorial): A tutorial on how to use the SceneXmlGenerator class.
 
