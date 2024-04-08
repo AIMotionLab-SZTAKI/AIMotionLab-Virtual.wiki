@@ -5,7 +5,7 @@
   * [[Trajectory and Controller Classes|Trajectory and Controller Classes]]
   * [[How to create a new type of object|Creating a new controlled object type]]
   * [[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]
-  * [[Vehicle Descriptions|Vehicle Descriptions]]
+  * [[Predefined Vehicle Models|Predefined Vehicle Models]]
   * [[Naming Convention & Parser Functions|Naming Convention & Parser Functions]]
   * [[Modeling In MuJoCo|Modeling In MuJoCo]]
   * [[Terrain Model with Radars|Terrain Model with Radars]]
