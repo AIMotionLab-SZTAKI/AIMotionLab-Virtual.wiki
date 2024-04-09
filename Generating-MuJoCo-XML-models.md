@@ -1,4 +1,6 @@
-Three main sections of this page:
+The main sections of this page:
+
+[MuJoCo XML basics](#mujoco-xml-basics)
 
 [Organizing the XML generator code into a class](#Organizing-the-XML-generator-code-into-a-class): Gives an overview on how the xml.etree.ElementTree package works, and how to create a class that allows easy XML file generation with MuJoCo specific examples.
 
@@ -8,6 +10,107 @@ Three main sections of this page:
 
 [SceneXmlGenerator Tutorial](#scenexmlgenerator-tutorial): A tutorial on how to use the SceneXmlGenerator class.
 
+# MuJoCo XML basics
+
+There's also a great introductory level Python tutorial [here](https://colab.research.google.com/github/deepmind/mujoco/blob/main/python/tutorial.ipynb).
+
+## Building a simple scene with some objects
+### Two boxes in a scene
+```xml
+<mujoco model="Example">
+
+  <compiler angle="radian"/>
+  <visual>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .1 .1" rgb2=".2 .2 .2"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".05"/>
+  </asset>
+
+  <worldbody>
+    <geom size="20 20 .05" type="plane" material="grid" condim="3"/>
+
+    <light dir="0 -0.3 -1" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="1 1 15" cutoff="70"/>
+    <light dir="-.2 1 -.4" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="2 -5 6" cutoff="70"/>
+    
+    <geom name="redBox" type="box" size="0.5 0.5 0.5" pos="1 1 1" rgba="0.9 0.1 0.1 1.0" euler="0.78 0 0.78" />l
+    <geom name="blueBox" type="box" size="0.5 0.3 0.5" pos="1 -1.5 1" rgba="0.1 0.1 0.9 1.0" />
+
+  </worldbody>
+
+</mujoco>
+```
+
+The scene defined in the XML above contains a plane with the checkerboard pattern, two light sources, a skybox, and two boxes (3D rectangular shapes). The worldbody is the toplevel layer of the kinematic tree. It corresponds to the origin of the world frame, within which the rest of the kinematic tree is defined.
+
+To see what it looks like, copy-paste the code into a text editor and save it as an .xml file. Run the script: scripts/load_and_display_scene.py. Press 'l' on the keyboard, and when the pop-up window appears, navigate to the xml file you just saved and open it. If everything goes well, this should appear in the window:
+
+
+![Screenshot 2023-05-12 115020](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4e960e19-8815-452a-8294-0be33f9619e0)
+
+As can be seen, the red box is rotated and the blue one is aligned with the world coordinate system because the blue box does not have a rotation specified, and all unspecified attributes have a default value (0, 0, 0 in this case). The true size of the boxes is twice the values specified in the xml as those are half the side lengths.
+A 3D object is defined as a geom. It can be one of MuJoCo's built in shapes like box, sphere, cylinder, etc., or it can be a triangle mesh in *.stl or *.obj format. If a geom is defined straight in the worldbody elemet, it is a static object. Therefore, geoms are usually not used by themselves, but are attached to a body element, so that they can move around, have joints etc. For a body to be able to move, it needs to have at least one joint. The joint types are: free, ball, slide and hinge.
+
+A **free joint** gives a body 6 degrees of freedom (it makes the object float). This joint type is only allowed in bodies that are direct children of the worldbody. The **ball** type creates a ball joint with three rotational degrees of freedom. The rotation is represented as a unit quaternion. The **slide** type creates a sliding or prismatic joint with one translational degree of freedom. The **hinge** type creates a hinge joint with one rotational degree of freedom. The rotation takes place around a specified axis through a specified position. This is the most common type of joint and is therefore the default. Most models contain only hinge and free joints.
+
+### A body element that has a joint
+
+```xml
+<mujoco model="Example">
+
+  <compiler angle="radian"/>
+  <visual>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .1 .1" rgb2=".2 .2 .2"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".05"/>
+  </asset>
+
+  <worldbody>
+    <geom size="20 20 .05" type="plane" material="grid" condim="3"/>
+
+    <light dir="0 -0.3 -1" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="1 1 15" cutoff="70"/>
+    <light dir="-.2 1 -.4" diffuse=".9 .9 .9" specular="0.6 0.9 0.6" pos="2 -5 6" cutoff="70"/>
+    
+    <body name="pendulum" pos="0.0 0.0 1.2">
+      <geom name="blueBox" type="box" size="0.5 0.3 0.5" pos="0 0 0" rgba="0.1 0.1 0.9 1.0" />
+      <body pos="0.55 0.5 0.0">
+        <geom name="arm" type="box" size="0.05 0.5 0.05" rgba="0.6 0.0 0.6 1.0" />
+        <joint name="arm" type="hinge" axis="1 0 0" pos="0.0 -0.5 0.0" />
+      </body>
+    </body>
+
+  </worldbody>
+
+</mujoco>
+```
+
+If this xml is compiled and displayed, this should be seen:
+
+![joint](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/3fc6237b-2c71-4951-8dac-f5f2b5cf7eb2)
+
+The blue box geom is now part of the body element called pendulum. Inside it, there's another body element that contains a geom and a joint called arm. The joint is placed at one of the endpoints of the magenta geom. Therefore, the arm starts a pendulum motion due to gravity. The joint is a hinge type that can rotate about the x axis.
+
+
+### Including another MJCF model
+Multiple XML files can be used to build a single MJCF model. An XML file can be included in another by the following syntax:
+
+```xml
+<include file="scene_base.xml" />
+```
+
+This way, all the materials, textures, meshes, objects and other elements that can be reused can be stored in a separate file.
+In the case of this project, there is a base XML file (xml_models/scene.xml) that contains the AIMotionLab 3D model and a number of meshes, textures and materials. This file can be included in all the other generated XML files and it usually is.
+
+It contains the following objects:
+
+![tut01](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/2106bb99-04da-4b0c-a2e0-c58529ce2e92)
 
 # Organizing the XML generator code into a class
 
