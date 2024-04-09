@@ -1,0 +1,1 @@
+There are some projects that are not tightly connected to the simulator, but are still part of the framework. These are the rotor airflow simulation in real time ([[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]) and the radar avoiding trajectory planning ([[Terrain Model with Radars|Terrain Model with Radars]]) projects. 
