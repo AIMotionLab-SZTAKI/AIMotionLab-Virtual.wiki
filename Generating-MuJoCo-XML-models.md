@@ -1,6 +1,6 @@
 The main sections of this page:
 
-[MuJoCo XML basics](#mujoco-xml-basics)
+[MuJoCo XML basics](#mujoco-xml-basics): Gives a short overview about the XML structure of MuJoCo models.
 
 [Organizing the XML generator code into a class](#Organizing-the-XML-generator-code-into-a-class): Gives an overview on how the xml.etree.ElementTree package works, and how to create a class that allows easy XML file generation with MuJoCo specific examples.
 
@@ -12,7 +12,7 @@ The main sections of this page:
 
 # MuJoCo XML basics
 
-There's also a great introductory level Python tutorial [here](https://colab.research.google.com/github/deepmind/mujoco/blob/main/python/tutorial.ipynb).
+There's a great introductory level Python tutorial [here](https://colab.research.google.com/github/deepmind/mujoco/blob/main/python/tutorial.ipynb).
 
 ## Building a simple scene with some objects
 ### Two boxes in a scene
