@@ -6,7 +6,7 @@ Welcome to the AIMotionLab-Virtual simulator documentation.
   * [[Trajectory and Controller Classes|Trajectory and Controller Classes]]
   * [[Predefined Vehicle Models|Predefined Vehicle Models]]
   * [[Naming Convention & Parser Functions|Naming Convention & Parser Functions]]
-  * Additional Features in Development:
+  * [[Additional Features in Development|Additional Features in Development]]
     * [[Simulate airflow in MuJoCo|Simulate airflow in MuJoCo]]
     * [[Terrain Model with Radars|Terrain Model with Radars]]
   * [[Code Reference|Code Reference]]
