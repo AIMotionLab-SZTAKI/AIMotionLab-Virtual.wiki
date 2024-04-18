@@ -11,7 +11,7 @@ The user can define a model in an XML file written in MJCF or URDF format. This 
 
 (text editor) → MJCF/URDF file → (MuJoCo parser → mjCModel → MuJoCo compiler) → mjModel
 
-[[Modeling In MuJoCo|Modeling In MuJoCo]] provides a more detailed description of how to build a model.
+[[Generating MuJoCo XML models|Generating MuJoCo XML models]] provides more detailed descriptions of how to build a model.
 
 # General concepts of the framework
 1. Types of objects in the simulation
