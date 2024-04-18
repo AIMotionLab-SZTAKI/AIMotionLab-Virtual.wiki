@@ -224,7 +224,7 @@ simulator.close()
 
 This time, the mocap object parser function needs to be imported so that it can be passed to the ActiveSimulator instance. This way, the class will be able to parse all the mocap objects from the model. This would not be needed, if the scene only has to be displayed, but if the drone's position has to be updated, the ActiveSimulator class needs to know what objects there are in the model.
 
-The function looks for bodies in the MJCF model that follow a naming convention (see [Naming Convention](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/wiki/Naming-Convention)). In this case, the name of the top level body of the drone is DroneMocap_bumblebee_0. When the parser function finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
+The function looks for bodies in the MJCF model that follow a naming convention (see [[Parser Functions & Naming Convention|Parser Functions & Naming Convention]]). In this case, the name of the top level body of the drone is DroneMocap_bumblebee_0. When the parser function finds a mocap drone, it creates the corresponding instance. The constructor of the class then searches for the joints in the MJCF model and saves a reference of them as a member variable. It also saves the mocapID of the object:
 
 ```python
 class DroneMocap(MocapObject):
