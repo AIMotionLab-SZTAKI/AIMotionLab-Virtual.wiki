@@ -74,7 +74,7 @@ Rather than the concept of the simulator, these are the steps of a simulation in
 
 A scene can be constructed by hand which is not recommended, or by the SceneXmlGenerator class which contains definitions for a set of predefined objects and can generate XML files based on them. For details on how to build models and objects, see [[Generating MuJoCo XML models|Generating MuJoCo XML models]]
 
-2. **Loading the model**: the model can be loaded by the ActiveSimulator class that calls the mujoco.MjModel.from_xml_path() to obtain the mjModel. On initialization, the class calls the list of object parser functions that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Naming Convention & Parser Functions]], they create a list of corresponding Python objects and return this list. The ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method.
+2. **Loading the model**: the model can be loaded by the ActiveSimulator class that calls the mujoco.MjModel.from_xml_path() to obtain the mjModel. On initialization, the class calls the list of object parser functions that were passed to their constructor and if these functions find any objects whose names conform to the [[naming convention|Parser Functions & Naming Convention]], they create a list of corresponding Python objects and return this list. The ActiveSimulator class appends the list to its own list of objects which is initially empty. The simulator will later use this list to update the objects by calling their update method.
 
 3. Creating and assigning **controllers and trajectories** to vehicles.
 
