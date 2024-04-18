@@ -14,9 +14,9 @@ Tasks of the simulator:
 * Ability to pause the simulation
 
 
-The ```Display``` class is the base class for ```ActiveSimulator```.
+The *Display* class is the base class for *ActiveSimulator*.
 
-```Display``` is responsible for
+*Display* is responsible for
 * managing the window
 * setting up the cameras
 * loading the MJCF model
@@ -26,7 +26,7 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 * connecting to Optitrack
 * implementing methods for acquiring MovingObject and MocapObject instances using the received parser functions
 
-```ActiveSimulator``` is responsible for
+*ActiveSimulator* is responsible for
 * parsing the MJCF model for MovingObject and MocapObject instances
 * stepping the physics engine
 * updating MovingObject and MocapObject instances at every control timestep
@@ -42,9 +42,9 @@ The ```Display``` class is the base class for ```ActiveSimulator```.
 
 When a simulator instance is created, it initializes a **GLFW** window with the specified size and sets up the keyboard- and mouse callbacks. The simulation will be displayed in this window. The mouse events are used to navigate in the scenario. Some keyboard events can be accessed from outside the simulator to provide the ability to control a vehicle by keyboard for example. Other events are used by the simulator to provide the user with abilities such as navigation within the scene, setting the name of mocap objects to their corresponding name in Motive, pausing and unpausing the simulation.
 
-The **MuJoCo** library is basically initialized by loading the specified MJCF model; creating it's corresponding ```MjData``` object; acquiring parameters of the simulation (like gravity value, and simulation timestep); creating an ```MjvScene```-, an ```MjrContext```- and an ```MjvOption``` object; creating a viewport for the window; and initializing two ```MjvCamera``` objects (one as a main camera, and one as an on-board camera for the vehicles).
+The **MuJoCo** library is basically initialized by loading the specified MJCF model; creating it's corresponding *MjData* object; acquiring parameters of the simulation (like gravity value, and simulation timestep); creating an *MjvScene*-, an *MjrContext*- and an *MjvOption* object; creating a viewport for the window; and initializing two *MjvCamera* objects (one as a main camera, and one as an on-board camera for the vehicles).
 
-Once everything has been initialized, the physics engine can be stepped by the ActiveSimulator class by calling one of its ```update``` methods. In the ```update``` method, the cameras, the mocap- and simulated vehicles and the physics get updated in the correct order.
+Once everything has been initialized, the physics engine can be stepped by the ActiveSimulator class by calling one of its *update* methods. In the *update* method, the cameras, the mocap- and simulated vehicles and the physics get updated in the correct order.
 
 ## The MuJoCo data structures
 
@@ -67,28 +67,28 @@ Fortunately, the Python API provides the capability to search in the arrays by n
 joint_sixdof_qpos = data.joint("joint_sixdof").qpos
 ```
 
-Here, ```joint_sixdof_qpos``` will be a numpy array of 7 elements: 3 for the position and 4 for the quaternion.
+Here, *joint_sixdof_qpos* will be a numpy array of 7 elements: 3 for the position and 4 for the quaternion.
 
 # Handling simulated objects (MovingObject) and mocap objects (MocapObject)
 
-When the MJCF model is loaded, the simulator parses it with the parser functions received in the constructor. The purpose of this is to create a corresponding Python object to every object of interest in the MJCF model. At the end of the parsing process, the simulator will have a list of ```MovingObject```'s and a list of ```MocapObject```'s. The simulator then goes through the list of ```MovingObject```'s at every update call, and calls ```update``` on each ```MovingObject```. This is when new control can be calculated for the given vehicle. At every update call, the simulator also updates any ```MocapObject``` instances in its list that received new position from the motion capture system.
+When the MJCF model is loaded, the simulator parses it with the parser functions received in the constructor. The purpose of this is to create a corresponding Python object to every object of interest in the MJCF model. At the end of the parsing process, the simulator will have a list of *MovingObject*'s and a list of *MocapObject*'s. The simulator then goes through the list of *MovingObject*'s at every update call, and calls *update* on each *MovingObject*. This is when new control can be calculated for the given vehicle. At every update call, the simulator also updates any *MocapObject* instances in its list that received new position from the motion capture system.
 
 When implementing a Python class for an object, a few things need to be kept in mind:
 
-* The resulting class should be a subclass of ```MovingObject```, or at least be modeled after the ```MovingObject``` class.
+* The resulting class should be a subclass of *MovingObject*, or at least be modeled after the *MovingObject* class.
 * The evaluation of its trajectory and control needs to be implemented in its update method. It is recommended to create separate classes for the trajectory and the controller, and assign an instance of them to the instance of the given object.
 * The sensors, actuators and any other useful property of the object should be referenced in the constructor of the corresponding python class, to enable use of them later
 
 # Connecting to the motion capture system
 
-Most motion capture systems are able to stream positions at a high frequency. The Optitrack system can stream at 120Hz. To connect to the system, the ```motioncapture``` Python package is used. The package provides a class called ```MotionCaptureOptitrack``` that can connect to the Motive stream and request position data of the tracked objects. If the stream is not available, unfortunately, the simulator freezes and needs to be restarted. Otherwise, since the data is streamed at 120Hz and most simulations are run at 100Hz control frequency, updating the mocap objects during simulation does not cause any jams.
+Most motion capture systems are able to stream positions at a high frequency. The Optitrack system can stream at 120Hz. To connect to the system, the *motioncapture* Python package is used. The package provides a class called *MotionCaptureOptitrack* that can connect to the Motive stream and request position data of the tracked objects. If the stream is not available, unfortunately, the simulator freezes and needs to be restarted. Otherwise, since the data is streamed at 120Hz and most simulations are run at 100Hz control frequency, updating the mocap objects during simulation does not cause any jams.
 
-The simulator can connect to the stream at initialization, or at any later time if the user presses 'c' on the keyboard. Connection can also be established in a script by calling the ```connect_to_Optitrack()``` method on the simulator.
+The simulator can connect to the stream at initialization, or at any later time if the user presses 'c' on the keyboard. Connection can also be established in a script by calling the *connect_to_Optitrack()* method on the simulator.
 
 ## Simulation without graphics
 
 There are three kinds of time steps used for simulation:
-* **timestep**: The integrator timestep. This can be set in the XML file like so: ```<option timestep="0.001"/>```. It's called ```sim_step``` in the simulator class.
+* **timestep**: The integrator timestep. This can be set in the XML file like so: ```<option timestep="0.001"/>```. It's called *sim_step* in the simulator class.
 * **control step**: How frequently new control is computed for the vehicles. This can be set in the constructor of the simulator. It should be an integer multiple of timestep. If timestep is 0.001 and control step is 0.01, the physics is stepped 10 times between control calculations, so the vehicles go for 10 timesteps with the same control.
 * **graphics step**: How frequently the scene is rendered. This should be an integer multiple of control step. MuJoCo limits the render frequency to 60 Hz, so graphics step should be greater than $\frac{1}{60}$.
 
@@ -100,7 +100,7 @@ Data can be collected in the infinite loop of the simulation, by calling the app
 
 # Pausing the simulation
 
-Sometimes, it can be useful to pause the simulation in such a way, that the scene does not freeze, so the user can move around with the cameras to visually check the state of the simulation. For this, the scene has to be rendered the same way, but the new state does not have to be calculated, i.e. the ```mujoco.mj_step()``` function does not have to be called. This way, the scene keeps being rendered with the same simulation state, while the cameras can still be moved. The problem with pausing the infinite loop is that the entire window freezes and becomes unresponsive.
+Sometimes, it can be useful to pause the simulation in such a way, that the scene does not freeze, so the user can move around with the cameras to visually check the state of the simulation. For this, the scene has to be rendered the same way, but the new state does not have to be calculated, i.e. the *mujoco.mj_step()* function does not have to be called. This way, the scene keeps being rendered with the same simulation state, while the cameras can still be moved. The problem with pausing the infinite loop is that the entire window freezes and becomes unresponsive.
 
 
 # ActiveSimulator Tutorial
