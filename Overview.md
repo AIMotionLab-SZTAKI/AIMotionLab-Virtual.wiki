@@ -32,7 +32,7 @@ There are three types of objects that can be present in a simulation: background
 
 ### 2. Creating MuJoCo models as XML
 
-This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. MuJoCo does not yet provide the option to build models programmatically, so the user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class serves as an example on how to generate XML files with a Python program. The class uses the xml.etree.ElementTree package to build the XML tree and then to save it as text.
+This framework has only been used and tested with MJCF models, therefore, only this type of format will be discussed. MuJoCo does not yet provide the option to build models programmatically, so the user can define a model by writing an XML file by hand, or by using a script to generate XML files. In the framework, the SceneXmlGenerator class serves as an example on how to generate XML files with a Python program. The class uses the xml.etree.ElementTree package to build the XML tree and then to save it as text.
 
 ### 3. ActiveSimulator class
 
