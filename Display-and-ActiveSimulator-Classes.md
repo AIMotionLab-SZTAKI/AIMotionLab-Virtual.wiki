@@ -165,7 +165,7 @@ When the script is run, a window displaying the scene appears in which the user 
 
 ## Usage with a scene that contains mocap objects
 #### Parsing mocap objects in the MJCF model
-The following XML contains a mocap bumblebee: its top-level body has mocap="true". In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
+The following XML contains a mocap bumblebee: its top-level body has mocap="true". In this XML snippet the base XML file is included (xml_models/scene.xml), that defines the necessary meshes and the 3D model of the AIMotionLab as described in [[MuJoCo XML Basics|Generating MuJoCo XML models#MuJoCo XML basics]].
 
 ```xml
 <mujoco>
@@ -259,7 +259,7 @@ This window displays the complete list of parsed mocap objects. On the left, the
 
 ## Usage of the class with SceneXmlGenerator
 
-The XML file does not have to be created by hand, in fact, the previous example was generated programmatically. There is a utility class called SceneXmlGenerator in the util package (util directory in this repository) which supports the generation of all the currently used vehicles, obstacles and buildings. Its tutorial can be accessed [[here|Scene Xml Generator Tutorial]].
+The XML file does not have to be created by hand, in fact, the previous example was generated programmatically. There is a utility class called SceneXmlGenerator in the util package (util directory in this repository) which supports the generation of all the currently used vehicles, obstacles and buildings. Its tutorial can be accessed [[here|Generating MuJoCo XML models#SceneXmlGenerator Tutorial]].
 
 A scene can be built and displayed the following way:
 
@@ -318,7 +318,7 @@ Notice that the list of mocap parsers now contains CarMocap.parse as well. There
 - run the simulator
 ```
 
-First, lets create a scene that contains a Fleet1Tenth using the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class. The following code assumes that it is saved in the scripts directory of this repository.
+First, lets create a scene that contains a Fleet1Tenth using the [[SceneXmlGenerator|Generating MuJoCo XML models#SceneXmlGenerator Tutorial]] class. The following code assumes that it is saved in the scripts directory of this repository.
 
 ```python
 import os
