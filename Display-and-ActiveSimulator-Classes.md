@@ -115,7 +115,7 @@ This class is in the classes package which corresponds to the classes directory 
 ActiveSimulator is a child class of Display which is also in the classes package. The main goal of this class is to enable us to simulate vehicles with the same controllers and trajectories as in real life.
 
 ## Usage with a simple scene without much simulation
-First let's create an XML file that can be loaded using this class. The XML file will be the first example from [[Modeling In MuJoCo|Modeling In MuJoCo]] which contains two boxes:
+First let's create an XML file that can be loaded using this class. The XML file will be the first example from [[MuJoCo XML Basics|Generating MuJoCo XML models#MuJoCo XML basics]] which contains two boxes:
 ```xml
 <mujoco model="Example">
 
