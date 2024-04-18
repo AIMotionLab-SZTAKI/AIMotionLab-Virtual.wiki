@@ -650,7 +650,7 @@ As expected, because of the constant torque control input, the bicycle starts ac
 
 ## Generate the XML code by Python code
 
-If the XML needs to be generated automatically, the [[SceneXmlGenerator|Scene Xml Generator Tutorial]] class can be used. For every new object, the class can be extended with a method that generates the new object type.
+If the XML needs to be generated automatically, the [SceneXmlGenerator](#SceneXmlGenerator-Tutorial) class can be used. For every new object, the class can be extended with a method that generates the new object type.
 
 The constructor of the class initializes the xml.etree.ElementTree module that will generate the XML. Let's also add a counter variable to the constructor to keep record of how many bicycles have been added to the model:
 
@@ -816,7 +816,7 @@ These models include:
 from aiml_virtual.xml_generator import SceneXmlGenerator
 ```
 
-The constructor of SceneXmlGenerator expects an xml file name. This file can contain default classes, meshes, textures, materials and static objects that have a fixed position throughout the simulation. In our case, this file is xml_models/scene.xml that contains drone- and building meshes, carpet textures etc. Initially, scene.xml is displayed when scripts/load_and_display_scene.py is run. SceneXmlGenerator will "include" this file in the generated XML file as described in [[Modeling In MuJoCo|Modeling In MuJoCo]].
+The constructor of SceneXmlGenerator expects an xml file name. This file can contain default classes, meshes, textures, materials and static objects that have a fixed position throughout the simulation. In our case, this file is xml_models/scene.xml that contains drone- and building meshes, carpet textures etc. Initially, scene.xml is displayed when scripts/load_and_display_scene.py is run. SceneXmlGenerator will "include" this file in the generated XML file as described in [MuJoCo XML basics](#MuJoCo-XML-basics).
 
 Initializing SceneXmlGenerator:
 
