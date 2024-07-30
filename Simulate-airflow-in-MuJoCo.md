@@ -230,3 +230,14 @@ simulator.close()
 ### Output of both simulations
 
 ![airflo_samplr_tut00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/bc3f7a15-6eb7-466a-b7d5-3a5d3d6caf01)
+
+### Wind sampler
+In addition to the Airflow Sampler, you can attach WindSampler objects to a drone for single-drone, no-payload simulations. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
+```py
+wind_velocity_folder = os.path.join(abs_path, "..", "airflow_data", "wind_data")
+wind_velocity_filenames = glob.glob(os.path.join(wind_velocity_folder, '*'))
+wind_sampler = WindSampler(wind_velocity_filenames)
+drone0.add_wind_sampler(wind_sampler)
+```
+You can use multiple wind data files by providing the paths to these files. The simulated wind forces from these files will be applied to the drone during runtime.
+
