@@ -179,10 +179,18 @@ payload0.create_surface_mesh(0.00001)
 
 
 # ------- 6. -------
-pressure_data_filename = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_pressure_shifted.txt")
-velocity_data_filename = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_velocity_shifted.txt")
+static_pressure_data_path = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_pressure_shifted.txt")
+static_velocity_data_path = os.path.join(abs_path, "..", "airflow_data", "airflow_luts", "flow_velocity_shifted.txt")
 
-airflow_sampl0 = AirflowSampler(pressure_data_filename, drone0, velocity_data_filename)
+airflow_sampler = AirflowSampler(static_pressure_data_path, drone0, static_velocity_data_path)
+
+"""
+    To use interpolated values, use the following paths and initialize with interpolation enabled:
+    dynamic_pressure_data_folder = os.path.join(abs_path, "..", "airflow_data", "airflow_variable_luts_pressure")
+    dynamic_velocity_data_folder = os.path.join(abs_path, "..", "airflow_data", "airflow_variable_luts_velocity")
+    airflow_sampler = AirflowSampler(None, drone0, None, True, dynamic_pressure_data_folder, True, dynamic_velocity_data_folder)
+"""
+
 
 
 # ------- 7. -------
