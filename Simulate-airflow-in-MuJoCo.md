@@ -20,11 +20,11 @@ The same transformations were done on the velocity values where each little cube
 
 Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow. Also, the current hook on which the payload hangs is more than 50cm long, therefore the payload hangs out of the airflow volume. To fix this, the payload's position is shifted up by a variable amount, which is not a great solution but once the larger look-up table is ready, this issue will be solved as well.
 
-So the current model uses two look-up tables:
-* 125,000 dynamic pressure values: airflow_data/airflow_luts/flow_pressure_shifted.txt
-* 125,000 velocity vectors: airflow_data/airflow_luts/flow_velocity_shifted.txt
+We use multiple look-up tables for dynamic pressure and velocity vector values, employing the same approach for both. The data is categorized by the propeller's velocity. During runtime, we calculate the average propeller velocity and select the two closest look-up tables for both pressure and velocity, then interpolate them linearly based on the average propeller velocity.
+* multiple 125,000 dynamic pressure values at airflow_data/airflow_variable_luts_pressure
+* multiple 125,000 velocity vectors at airflow_data/airflow_luts/airflow_variable_luts_velocity
 
-Once the two files are loaded, they are turned into a (50, 50, 50) and (50, 50, 50, 3) shape numpy arrays respectively. This enables us to use the indices as the positions of the values in cm:
+Once the files are loaded, they are turned into a (50, 50, 50) and (50, 50, 50, 3) shape numpy arrays respectively. This enables us to use the indices as the positions of the values in cm:
 
 ```python
 import numpy as np
@@ -46,7 +46,7 @@ pressure_data[10, 15, 11] # gives the pressure value at x = 10cm, y = 15cm and z
 velocity_data[10, 15, 11] # gives the velocity vector at x = 10cm, y = 15cm and z = 11cm
 ```
 
-Now, the two look-up tables can be sampled during simulation. The look-up table is attached to the drone such that the flow is aligned with the corresponding propellers. This only means that the position of the look-up table is updated every control step with the drone's position. To sample the look-up tables, we need the position and the orientation of the payload with respect to the look-up table. Then the position of each small surface division of the payload can be transformed into the coordinate system of the look-up table, converted into centimeter, rounded to the closest integer values and used as indices to get the closest pressure value and velocity vector.
+Now, the look-up tables can be sampled during simulation. The look-up table is attached to the drone such that the flow is aligned with the corresponding propellers. This only means that the position of the look-up table is updated every control step with the drone's position. To sample the look-up tables, we need the position and the orientation of the payload with respect to the look-up table. Then the position of each small surface division of the payload can be transformed into the coordinate system of the look-up table, converted into centimeter, rounded to the closest integer values and used as indices to get the closest pressure value and velocity vector.
 
 This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides were divided into 30 x 30 small rectangles:
 
