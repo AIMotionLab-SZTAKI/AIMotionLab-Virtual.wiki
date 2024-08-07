@@ -198,7 +198,7 @@ while not simulator.glfw_window_should_close():
 simulator.close()
 ```
 
-### Stage 6 description
+### Initialization configurations for AirflowSampler
 
 In this stage, you have the option to use the AirflowSampler with either single file data or multiple file data. The single file option is described above. When using multiple files, the AirflowSampler constructs a custom data structure to manage these files, which are organized based on the average drone propeller speed. This custom structure allows the program to query interpolated data at runtime efficiently. You can see the AirflowSampler's constructor below:
 
