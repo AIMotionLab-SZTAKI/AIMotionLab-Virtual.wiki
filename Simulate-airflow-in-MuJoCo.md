@@ -19,7 +19,7 @@ The same transformations were done on the velocity values where each little cube
 
 ![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
-Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow.
+Future plans include the CFD simulation of all four propellers because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow.
 
 We use multiple look-up tables for dynamic pressure and velocity vector values, employing the same approach for both. The data is categorized by the propeller's velocity. During runtime, we calculate the average propeller velocity and select the two closest look-up tables for both pressure and velocity, then interpolate them linearly based on the average propeller velocity.
 * multiple dynamic pressure values at airflow_data/airflow_variable_luts_pressure
