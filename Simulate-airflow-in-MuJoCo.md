@@ -285,7 +285,7 @@ def create_surface_mesh(self, threshold_in_meters):
     new_triangles = []
     midpoints = self._get_mid_points(triangles_to_divide)
 
-    # Generate new triangles from the large triangles
+    # Generate new triangles from the divided triangles
     for i in range(len(triangles_to_divide)):
         new_triangles.extend(
             np.array([
@@ -295,6 +295,10 @@ def create_surface_mesh(self, threshold_in_meters):
                 [midpoints[i][0], midpoints[i][1], midpoints[i][2]]
             ])
         )
+
+    new_triangles = np.array(new_triangles)
+    new_normals = np.repeat(normals_to_divide, 4, axis=0)
+    new_areas = np.repeat(areas_to_divide, 4, axis=0) / 4
 
     # Update triangles, normals, and areas
     self.triangles = np.concatenate([triangles_kept, new_triangles])
@@ -306,7 +310,7 @@ def create_surface_mesh(self, threshold_in_meters):
     self.create_surface_mesh(threshold_in_meters)
 ```
 
-As shown, this recursive function continues to subdivide the triangles until each has an area less than or equal to the threshold. When a triangle is larger than the threshold, it is divided into four smaller triangles by connecting the midpoints of its edges. This ensures that each of the newly created triangles has an area that is one-fourth of the original triangle's area.
+This recursive function continues to subdivide triangles until each triangle's area is less than or equal to the specified threshold. Triangles larger than the threshold are divided into four smaller triangles by connecting the midpoints of their edges. This subdivision ensures that each new triangle has an area one-fourth of the original triangle and maintains the same plane, so the normal vectors remain consistent.
 
 ### Wind sampler
 In addition to the AirflowSampler, you can attach WindSampler objects to a drone for both single-drone and multi-drone simulations without payloads. For multi-drone simulations, each drone must be equipped with the same WindSampler, which can be easily configured. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
