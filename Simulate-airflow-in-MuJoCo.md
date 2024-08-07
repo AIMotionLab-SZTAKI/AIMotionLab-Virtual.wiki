@@ -285,7 +285,7 @@ def create_surface_mesh(self, threshold_in_meters):
     new_triangles = []
     midpoints = self._get_mid_points(triangles_to_divide)
 
-    # Generate new triangles from the divided triangles
+    # Generate new triangles from the large triangles
     for i in range(len(triangles_to_divide)):
         new_triangles.extend(
             np.array([
