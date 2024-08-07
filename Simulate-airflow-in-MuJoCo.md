@@ -74,7 +74,7 @@ where **r** is the vector pointing from the center of mass of the payload to the
 
 After calculating the force and torque for each surface division, they have to be summed to get the resultant force and torque at the center of mass.
 
-We can also use a teardrop-shaped payload in addition to the box-shaped payload. The process works as follows: you need to provide a .stl file containing the mesh information. The TeardropPayload class will initialize the mesh, representing it as triangles with data on normals, vertices, center positions, and areas. The data structure separates the mesh into two parts: top and bottom. Using the create_surface_mesh class method, you can then divide the triangles in each part of the mesh based on a specified area threshold.
+A teardrop-shaped payload can also be used alongside the box-shaped payload. To implement this, provide a .stl file containing the mesh geometry. The TeardropPayload class will initialize the mesh as triangles, including data on normals, vertices, center positions, and areas. The mesh is divided into two sections: top and bottom. The create_surface_mesh class method allows for further subdivision of triangles in each section based on a specified area threshold.
 
 
 ## How to use the AirflowSampler class
