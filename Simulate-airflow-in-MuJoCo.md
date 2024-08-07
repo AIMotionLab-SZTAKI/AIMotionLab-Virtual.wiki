@@ -211,13 +211,13 @@ def __init__(self,
 ```
 
 1. **`data_file_name_pressure` (str)**
-   - **Purpose:** Path to the file containing pressure data if you are using a single file for pressure. This is required when providing a single file for pressure data.
+   - **Purpose:** Path to the file containing pressure data if you are using a single file for pressure. This is required when providing a single file for pressure data. Should be set to `None` if `LOAD_PRESSURE_DICTIONARY` is `True`.
 
 2. **`owning_drone` (Drone)**
    - **Purpose:** An instance of the `Drone` class, representing the drone that will use this sampler. This is essential for linking the sampler to a specific drone's sensors and position.
 
 3. **`data_file_name_velocity` (str, optional)**
-   - **Purpose:** Path to the file containing velocity data if you are using a single file for velocity. This is optional and should be provided if you have a single file for velocity data. If not using a single file for velocity data, this can be set to `None`.
+   - **Purpose:** Path to the file containing velocity data if you are using a single file for velocity. This is optional and should be provided if you have a single file for velocity data. If not using a single file for velocity data, this can be set to `None`. Should be set to `None` if `LOAD_VELOCITY_DICTIONARY` is `True`.
 
 4. **`LOAD_PRESSURE_DICTIONARY` (bool, optional)**
    - **Purpose:** Set to `True` if you want to use a folder of files for pressure data instead of a single file. This is useful when loading data from multiple files and enables interpolation. Default is `False`.
