@@ -7,7 +7,7 @@ The idea is to create static look-up tables of the airflow that the drone genera
 For the complete documentation of the theory, see Adam Weinhardt's pdf that walks you through how the look-up tables were generated and how forces on the payload are calculated.
 
 
-In short, the rotation of a single drone's clockwise propeller at various rotational speeds (e.g., 1200 rpm, which is approximately hovering) was simulated using CFD software to gather data on the airflow underneath the propeller. The data was collected and sampled around the propeller within a cubic volume defined as $x \in$ [-0.4, 0.4], $y \in [-0.4, 0.4]$, $z \in$ [-0.4, 0.4]. It includes the dynamic pressure values and the velocity and acceleration of the flow. The volume was divided into 531411 (=81 $\times$ 81 $\times$ 81) equal parts so each value belongs to a 1cm<sup>3</sup> small cube:
+In short, the rotation of a single drone's clockwise propeller at various rotational speeds (e.g., 1200 rpm, which is approximately hovering) was simulated using CFD software to gather data on the airflow underneath the propeller. The data was collected and sampled around the propeller within a cubic volume defined as $x \in$ [-0.4, 0.4], $y \in$ [-0.4, 0.4], $z \in$ [-0.4, 0.4]. It includes the dynamic pressure values and the velocity and acceleration of the flow. The volume was divided into 531411 (=81 $\times$ 81 $\times$ 81) equal parts so each value belongs to a 1cm<sup>3</sup> small cube:
 
 ![pressure_map_single00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/cbb89511-5acf-436b-8b3d-695590352a30)
 
