@@ -6,7 +6,8 @@ The idea is to create static look-up tables of the airflow that the drone genera
 
 For the complete documentation of the theory, see Adam Weinhardt's pdf that walks you through how the look-up tables were generated and how forces on the payload are calculated.
 
-In short, a the rotation of a single drone clockwise propeller at 1200rpm (approximately hovering) was simulated using CFD software to gather data on the airflow underneath the propeller. The data was collected within a 0.5m x 0.5m x 0.5m cube volume. It includes the dynamic pressure values and the velocity and acceleration of the flow. The volume was divided into 125,000 (= 50 x 50 x 50) equal parts so each value belongs to a 1cm<sup>3</sup> small cube:
+
+In short, the rotation of a single drone's clockwise propeller at various rotational speeds (e.g., 1200 rpm, which is approximately hovering) was simulated using CFD software to gather data on the airflow underneath the propeller. The data was collected and sampled around the propeller within a cubic volume defined as $x \in$ [-0.4, 0.4], $y \in [-0.4, 0.4]$, $z \in$ [-0.4, 0.4]. It includes the dynamic pressure values and the velocity and acceleration of the flow. The volume was divided into 531411 (=81 $\times$ 81 $\times$ 81) equal parts so each value belongs to a 1cm<sup>3</sup> small cube:
 
 ![pressure_map_single00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/cbb89511-5acf-436b-8b3d-695590352a30)
 
@@ -18,13 +19,13 @@ The same transformations were done on the velocity values where each little cube
 
 ![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
-Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow. Also, the current hook on which the payload hangs is more than 50cm long, therefore the payload hangs out of the airflow volume. To fix this, the payload's position is shifted up by a variable amount, which is not a great solution but once the larger look-up table is ready, this issue will be solved as well.
+Future plans include the CFD simulation of all four propellers in a larger volume, say 1m x 1m x 1m, because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow.
 
 We use multiple look-up tables for dynamic pressure and velocity vector values, employing the same approach for both. The data is categorized by the propeller's velocity. During runtime, we calculate the average propeller velocity and select the two closest look-up tables for both pressure and velocity, then interpolate them linearly based on the average propeller velocity.
-* multiple 125,000 dynamic pressure values at airflow_data/airflow_variable_luts_pressure
-* multiple 125,000 velocity vectors at airflow_data/airflow_luts/airflow_variable_luts_velocity
+* multiple dynamic pressure values at airflow_data/airflow_variable_luts_pressure
+* multiple velocity vectors at airflow_data/airflow_luts/airflow_variable_luts_velocity
 
-Once the files are loaded, they are turned into a (50, 50, 50) and (50, 50, 50, 3) shape numpy arrays respectively. This enables us to use the indices as the positions of the values in cm:
+Once the files are loaded, they are turned into a (81, 81, 81) and (81, 81, 81, 3) shape numpy arrays respectively. This enables us to use the indices as the positions of the values in cm:
 
 ```python
 import numpy as np
@@ -34,7 +35,7 @@ velocity_data_file_path = "the path to flow_velocity_shifted.txt"
 
 tmp = np.loadtxt(pressure_data_file_path)
 # transform data into (cube_size, cube_size, cube_size) shape
-cube_size = 50
+cube_size = int(math.pow(tmp.shape[0] + 1, 1/3))
 
 pressure_data = np.reshape(tmp, (cube_size, cube_size, cube_size))
 
@@ -48,11 +49,11 @@ velocity_data[10, 15, 11] # gives the velocity vector at x = 10cm, y = 15cm and 
 
 Now, the look-up tables can be sampled during simulation. The look-up table is attached to the drone such that the flow is aligned with the corresponding propellers. This only means that the position of the look-up table is updated every control step with the drone's position. To sample the look-up tables, we need the position and the orientation of the payload with respect to the look-up table. Then the position of each small surface division of the payload can be transformed into the coordinate system of the look-up table, converted into centimeter, rounded to the closest integer values and used as indices to get the closest pressure value and velocity vector.
 
-This image shows a 14cm x 14cm x 14cm payload where 5 of its 6 sides were divided into 30 x 30 small rectangles:
+This image shows a 14cm x 14cm x 14cm box-shaped payload where 5 of its 6 sides were divided into 30 x 30 small rectangles:
 
 ![divided_payload_00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c8861d04-724e-47f5-bc7f-9acad1e54bc8)
 
-Each dot represents the middle of a small rectangular area. The flow is currently not evaluated on the bottom of the payload.
+Each dot represents the middle of a small rectangular area. The bottom of the cube is separated from the other surfaces because we do not use the force component there.
 
 
 For each surface division, the force is calculated using the following formula:
@@ -72,6 +73,9 @@ $$\textbf{M} = \mathbf{r} \times \mathbf{F}$$
 where **r** is the vector pointing from the center of mass of the payload to the middle of the surface area division.
 
 After calculating the force and torque for each surface division, they have to be summed to get the resultant force and torque at the center of mass.
+
+We can also use a teardrop-shaped payload in addition to the box-shaped payload. The process works as follows: you need to provide a .stl file containing the mesh information. The TeardropPayload class will initialize the mesh, representing it as triangles with data on normals, vertices, center positions, and areas. The data structure separates the mesh into two parts: top and bottom. Using the create_surface_mesh class method, you can then divide the triangles in each part of the mesh based on a specified area threshold.
+
 
 ## How to use the AirflowSampler class
 
@@ -184,27 +188,51 @@ static_velocity_data_path = os.path.join(abs_path, "..", "airflow_data", "airflo
 
 airflow_sampler = AirflowSampler(static_pressure_data_path, drone0, static_velocity_data_path)
 
-"""
-    To use interpolated values, use the following paths and initialize with interpolation enabled:
-    dynamic_pressure_data_folder = os.path.join(abs_path, "..", "airflow_data", "airflow_variable_luts_pressure")
-    dynamic_velocity_data_folder = os.path.join(abs_path, "..", "airflow_data", "airflow_variable_luts_velocity")
-    airflow_sampler = AirflowSampler(None, drone0, None, True, dynamic_pressure_data_folder, True, dynamic_velocity_data_folder)
-"""
-
-
-
 # ------- 7. -------
 while not simulator.glfw_window_should_close():
     simulator.update()
 
     force, torque = airflow_sampl0.generate_forces_opt(payload0)
-    payload0.set_force_torque(force / 1.5, torque / 1.5)
+    payload0.set_force_torque(force, torque)
 
 simulator.close()
 ```
 
-In the infinite loop, when the force and torque is set on the payload, they're divided by 1.5 to somewhat compensate the fact that the payload is shifted up by 15 cm by default. Later when new look-up tables have been generated, this will not be necessary.
+### Stage 6 description
 
+In this stage, you have the option to use the AirflowSampler with either single file data or multiple file data. The single file option is described above. When using multiple files, the AirflowSampler constructs a custom data structure to manage these files, which are organized based on the average drone propeller speed. This custom structure allows the program to query interpolated data at runtime efficiently.
+
+```python
+def __init__(self,
+            data_file_name_pressure : str,
+            owning_drone : Drone,
+            data_file_name_velocity: str = None,
+            LOAD_PRESSURE_DICTIONARY = False,
+            pressure_dictionary_folder_path = None,
+            LOAD_VELOCITY_DICTIONARY = False,
+            velocity_dictionary_folder_path = None)
+```
+
+1. **`data_file_name_pressure` (str)**
+   - **Purpose:** Path to the file containing pressure data if you are using a single file for pressure. This is required when providing a single file for pressure data.
+
+2. **`owning_drone` (Drone)**
+   - **Purpose:** An instance of the `Drone` class, representing the drone that will use this sampler. This is essential for linking the sampler to a specific drone's sensors and position.
+
+3. **`data_file_name_velocity` (str, optional)**
+   - **Purpose:** Path to the file containing velocity data if you are using a single file for velocity. This is optional and should be provided if you have a single file for velocity data. If not using a single file for velocity data, this can be set to `None`.
+
+4. **`LOAD_PRESSURE_DICTIONARY` (bool, optional)**
+   - **Purpose:** Set to `True` if you want to use a folder of files for pressure data instead of a single file. This is useful when loading data from multiple files and enables interpolation. Default is `False`.
+
+5. **`pressure_dictionary_folder_path` (str, optional)**
+   - **Purpose:** Path to the folder containing multiple files of pressure data. This should be provided if `LOAD_PRESSURE_DICTIONARY` is set to `True`. It is used to load pressure data from a set of precomputed files.
+
+6. **`LOAD_VELOCITY_DICTIONARY` (bool, optional)**
+   - **Purpose:** Set to `True` if you want to use a folder of files for velocity data instead of a single file. This enables interpolation with data from multiple files. Default is `False`.
+
+7. **`velocity_dictionary_folder_path` (str, optional)**
+   - **Purpose:** Path to the folder containing multiple files of velocity data. This should be provided if `LOAD_VELOCITY_DICTIONARY` is set to `True`. It is used to load velocity data from a set of precomputed files.
 
 ### Simulate airflow without extra code in the infinite loop
 
@@ -232,12 +260,13 @@ simulator.close()
 ![airflo_samplr_tut00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/bc3f7a15-6eb7-466a-b7d5-3a5d3d6caf01)
 
 ### Wind sampler
-In addition to the Airflow Sampler, you can attach WindSampler objects to a drone for single-drone, no-payload simulations. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
+In addition to the AirflowSampler, you can attach WindSampler objects to a drone for both single-drone and multi-drone simulations without payloads. For multi-drone simulations, each drone must be equipped with the same WindSampler, which can be easily configured. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
+
 ```py
 wind_velocity_folder = os.path.join(abs_path, "..", "airflow_data", "wind_data")
 wind_velocity_filenames = glob.glob(os.path.join(wind_velocity_folder, '*'))
 wind_sampler = WindSampler(wind_velocity_filenames)
 drone0.add_wind_sampler(wind_sampler)
 ```
-You can use multiple wind data files by providing the paths to these files. The simulated wind forces from these files will be applied to the drone during runtime.
 
+You can use multiple wind data files by providing the paths to these files. The simulated wind forces from these files will be applied to the drone during runtime.
