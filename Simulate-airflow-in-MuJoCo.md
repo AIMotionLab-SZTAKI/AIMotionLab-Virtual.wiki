@@ -270,12 +270,12 @@ def create_surface_mesh(self, threshold_in_meters):
 
     # Separate triangles, normals, and areas based on the mask
     triangles_to_divide = self.triangles[mask]
-    normals_to_divide = self.normals[mask]
-    areas_to_divide = self.areas[mask]
+    normals_to_divide   = self.normals[mask]
+    areas_to_divide     = self.areas[mask]
 
     triangles_kept = self.triangles[~mask]
-    normals_kept = self.normals[~mask]
-    areas_kept = self.areas[~mask]
+    normals_kept   = self.normals[~mask]
+    areas_kept     = self.areas[~mask]
 
     # If there are no triangles to divide, exit the function
     if len(triangles_to_divide) == 0:
@@ -285,25 +285,25 @@ def create_surface_mesh(self, threshold_in_meters):
     new_triangles = []
     midpoints = self._get_mid_points(triangles_to_divide)
 
-    # Generate new triangles from the large triangles
+    # Generate new triangles from the divided triangles
     for i in range(len(triangles_to_divide)):
         new_triangles.extend(
             np.array([
                 [triangles_to_divide[i][0], midpoints[i][0], midpoints[i][2]],
                 [midpoints[i][0], triangles_to_divide[i][1], midpoints[i][1]],
                 [midpoints[i][1], triangles_to_divide[i][2], midpoints[i][2]],
-                [midpoints[i][0], midpoints[i][1], midpoints[i][2]]
+                [midpoints[i][0], midpoints[i][1],           midpoints[i][2]]
             ])
         )
 
     new_triangles = np.array(new_triangles)
-    new_normals = np.repeat(normals_to_divide, 4, axis=0)
-    new_areas = np.repeat(areas_to_divide, 4, axis=0) / 4
+    new_normals   = np.repeat(normals_to_divide, 4, axis=0)
+    new_areas     = np.repeat(areas_to_divide, 4, axis=0) / 4
 
     # Update triangles, normals, and areas
-    self.triangles = np.concatenate([triangles_kept, new_triangles])
-    self.normals = np.concatenate([normals_kept, new_normals])
-    self.areas = np.concatenate([areas_kept, new_areas])
+    self.triangles        = np.concatenate([triangles_kept, new_triangles])
+    self.normals          = np.concatenate([normals_kept, new_normals])
+    self.areas            = np.concatenate([areas_kept, new_areas])
     self.center_positions = mutil.get_center_positions(self.triangles)
 
     # Recursively apply the subdivision
