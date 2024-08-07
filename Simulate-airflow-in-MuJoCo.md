@@ -74,8 +74,6 @@ where **r** is the vector pointing from the center of mass of the payload to the
 
 After calculating the force and torque for each surface division, they have to be summed to get the resultant force and torque at the center of mass.
 
-A teardrop-shaped payload can also be used alongside the box-shaped payload. To implement this, provide a .stl file containing the mesh geometry. The TeardropPayload class will initialize the mesh as triangles, including data on normals, vertices, center positions, and areas. The mesh is divided into two sections: top and bottom. The create_surface_mesh class method allows for further subdivision of triangles in each section based on a specified area threshold.
-
 ## How to use the AirflowSampler class
 
 To make simulations easier and reusable, a class was created that's responsible for sampling the look-up tables and calculating the force and torque.
@@ -257,6 +255,58 @@ simulator.close()
 ### Output of both simulations
 
 ![airflo_samplr_tut00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/bc3f7a15-6eb7-466a-b7d5-3a5d3d6caf01)
+
+### Teardrop payload
+
+The teardrop-shaped payload can be used in addition to the box-shaped payload. To utilize this, provide a .stl file that contains the mesh geometry. The TeardropPayload class initializes the mesh as a collection of triangles, with associated data including normals, vertices, center positions, and areas. The mesh is divided into two sections: top and bottom. The create_surface_mesh class method further subdivides the triangles in each section based on a specified area threshold. Below is a simplified version of the algorithm:
+
+```python
+def create_surface_mesh(self, threshold_in_meters):
+    # Convert threshold from meters to the unit used in the mesh
+    area_threshold = threshold_in_meters / 1000.0
+    
+    # Create a mask for triangles that exceed the area threshold
+    mask = self.areas > area_threshold
+
+    # Separate triangles, normals, and areas based on the mask
+    triangles_to_divide = self.triangles[mask]
+    normals_to_divide = self.normals[mask]
+    areas_to_divide = self.areas[mask]
+
+    triangles_kept = self.triangles[~mask]
+    normals_kept = self.normals[~mask]
+    areas_kept = self.areas[~mask]
+
+    # If there are no triangles to divide, exit the function
+    if len(triangles_to_divide) == 0:
+        return
+
+    # Initialize list for new triangles
+    new_triangles = []
+    midpoints = self._get_mid_points(triangles_to_divide)
+
+    # Generate new triangles from the divided triangles
+    for i in range(len(triangles_to_divide)):
+        new_triangles.extend(
+            np.array([
+                [triangles_to_divide[i][0], midpoints[i][0], midpoints[i][2]],
+                [midpoints[i][0], triangles_to_divide[i][1], midpoints[i][1]],
+                [midpoints[i][1], triangles_to_divide[i][2], midpoints[i][2]],
+                [midpoints[i][0], midpoints[i][1], midpoints[i][2]]
+            ])
+        )
+
+    # Update triangles, normals, and areas
+    self.triangles = np.concatenate([triangles_kept, new_triangles])
+    self.normals = np.concatenate([normals_kept, new_normals])
+    self.areas = np.concatenate([areas_kept, new_areas])
+    self.center_positions = mutil.get_center_positions(self.triangles)
+
+    # Recursively apply the subdivision
+    self.create_surface_mesh(threshold_in_meters)
+```
+
+As shown, this recursive function continues to subdivide the triangles until each has an area less than or equal to the threshold. When a triangle is larger than the threshold, it is divided into four smaller triangles by connecting the midpoints of its edges. This ensures that each of the newly created triangles has an area that is one-fourth of the original triangle's area.
 
 ### Wind sampler
 In addition to the AirflowSampler, you can attach WindSampler objects to a drone for both single-drone and multi-drone simulations without payloads. For multi-drone simulations, each drone must be equipped with the same WindSampler, which can be easily configured. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
