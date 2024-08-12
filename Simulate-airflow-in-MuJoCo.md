@@ -248,6 +248,9 @@ airflow_sampler = AirflowSampler(static_pressure_data_path, drone0, static_veloc
 # Use multiple pressure data files
 airflow_sampler = AirflowSampler(None, drone0, None, True, pressures_folder_path)
 
+# Use multiple pressure data files and static velocity data file
+airflow_sampler = AirflowSampler(None, drone0, static_velocity_data_path, True, pressures_folder_path)
+
 # Use multiple pressure data files and multiple velocity data files
 airflow_sampler = AirflowSampler(None, drone0, None, True, pressures_folder_path, True, velocities_folder_path)
 ```
