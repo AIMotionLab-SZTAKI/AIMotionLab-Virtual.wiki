@@ -279,59 +279,32 @@ simulator.close()
 
 ### Teardrop payload
 
-The teardrop-shaped payload can be used in addition to the box-shaped payload. To utilize this, provide a .stl file that contains the mesh geometry. The TeardropPayload class initializes the mesh as a collection of triangles, with associated data including normals, vertices, center positions, and areas. The mesh is divided into two sections: top and bottom. The create_surface_mesh class method further subdivides the triangles in each section based on a specified area threshold. Below is a simplified version of the algorithm:
+The teardrop-shaped payload offers an alternative to the box-shaped payload and can be used in a similar manner. To switch from a box to a teardrop payload, simply change the payload name as follows:
 
 ```python
-def create_surface_mesh(self, threshold_in_meters):
-    # Convert threshold from meters to the unit used in the mesh
-    area_threshold = threshold_in_meters / 1000.0
-    
-    # Create a mask for triangles that exceed the area threshold
-    mask = self.areas > area_threshold
-
-    # Separate triangles, normals, and areas based on the mask
-    triangles_to_divide = self.triangles[mask]
-    normals_to_divide   = self.normals[mask]
-    areas_to_divide     = self.areas[mask]
-
-    triangles_kept = self.triangles[~mask]
-    normals_kept   = self.normals[~mask]
-    areas_kept     = self.areas[~mask]
-
-    # If there are no triangles to divide, exit the function
-    if len(triangles_to_divide) == 0:
-        return
-
-    # Initialize list for new triangles
-    new_triangles = []
-    midpoints = self._get_mid_points(triangles_to_divide)
-
-    # Generate new triangles from the large triangles
-    for i in range(len(triangles_to_divide)):
-        new_triangles.extend(
-            np.array([
-                [triangles_to_divide[i][0], midpoints[i][0], midpoints[i][2]],
-                [midpoints[i][0], triangles_to_divide[i][1], midpoints[i][1]],
-                [midpoints[i][1], triangles_to_divide[i][2], midpoints[i][2]],
-                [midpoints[i][0], midpoints[i][1],           midpoints[i][2]]
-            ])
-        )
-
-    new_triangles = np.array(new_triangles)
-    new_normals   = np.repeat(normals_to_divide, 4, axis=0)
-    new_areas     = np.repeat(areas_to_divide, 4, axis=0) / 4
-
-    # Update triangles, normals, and areas
-    self.triangles        = np.concatenate([triangles_kept, new_triangles])
-    self.normals          = np.concatenate([normals_kept, new_normals])
-    self.areas            = np.concatenate([areas_kept, new_areas])
-    self.center_positions = mutil.get_center_positions(self.triangles)
-
-    # Recursively apply the subdivision
-    self.create_surface_mesh(threshold_in_meters)
+payload0_name = scene.add_payload(np.array2string(load0_initpos)[1:-1], 0, str(load0_mass), "1 0 0 0", RED_COLOR, PAYLOAD_TYPES.Teardrop)
 ```
 
-This recursive function continues to subdivide triangles until each triangle's area is less than or equal to the specified threshold. Triangles larger than the threshold are divided into four smaller triangles by connecting the midpoints of their edges. This subdivision ensures that each new triangle has an area one-fourth of the original triangle and maintains the same plane, so the normal vectors remain consistent.
+The TeardropPayload class initializes the mesh as a collection of triangles, with associated data including normals, vertices, center positions, and areas. The mesh is divided into two sections: top and bottom. The create_surface_mesh class method further subdivides the triangles in each section based on a specified area threshold:
+
+```python
+def create_surface_mesh(self, which_part, threshold_in_meters):
+```
+
+1. **`which_part` (enum MeshPart)**
+   - **Purpose:** The **`MeshPart`** enum offers two options: **`MeshPart.TOP`** and **`MeshPart.BOTTOM`**. These options allow you to select the specific part of the payload surface you want to subdivide.
+
+2. **`threshold_in_meters` (float)**
+   - **Purpose:** This parameter sets the area threshold for the triangles in the mesh. Triangles with an area larger than the threshold will be subdivided until each resulting triangle has an area below the threshold.
+
+The create_surface_mesh method recursively subdivides triangles until their area is less than or equal to the specified threshold. Triangles larger than the threshold are divided into four smaller triangles by connecting the midpoints of their edges. This process ensures that each new triangle's area is one-fourth of the original, while maintaining the same plane so the normal vectors are consistent.
+
+The usage of this method is similar to the box-shaped payload, but in this case, you specify the part of the payload being subdivided:
+
+```python
+payload0.create_surface_mesh(MeshPart.TOP, 0.005) 
+payload0.create_surface_mesh(MeshPart.BOTTOM, 0.001)
+```
 
 ### Wind sampler
 In addition to the AirflowSampler, you can attach WindSampler objects to a drone for both single-drone and multi-drone simulations without payloads. For multi-drone simulations, each drone must be equipped with the same WindSampler, which can be easily configured. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
