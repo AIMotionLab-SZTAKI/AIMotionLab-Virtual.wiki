@@ -310,7 +310,42 @@ payload0.create_surface_mesh(MeshPart.BOTTOM, 0.001)
 ```
 
 ### Wind sampler
-In addition to the AirflowSampler, you can attach WindSampler objects to a drone for both single-drone and multi-drone simulations without payloads. For multi-drone simulations, each drone must be equipped with the same WindSampler, which can be easily configured. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
+In addition to the AirflowSampler, you can attach WindSampler objects to a drone for both single-drone and multi-drone simulations without payloads. For multi-drone simulations, each drone must be equipped with the same WindSampler, which can be easily configured. These objects use pre-simulated data from CFD simulations to model wind flow in the environment. 
+
+To model the wind-drone interaction, a forcing term is introduced in all three dimensions as
+
+$$f_\mathrm{d}(\delta) = \frac{1}{2} \rho c_\mathrm{d} A \delta^2,$$
+
+where $\delta \in \mathbb{R}$ is the velocity of the object relative to the airflow in a given direction, $\rho\in \mathbb{R}$ is the mass density of air, $A\in \mathbb{R}$ is the reference area of the drone, and $c_\mathrm{d}\in \mathbb{R}$ is the drag coefficient.
+
+Instead of identifying the parameters to calculate the force component, we take the data-driven approach and define the force on the drone caused by the wind as
+
+$$\mathbf{f}_\mathrm{d}(\mathbf{d}, \alpha) = \phi(\mathbf{d}) \alpha,$$
+
+where $\mathbf{f}_\mathrm{d} \in \mathbb{R}^3$ is the determined force, $\mathbf{d}=\mathbf{u} - \mathbf{v} \in \mathbb{R}^3$ is the relative velocity of the drone, since $\mathbf{u}\in\mathbb{R}^3$ is the current wind speed, while $v\in\mathbb{R}^3$ is the velocity of the drone. A linear model is used as
+
+$$ \phi(\mathbf{d}) = \mathrm{diag} ( \mathbf{d} ).$$
+
+A higher-order model could also be used, but relevant literature shows that linear models can sufficiently model these effects. Furthermore, $\alpha$ collects the model weights, which should be experimentally determined for each drone. For the Crazyflie 2.0 miniature quadcopter, these coefficients can be expressed as
+
+$$\alpha^{\mathrm{(Crazyflie)}} = 10^{-2} \cdot \begin{bmatrix} 3.3 & 2.7 & 2.2 \end{bmatrix}^\top.$$
+
+The experimental identification of such coefficients for the Bumblebee quadcopter is a future task.
+
+To determine the wind velocity values for calculating the forces influencing the quadcopters, the CFD simulation has been assembled with the following settings:
+* The whole computational domain $\Omega$ is assembled to be approximately the same size as the AIMotionLab Test Arena, with $-4.17 \leq x \leq 1.27$, $-3.06 \leq y \leq 3.07$, and $0 \leq z \leq 2.7$ (all dimensions should be interpreted in meters in the same coordinate frame as the MuJoCo simulation environment uses).
+* No building is modeled (this could be a future development).
+* The $k-\omega$ SST turbulence model has been used.
+* The inlet is a small face, as $x=1.27$, $y \in \left[-0.45, 0.45\right]$, and $z \in \left[1.05, 1.65\right]$. This way, the inlet models a small wind turbine generating the airflow.
+* The inflow velocity is given as
+
+$$\mathbf{u}_0 = V\cdot \begin{bmatrix} \cos\psi & \sin\psi & 0 \end{bmatrix}^\top$$
+
+As visible, the boundary can be characterized by the wind speed $V$, and wind direction $\psi$. After running the CFD simulation, a lookup table is generated: for each $(x,y,z)$ discrete mesh point, the wind speed $\mathbf{u}$ is stored in a `.csv` file, which later on will be loaded into the real-time simulation environment.
+
+Currently, only one wind-velocity data set is available at `airflow_data/wind_data/wind_1ms_0deg.csv`, with $(V, \psi) = (1~\mathrm{m/s}, 0~\mathrm{rad})$. Later on, further data sets will also be generated. Moreover, now only one inlet face is utilized, but later on, further options will be provided.
+
+During runtime, these values are loaded and used to simulate wind effects on the drone. The usage is straightforward:
 
 ```py
 wind_velocity_folder = os.path.join(abs_path, "..", "airflow_data", "wind_data")
