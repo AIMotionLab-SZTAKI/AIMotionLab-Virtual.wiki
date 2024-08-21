@@ -354,4 +354,6 @@ wind_sampler = WindSampler(wind_velocity_filenames)
 drone0.add_wind_sampler(wind_sampler)
 ```
 
-You can use multiple wind data files by providing the paths to these files. The simulated wind forces from these files will be applied to the drone during runtime.
+You can use multiple wind data files by providing the paths to these files. The simulated wind forces from these files will be applied to the drone during runtime. An example simulation result with a simple, circular test trajectory is shown below. As the wind generator mainly affects the $x$ direction in this case, the trajectory error in that direction ($e_x$) is larger compared to the nominal situation, while $e_y$ shows similar values. This implementation of the wind sampler allows the testing of various robust control schemes, disturbance rejection algorithms for quadcopters, etc. 
+
+![rt_sim](https://github.com/user-attachments/assets/228fa7b2-1d2c-42c9-8b69-72cd104aca90)
