@@ -7,7 +7,7 @@ The idea is to create static look-up tables of the airflow that the drone genera
 For the complete documentation of the theory, see Adam Weinhardt's pdf that walks you through how the look-up tables were generated and how forces on the payload are calculated.
 
 
-In short, the rotation of a single drone's clockwise propeller at various rotational speeds (e.g., 1200 rpm, which is approximately hovering) was simulated using CFD software to gather data on the airflow underneath the propeller. The data was collected and sampled around the propeller within a cubic volume defined as $x \in$ [-0.4, 0.4], $y \in$ [-0.4, 0.4], $z \in$ [-0.4, 0.4]. It includes the dynamic pressure values and the velocity and acceleration of the flow. The volume was divided into 531411 (=81 $\times$ 81 $\times$ 81) equal parts so each value belongs to a 1cm<sup>3</sup> small cube:
+In short, the rotation of a single drone's clockwise propeller at various rotational speeds (e.g., 1200 rpm, which is approximately hovering) was simulated using CFD software to gather data on the airflow underneath the propeller. The data was collected and sampled around the propeller within a cubic volume defined as $x \in$ [-0.4, 0.4], $y \in$ [-0.4, 0.4], $z \in$ [-0.4, 0.4]. It includes the total pressure values and the velocity of the flow. The volume was divided into 531411 (=81 $\times$ 81 $\times$ 81) equal parts so each value belongs to a 1cm<sup>3</sup> small cube:
 
 ![pressure_map_single00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/cbb89511-5acf-436b-8b3d-695590352a30)
 
@@ -19,10 +19,10 @@ The same transformations were done on the velocity values where each little cube
 
 ![4rotor_mirrored_velocity](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/4f6b5e0c-75a3-404c-845d-3c8aa0cd79ef)
 
-Future plans include the CFD simulation of all four propellers because in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow.
+Future plans include the CFD simulation of all four propellers because, in the current model, some approximations were used such as excluding the propellers's effect on each other's airflow.
 
-We use multiple look-up tables for dynamic pressure and velocity vector values, employing the same approach for both. The data is categorized by the propeller's velocity. During runtime, we calculate the average propeller velocity and select the two closest look-up tables for both pressure and velocity, then interpolate them linearly based on the average propeller velocity.
-* multiple dynamic pressure values at airflow_data/airflow_variable_luts_pressure
+We use multiple look-up tables for pressure and velocity vector values, employing the same approach for both. The data is categorized by the propeller's velocity. During runtime, we calculate the average propeller velocity and select the two closest look-up tables for both pressure and velocity, then interpolate them linearly based on the average propeller velocity.
+* multiple pressure values at airflow_data/airflow_variable_luts_pressure
 * multiple velocity vectors at airflow_data/airflow_luts/airflow_variable_luts_velocity
 
 Once the files are loaded, they are turned into a (81, 81, 81) and (81, 81, 81, 3) shape numpy arrays respectively. This enables us to use the indices as the positions of the values in cm:
@@ -53,7 +53,7 @@ This image shows a 14cm x 14cm x 14cm box-shaped payload where 5 of its 6 sides 
 
 ![divided_payload_00](https://github.com/AIMotionLab-SZTAKI/Mujoco-Simulator/assets/8826953/c8861d04-724e-47f5-bc7f-9acad1e54bc8)
 
-Each dot represents the middle of a small rectangular area. The bottom of the cube is separated from the other surfaces because we do not use the force component there.
+Each dot represents the middle of a small rectangular area. The bottom of the cube is separated from the other surfaces because we do not use the torque component there.
 
 
 For each surface division, the force is calculated using the following formula:
